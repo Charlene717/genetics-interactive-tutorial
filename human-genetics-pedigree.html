@@ -1,0 +1,337 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.12 Human Genetics &amp; Pedigree — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html" class="active">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.12 / 18 · BLOCK D</div>
+<h1 data-zh="人類遺傳與家系 (Human Genetics &amp; Pedigree)" data-en="Human Genetics &amp; Pedigree">人類遺傳與家系 (Human Genetics &amp; Pedigree)</h1>
+<p class="subtitle" data-lang="zh">從家系符號到 OMIM——AD、AR、XD、XR、Mt 五種遺傳模式判讀與貝氏更新計算復發風險。</p>
+<p class="subtitle" data-lang="en">From pedigree symbols to OMIM — AD, AR, XD, XR, mitochondrial inheritance patterns and Bayesian risk updates.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="為什麼人類遺傳要從家系著手？" data-en="Why start human genetics with pedigrees?">為什麼人類遺傳要從家系著手？</h2>
+<div data-lang="zh">
+<p>人類無法做設計性的雜交實驗，但<strong>家系圖 (pedigree)</strong> 提供了現成的「自然實驗」紀錄：把多代家庭成員的表現型、性別、親屬關係系統化呈現，就能推測致病等位基因的<strong>遺傳模式 (mode of inheritance, MOI)</strong>，進而估算後代的<strong>復發風險 (recurrence risk)</strong>。</p>
+<p>1995 年 Bennett 等人發表的<strong>標準化家系符號</strong> (PSTF, Pedigree Standardization Task Force) 至今仍是臨床遺傳諮詢的通用語言。配合 <strong>OMIM</strong> (Online Mendelian Inheritance in Man, Amberger 2019) 已收錄超過 <strong>6,000 個</strong>具有明確分子基礎的表現型，家系判讀成為連結臨床表型與分子診斷的橋樑。</p>
+</div>
+<div data-lang="en">
+<p>Humans cannot be experimentally crossed, but <strong>pedigrees</strong> serve as ready-made "natural experiments" — by systematically depicting multi-generational phenotypes, sex, and kinship, we can infer the <strong>mode of inheritance (MOI)</strong> of disease alleles and compute <strong>recurrence risk</strong> for offspring.</p>
+<p>The 1995 <strong>Pedigree Standardization Task Force (PSTF)</strong> symbols (Bennett et al.) remain the universal language of clinical genetic counseling. Combined with <strong>OMIM</strong> (Amberger 2019), which catalogs &gt;6,000 phenotypes with defined molecular basis, pedigree reading bridges clinical phenotypes and molecular diagnosis.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>家系判讀是貝氏推理的應用——先驗機率 (族群盛行率/Hardy-Weinberg)、條件機率 (家族成員觀測表現型)、聯合機率與後驗機率 (待測者帶因/致病的最終風險)。</span>
+<span data-lang="en"><strong>Key insight:</strong> Pedigree analysis is applied Bayesian reasoning — combining prior (population prevalence/Hardy-Weinberg), conditional (observed phenotypes among relatives), joint, and posterior (final carrier/disease risk for the consultand).</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="家系符號" data-en="SYMBOLS">家系符號</div>
+<h2 data-zh="一、標準家系符號 (PSTF 1995)" data-en="I. Standard pedigree symbols (PSTF 1995)">一、標準家系符號 (PSTF 1995)</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="符號" data-en="Symbol">符號</th><th data-zh="意義" data-en="Meaning">意義</th><th data-zh="使用情境" data-en="Use">使用情境</th></tr></thead>
+<tbody>
+<tr><td>□</td><td data-zh="男性 (未受影響)" data-en="Male (unaffected)">男性 (未受影響)</td><td data-zh="一般家庭成員" data-en="Standard family member">一般家庭成員</td></tr>
+<tr><td>○</td><td data-zh="女性 (未受影響)" data-en="Female (unaffected)">女性 (未受影響)</td><td data-zh="一般家庭成員" data-en="Standard family member">一般家庭成員</td></tr>
+<tr><td>◇</td><td data-zh="性別未知/未指定" data-en="Sex unknown/unspecified">性別未知/未指定</td><td data-zh="未出生胎兒、保密、性別認同" data-en="Fetus, confidentiality, gender identity">未出生胎兒</td></tr>
+<tr><td>■ ●</td><td data-zh="受影響 (affected)" data-en="Affected">受影響 (affected)</td><td data-zh="表現型陽性者，實心" data-en="Filled = expressing phenotype">表現型陽性，實心</td></tr>
+<tr><td>⊘ ⊘</td><td data-zh="已逝 (deceased)" data-en="Deceased">已逝 (deceased)</td><td data-zh="符號上加斜線" data-en="Diagonal slash through symbol">符號加斜線</td></tr>
+<tr><td>= 雙橫線</td><td data-zh="近親婚姻 (consanguinity)" data-en="Consanguinity">近親婚姻</td><td data-zh="兩位配偶間雙橫線連接" data-en="Double horizontal line between mates">兩配偶間雙橫線</td></tr>
+<tr><td>→ P</td><td data-zh="先證者 (proband)" data-en="Proband">先證者 (proband)</td><td data-zh="箭頭指向 + P 字標註" data-en="Arrow + 'P' label">家系中第一位求診者</td></tr>
+<tr><td>● 點</td><td data-zh="帶因者 (carrier)" data-en="Carrier">帶因者 (carrier)</td><td data-zh="符號中央加點，未表現" data-en="Central dot — heterozygous, unaffected">符號中央加點</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>常見錯誤：</strong>不要把「未檢測 (untested)」與「未受影響 (unaffected)」混為一談——前者只是缺資料 (應留空白或 ?)，後者是觀察到的陰性表型 (空心符號)。對遲發性疾病 (HD、BRCA 相關癌症)，年齡也應註記。</span>
+<span data-lang="en"><strong>Common error:</strong> Do not conflate "untested" with "unaffected" — the former is missing data (use blank/?), the latter an observed negative phenotype (open symbol). For late-onset disorders (HD, BRCA cancers), age at exam should be annotated.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="五大遺傳模式" data-en="FIVE MOIS">五大遺傳模式</div>
+<h2 data-zh="二、AD / AR / XR / XD / Mt 特徵比較" data-en="II. AD / AR / XR / XD / Mt — feature comparison">二、AD / AR / XR / XD / Mt 特徵比較</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="遺傳模式" data-en="MOI">遺傳模式</th><th data-zh="家系特徵" data-en="Pedigree pattern">家系特徵</th><th data-zh="性別比" data-en="Sex ratio">性別比</th><th data-zh="典型疾病" data-en="Typical disorders">典型疾病</th></tr></thead>
+<tbody>
+<tr><td><strong>AD</strong> <span data-zh="常染色體顯性" data-en="Autosomal dominant">常染色體顯性</span></td><td data-zh="每代都有患者；垂直傳遞；不跳代" data-en="Affected in every generation; vertical transmission">每代都有患者；垂直傳遞</td><td data-zh="男女相等" data-en="M ≈ F">男女相等</td><td>Huntington, Marfan, achondroplasia, NF1</td></tr>
+<tr><td><strong>AR</strong> <span data-zh="常染色體隱性" data-en="Autosomal recessive">常染色體隱性</span></td><td data-zh="跳代；患者父母多為帶因；近親婚姻提高風險" data-en="Skips generations; carrier parents; consanguinity ↑">跳代；近親婚姻 ↑</td><td data-zh="男女相等" data-en="M ≈ F">男女相等</td><td>CF, SCA, PKU, Tay-Sachs</td></tr>
+<tr><td><strong>XR</strong> <span data-zh="X 連鎖隱性" data-en="X-linked recessive">X 連鎖隱性</span></td><td data-zh="男性患者居多；母方帶因；舅舅外孫模式" data-en="Mostly affected males; carrier mothers; uncle→nephew">男性居多；外祖父→外孫</td><td data-zh="男 ≫ 女" data-en="M ≫ F">男 ≫ 女</td><td data-zh="血友病 A、DMD、紅綠色盲、G6PD" data-en="Hemophilia A, DMD, color blindness, G6PD">血友病 A, DMD, 色盲</td></tr>
+<tr><td><strong>XD</strong> <span data-zh="X 連鎖顯性" data-en="X-linked dominant">X 連鎖顯性</span></td><td data-zh="父傳所有女兒、不傳兒子；女性受影響略多" data-en="Affected father → all daughters, no sons; F ≈ 2× M">父傳女不傳子</td><td data-zh="女 ≈ 2 × 男" data-en="F ≈ 2× M">女 ≈ 2 × 男</td><td data-zh="X 連鎖低磷血症、Rett (♂ 致死)" data-en="X-linked hypophosphatemia, Rett (lethal in ♂)">X 連鎖低磷血症, Rett</td></tr>
+<tr><td><strong>Mt</strong> <span data-zh="粒線體" data-en="Mitochondrial">粒線體</span></td><td data-zh="母系遺傳；男性受影響但不傳子代" data-en="Matrilineal; affected males do not transmit">母系遺傳；男性不傳</td><td data-zh="男女相當" data-en="M ≈ F (per generation)">男女相當</td><td>LHON, MELAS, MERRF</td></tr>
+</tbody></table>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>判讀小撇步：</strong>看到「父子皆患而女兒不患」→ 強烈暗示 Y-linked 或巧合；看到「跳代且近親」→ AR；看到「每代都有且男女相等」→ AD；「男多女少且舅舅模式」→ XR；「父患女兒全患兒子全不患」→ XD。</span>
+<span data-lang="en"><strong>Reading shortcut:</strong> "Father-son both affected, daughters not" → Y-linked or coincidence; "skips generations + consanguinity" → AR; "every generation, equal sexes" → AD; "more males, uncle pattern" → XR; "affected father → all daughters affected, no sons" → XD.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="家系判讀練習 (點擊揭曉)" data-en="Pedigree reading practice (click to reveal)">家系判讀練習 (點擊揭曉)</h2>
+<div data-lang="zh"><p>下方 5 個簡化家系，先依文字描述判斷最可能的遺傳模式，再點擊揭曉答案與依據。</p></div>
+<div data-lang="en"><p>Five simplified pedigrees below — guess the most likely MOI from the description, then click to reveal answer and reasoning.</p></div>
+<div class="interactive-panel">
+<div id="pedQuiz"></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="貝氏風險" data-en="BAYESIAN RISK">貝氏風險</div>
+<h2 data-zh="三、用貝氏定理計算復發風險" data-en="III. Bayesian recurrence risk calculation">三、用貝氏定理計算復發風險</h2>
+<div data-lang="zh">
+<p>典型情境：DMD 是 XR，求一位「母親有患病弟弟，但她自己生了 2 個健康兒子」的女性，目前她仍是帶因者的機率？</p>
+<ul>
+<li><strong>先驗 (prior)：</strong>她媽媽必為帶因者 → 她本人為帶因的先驗機率 = 1/2。</li>
+<li><strong>條件 (conditional)：</strong>若她是帶因，2 子皆未受影響的機率 = (1/2)² = 1/4；若非帶因，2 子皆健康機率 = 1。</li>
+<li><strong>聯合 (joint)：</strong>帶因情境 = 1/2 × 1/4 = 1/8；非帶因情境 = 1/2 × 1 = 1/2。</li>
+<li><strong>後驗 (posterior)：</strong>P(carrier | 2 healthy sons) = (1/8) / (1/8 + 1/2) = 1/5 = 0.20。</li>
+</ul>
+<p>每多生一個健康兒子，她仍為帶因者的後驗機率就會被「縮減」一次——這就是貝氏更新的力量。實務上還要納入 <strong>CK</strong> 數值、線粒體基因檢測、外祖母帶因可能性等因素。</p>
+</div>
+<div data-lang="en">
+<p>Classic scenario: DMD is XR. A woman has an affected younger brother but has herself produced 2 unaffected sons. What is her current carrier probability?</p>
+<ul>
+<li><strong>Prior:</strong> her mother must be a carrier → her own prior carrier probability = 1/2.</li>
+<li><strong>Conditional:</strong> if carrier, P(2 unaffected sons) = (1/2)² = 1/4; if non-carrier, P = 1.</li>
+<li><strong>Joint:</strong> carrier branch = 1/2 × 1/4 = 1/8; non-carrier branch = 1/2 × 1 = 1/2.</li>
+<li><strong>Posterior:</strong> P(carrier | 2 healthy sons) = (1/8) / (1/8 + 1/2) = 1/5 = 0.20.</li>
+</ul>
+<p>Each additional healthy son further shrinks her posterior carrier probability — this is Bayesian updating in action. In practice, integrate CK levels, mitochondrial DNA tests, and grandmother carrier probability too.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="步驟" data-en="Step">步驟</th><th data-zh="帶因 (carrier)" data-en="Carrier">帶因 (carrier)</th><th data-zh="非帶因 (non-carrier)" data-en="Non-carrier">非帶因 (non-carrier)</th></tr></thead>
+<tbody>
+<tr><td>Prior</td><td>1/2</td><td>1/2</td></tr>
+<tr><td>Conditional (2 healthy sons)</td><td>(1/2)² = 1/4</td><td>1</td></tr>
+<tr><td>Joint</td><td>1/8</td><td>1/2 = 4/8</td></tr>
+<tr><td><strong>Posterior</strong></td><td><strong>1/8 ÷ 5/8 = 1/5</strong></td><td><strong>4/5</strong></td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、家系遺傳模式判讀流程" data-en="IV. MOI diagnostic flow">四、家系遺傳模式判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="MOI 判讀步驟" data-en="MOI Diagnostic Flow">MOI 判讀步驟</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="父系與母系均有患者且每代都出現？→ AD；若僅一側則考慮 de novo 或外顯不全。" data-en="Affected on both parental sides every generation? → AD; if one side only, consider de novo or incomplete penetrance.">父系與母系均有患者且每代都出現？→ AD</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="患者父母皆未受影響 (跳代)、有近親婚姻或多手足發病？→ AR。" data-en="Unaffected parents (skipping), consanguinity, multiple affected sibs? → AR.">跳代且近親→ AR</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="男性遠多於女性、母方傳遞、舅舅外孫模式？→ XR。" data-en="Males ≫ females, transmission through mothers, uncle-nephew pattern? → XR.">男多女少、母方傳遞→ XR</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="患病父親 → 所有女兒患、所有兒子不患？→ XD。" data-en="Affected father → ALL daughters affected, NO sons affected? → XD.">父傳女不傳子→ XD</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="只透過母系傳遞、男女皆患但男性不傳？→ 粒線體 (Mt)；考慮 heteroplasmy。" data-en="Strictly matrilineal, males affected but do not transmit? → mitochondrial; consider heteroplasmy.">純母系傳遞→ Mt</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="無法歸類？考慮外顯不全 (penetrance)、表現多樣性 (expressivity)、嵌合 (mosaicism)、基因型印記 (imprinting, Ch.13/Ch.16)。" data-en="Atypical? Consider incomplete penetrance, variable expressivity, mosaicism, imprinting (Ch.13/Ch.16).">非典型→ 外顯不全/印記</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="近親與 ROH" data-en="CONSANGUINITY">近親與 ROH</div>
+<h2 data-zh="五、近親係數 F、ROH 與隱性疾病風險" data-en="V. Inbreeding coefficient F, ROH, recessive risk">五、近親係數 F、ROH 與隱性疾病風險</h2>
+<div data-lang="zh">
+<p><strong>近親係數 (inbreeding coefficient, F)</strong> 表示一個個體在某基因座上「兩個等位基因由共同祖先 IBD 遺傳」的機率。</p>
+<ul>
+<li>表兄妹結婚 (first cousins)：F = 1/16 = 0.0625</li>
+<li>叔姪/二度血親：F = 1/8 = 0.125</li>
+<li>兄妹/親子 (incest)：F = 1/4 = 0.25</li>
+</ul>
+<p>近親婚姻後代隱性遺傳病風險顯著上升：以盛行率 1/10,000 的 AR 疾病為例，一般人群子代風險 ~0.0001；表兄妹後代 ~0.00625——上升 60 倍以上。在 NGS 時代，<strong>ROH (runs of homozygosity)</strong> 取代了血緣詢問——SNP array 或 WGS 直接量測長段同型基因組區段，&gt; 5 Mb 的 ROH 暗示近期共同祖先。</p>
+<p>常用工具：<strong>PLINK --homozyg</strong> (ROH 偵測)、<strong>BCFtools roh</strong>、<strong>Exomiser</strong> (Smedley 2015 — 將 ROH + 表型結合排序候選變異)、<strong>Phenolyzer</strong> (Yang 2015)。</p>
+</div>
+<div data-lang="en">
+<p>The <strong>inbreeding coefficient F</strong> is the probability that the two alleles at a locus are <em>identical by descent</em> (IBD) from a common ancestor.</p>
+<ul>
+<li>First cousins: F = 1/16 = 0.0625</li>
+<li>Uncle-niece / second-degree: F = 1/8 = 0.125</li>
+<li>Sibling / parent-child (incest): F = 1/4 = 0.25</li>
+</ul>
+<p>Risk of recessive disorders rises sharply: for an AR disease with population prevalence 1/10,000, general-population offspring risk ~0.0001 vs first-cousin offspring ~0.00625 — over 60-fold higher. In the NGS era, <strong>runs of homozygosity (ROH)</strong> replace pedigree interviews — SNP array or WGS directly measures long homozygous segments; ROH &gt; 5 Mb suggests recent common ancestry.</p>
+<p>Common tools: <strong>PLINK --homozyg</strong>, <strong>BCFtools roh</strong>, <strong>Exomiser</strong> (Smedley 2015 — ranks variants combining ROH + phenotype), <strong>Phenolyzer</strong> (Yang 2015).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、用 R 與 Python 處理家系" data-en="VI. Pedigree handling in R &amp; Python">六、用 R 與 Python 處理家系</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># kinship2: pedigree object + IBD coefficient</span>
+<span class="kw">library</span>(kinship2)
+ped &lt;- <span class="kw">pedigree</span>(id      = <span class="kw">c</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">3</span>,<span class="num">4</span>,<span class="num">5</span>,<span class="num">6</span>),
+                 dadid   = <span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">3</span>,<span class="num">3</span>),
+                 momid   = <span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">4</span>,<span class="num">4</span>),
+                 sex     = <span class="kw">c</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">1</span>),
+                 affected= <span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>))
+<span class="kw">plot</span>(ped)
+<span class="kw">kinship</span>(ped)        <span class="comment"># 親緣係數矩陣 (φ); 2φ = IBD coefficient</span>
+
+<span class="comment"># 貝氏帶因者更新: 1 個患弟 + 2 個健康兒子</span>
+prior &lt;- <span class="kw">c</span>(carrier=<span class="num">0.5</span>, non=<span class="num">0.5</span>)
+cond  &lt;- <span class="kw">c</span>(carrier=(<span class="num">1</span>/<span class="num">2</span>)^<span class="num">2</span>, non=<span class="num">1</span>)
+joint &lt;- prior * cond
+post  &lt;- joint / <span class="kw">sum</span>(joint)
+<span class="kw">print</span>(post)         <span class="comment"># carrier ≈ 0.2, non ≈ 0.8</span>
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># networkx + matplotlib: simple pedigree</span>
+<span class="kw">import</span> networkx <span class="kw">as</span> nx
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+G = nx.DiGraph()
+G.add_edges_from([(<span class="str">"I-1"</span>,<span class="str">"II-1"</span>),(<span class="str">"I-2"</span>,<span class="str">"II-1"</span>),
+                  (<span class="str">"I-1"</span>,<span class="str">"II-2"</span>),(<span class="str">"I-2"</span>,<span class="str">"II-2"</span>),
+                  (<span class="str">"II-1"</span>,<span class="str">"III-1"</span>),(<span class="str">"II-spouse"</span>,<span class="str">"III-1"</span>)])
+affected = {<span class="str">"III-1"</span>}
+colors = [<span class="str">"#7c2d4a"</span> <span class="kw">if</span> n <span class="kw">in</span> affected <span class="kw">else</span> <span class="str">"#f0e3e8"</span> <span class="kw">for</span> n <span class="kw">in</span> G.nodes]
+nx.draw(G, with_labels=<span class="kw">True</span>, node_color=colors, node_size=<span class="num">900</span>)
+plt.show()
+
+<span class="comment"># Bayesian carrier update</span>
+prior = {<span class="str">"carrier"</span>: <span class="num">0.5</span>, <span class="str">"non"</span>: <span class="num">0.5</span>}
+cond  = {<span class="str">"carrier"</span>: (<span class="num">0.5</span>)**<span class="num">2</span>, <span class="str">"non"</span>: <span class="num">1.0</span>}
+joint = {k: prior[k]*cond[k] <span class="kw">for</span> k <span class="kw">in</span> prior}
+Z = <span class="kw">sum</span>(joint.values())
+post = {k: v/Z <span class="kw">for</span> k,v <span class="kw">in</span> joint.items()}
+<span class="func">print</span>(post)         <span class="comment"># {'carrier': 0.2, 'non': 0.8}</span>
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 下列哪個遺傳模式，父親絕對不會把致病等位基因傳給兒子？" data-en="Q1. In which MOI can a father NEVER transmit the disease allele to a son?">Q1. 下列哪個遺傳模式，父親絕對不會把致病等位基因傳給兒子？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="常染色體顯性 (AD)" data-en="Autosomal dominant">常染色體顯性 (AD)</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="常染色體隱性 (AR)" data-en="Autosomal recessive">常染色體隱性 (AR)</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="X 連鎖 (XR 或 XD)" data-en="X-linked (XR or XD)">X 連鎖 (XR 或 XD)</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="粒線體 (Mt)" data-en="Mitochondrial">粒線體 (Mt)</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">兒子的 Y 來自父親、X 來自母親，因此 X 連鎖致病等位基因不可能從父親傳給兒子 (沒有「父→子」X)。粒線體更嚴格——父親完全不傳。</span><span data-lang="en">A son receives Y from father, X from mother; therefore an X-linked allele cannot pass father→son. Mitochondrial is even stricter — fathers never transmit at all.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 一對父母皆為某 AD 顯性疾病雜合子 (Aa)，第二胎不患該病的機率為何？" data-en="Q2. Both parents are heterozygous (Aa) for an AD disorder. P(2nd child unaffected) = ?">Q2. 一對父母皆為某 AD 顯性疾病雜合子 (Aa)，第二胎不患該病的機率為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>1/16</span></div>
+<div class="quiz-opt"><span>B.</span><span>1/2</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span>1/4 (aa)</span></div>
+<div class="quiz-opt"><span>D.</span><span>3/4</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">AD 中 Aa 或 AA 皆患，唯有 aa 不患。Aa × Aa → 1/4 aa = 不患的機率。每一胎獨立。</span><span data-lang="en">In AD, only aa is unaffected. Aa × Aa → 1/4 aa = unaffected probability. Each conception is independent.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 母親為 m.3243A&gt;G (MELAS) heteroplasmy 50%，其子代表現型最可能呈現？" data-en="Q3. A mother carries m.3243A>G (MELAS) at 50% heteroplasmy. Most likely offspring presentation?">Q3. 母親為 m.3243A&gt;G (MELAS) heteroplasmy 50%，其子代表現型最可能呈現？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="所有子女皆 50% heteroplasmy、症狀一致" data-en="All offspring 50% heteroplasmy with identical symptoms">所有子女皆 50% heteroplasmy、症狀一致</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="子女 heteroplasmy 比例不一 (遺傳瓶頸)、表現型差異大" data-en="Variable heteroplasmy (mtDNA bottleneck), highly variable phenotypes">子女 heteroplasmy 比例不一、表現型差異大</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="僅兒子受影響" data-en="Only sons affected">僅兒子受影響</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="所有子女皆健康" data-en="All offspring healthy">所有子女皆健康</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">粒線體 DNA 透過卵母細胞遺傳瓶頸 (mtDNA bottleneck) 隨機分配，子代之間 heteroplasmy 比例差異大，臨床表現可從無症狀到嚴重 MELAS 不等。男女皆可患。</span><span data-lang="en">mtDNA passes through an oocyte bottleneck, randomly partitioning heteroplasmy. Offspring vary widely in mutant load and clinical severity, ranging from asymptomatic to severe MELAS. Both sexes can be affected.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="evolutionary-genetics.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.11 演化遺傳" data-en="Ch.11 Evolutionary Genetics">Ch.11 演化遺傳</span></a>
+<a href="genetic-disorders.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.13 遺傳疾病" data-en="Ch.13 Genetic Disorders">Ch.13 遺傳疾病</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.12 Human Genetics &amp; Pedigree</footer>
+<script src="i18n.js"></script>
+<script>
+// Pedigree MOI quiz
+(function(){
+  const data = [
+    {zh:"家系 1：每代均有患者，男女各半，從祖父 → 父親 → 兒子皆患。", en:"Pedigree 1: Affected in every generation, equal sexes, grandfather→father→son.", a_zh:"AD (常染色體顯性)", a_en:"AD (autosomal dominant)", why_zh:"垂直傳遞 + 不跳代 + 男女相等。", why_en:"Vertical transmission, no skipping, equal sexes."},
+    {zh:"家系 2：父母健康，4 個子女中 2 個發病，男女各 1；父母為表兄妹。", en:"Pedigree 2: Unaffected parents, 2/4 children affected (1M+1F); parents are first cousins.", a_zh:"AR (常染色體隱性)", a_en:"AR (autosomal recessive)", why_zh:"跳代 + 近親 + 男女皆患。", why_en:"Skipping + consanguinity + both sexes affected."},
+    {zh:"家系 3：外祖父患病，母親健康，2 個舅舅有 1 個患，兒子有 1 個患；無女性患者。", en:"Pedigree 3: Affected maternal grandfather, carrier mother, 1 of 2 maternal uncles affected, 1 of 2 sons affected; no affected females.", a_zh:"XR (X 連鎖隱性)", a_en:"XR (X-linked recessive)", why_zh:"舅舅外孫模式 + 男性受影響 + 母方傳遞。", why_en:"Uncle-nephew pattern through carrier mothers, no affected females."},
+    {zh:"家系 4：父親患病，他的 3 個女兒全患、2 個兒子全健康。", en:"Pedigree 4: Affected father → all 3 daughters affected, 2 sons unaffected.", a_zh:"XD (X 連鎖顯性)", a_en:"XD (X-linked dominant)", why_zh:"父傳所有女兒、不傳兒子 = XD 標誌。", why_en:"Father→all daughters, no sons = XD hallmark."},
+    {zh:"家系 5：外祖母患病，她所有 4 個子女皆患；患病兒子有 3 個孩子皆健康；患病女兒所有 3 個孩子皆患。", en:"Pedigree 5: Affected maternal grandmother → all 4 children affected; affected son's 3 children all unaffected; affected daughter's 3 children all affected.", a_zh:"Mt (粒線體)", a_en:"Mt (mitochondrial)", why_zh:"嚴格母系傳遞 + 男性受影響但不傳。", why_en:"Strict matrilineal transmission; affected males do not transmit."}
+  ];
+  const box = document.getElementById('pedQuiz');
+  function L(){ return window.I18n ? window.I18n.get() : 'en'; }
+  function render(){
+    const lang = L();
+    box.innerHTML = '';
+    data.forEach((d,i)=>{
+      const wrap = document.createElement('div');
+      wrap.style.cssText = 'background:var(--c-surface-alt);border-radius:8px;padding:14px 18px;margin-bottom:12px';
+      const desc = document.createElement('p');
+      desc.style.cssText = 'margin:0 0 8px 0;font-size:.92rem;font-weight:600;color:var(--c-ink)';
+      desc.textContent = (lang==='zh'?d.zh:d.en);
+      wrap.appendChild(desc);
+      const btn = document.createElement('button');
+      btn.className = 'toggle-btn toggle-btn-sm';
+      btn.style.cssText = 'background:var(--c-accent);color:#fff;border:none;padding:4px 14px;border-radius:6px;font-size:.78rem;cursor:pointer';
+      btn.textContent = (lang==='zh'?'揭曉答案':'Reveal');
+      const ans = document.createElement('div');
+      ans.style.cssText = 'display:none;margin-top:8px;padding:8px 12px;background:var(--c-accent-light);border-radius:6px;font-size:.88rem;color:var(--c-accent-dark)';
+      ans.innerHTML = '<strong>'+(lang==='zh'?d.a_zh:d.a_en)+'</strong> — '+(lang==='zh'?d.why_zh:d.why_en);
+      btn.addEventListener('click',()=>{ ans.style.display = ans.style.display==='none'?'block':'none'; });
+      wrap.appendChild(btn);
+      wrap.appendChild(ans);
+      box.appendChild(wrap);
+    });
+  }
+  document.addEventListener('langchange', render);
+  render();
+  // quiz answer reveal
+  document.querySelectorAll('.quiz-opt').forEach(o=>{
+    o.addEventListener('click',function(){
+      const q = this.closest('.quiz-q');
+      q.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('correct','wrong'));
+      const fb = q.querySelector('.quiz-feedback');
+      if(this.dataset.correct){
+        this.classList.add('correct');
+        fb.classList.add('show','correct-fb');
+        fb.classList.remove('wrong-fb');
+      } else {
+        this.classList.add('wrong');
+        q.querySelector('.quiz-opt[data-correct]').classList.add('correct');
+        fb.classList.add('show','wrong-fb');
+        fb.classList.remove('correct-fb');
+      }
+    });
+  });
+  // progress bar
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement;
+    const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+    document.getElementById('progressBar').style.width=p+'%';
+  });
+  // code tabs
+  document.querySelectorAll('.code-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const tabs=b.closest('.code-tabs');
+      tabs.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+      tabs.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));
+    });
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.5 DNA Structure &amp; Replication — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html" class="active">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.5 / 18 · BLOCK B</div>
+<h1 data-zh="DNA 結構與複製 (DNA Structure &amp; Replication)" data-en="DNA Structure &amp; Replication">DNA 結構與複製 (DNA Structure &amp; Replication)</h1>
+<p class="subtitle" data-lang="zh">從 Watson-Crick 雙螺旋到 T2T-CHM13——DNA 化學結構、半保留複製、複製叉、端粒、人類完整基因組組裝。</p>
+<p class="subtitle" data-lang="en">From Watson-Crick double helix to T2T-CHM13 — DNA chemistry, semi-conservative replication, replication forks, telomeres, complete human genome assembly.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從化學分子到遺傳訊息" data-en="From chemistry to information">從化學分子到遺傳訊息</h2>
+<div data-lang="zh">
+<p>1953 年 <strong>Watson、Crick、Wilkins、Franklin</strong> 揭露 DNA 為<strong>反向平行雙螺旋</strong>，立刻揭示了兩項核心：(1) <strong>鹼基互補</strong>解釋遺傳訊息如何被精確複製；(2) <strong>核苷酸序列</strong>本身就是訊息的載體。1958 年 Meselson-Stahl 用 <sup>15</sup>N 密度梯度離心實驗 (CsCl) 確認<strong>半保留複製 (semi-conservative)</strong>——每股母鏈作為新鏈的模板。</p>
+<p>2022 年 Telomere-to-Telomere (T2T) Consortium 發表的 <strong>CHM13 v2.0</strong> 首次完成人類完整基因組組裝 (~3.05 Gbp)，補足了 GRCh38 缺失的 ~200 Mbp，包含 5 個 acrocentric 短臂 (rDNA arrays)、centromeric α-satellite、以及全部端粒。這代表 70 年前 Watson-Crick 模型推導出的「序列即訊息」終於在<strong>單一細胞株</strong>層次完整封箱。</p>
+</div>
+<div data-lang="en">
+<p>In 1953, <strong>Watson, Crick, Wilkins, and Franklin</strong> revealed DNA as an <strong>antiparallel double helix</strong>, immediately exposing two key insights: (1) <strong>base complementarity</strong> explains faithful replication, and (2) the <strong>nucleotide sequence</strong> itself carries the genetic information. In 1958, Meselson-Stahl confirmed <strong>semi-conservative replication</strong> via <sup>15</sup>N CsCl density-gradient centrifugation — each parental strand templates a new strand.</p>
+<p>In 2022, the Telomere-to-Telomere (T2T) Consortium released <strong>CHM13 v2.0</strong>, the first complete human genome assembly (~3.05 Gbp), filling ~200 Mbp absent from GRCh38, including all five acrocentric short arms (rDNA arrays), centromeric α-satellite, and every telomere. The 70-year arc from Watson-Crick to a fully closed single-cell-line genome is complete.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>DNA 結構與複製機制其實是「同一個答案」——雙螺旋的<strong>反向平行</strong> + <strong>鹼基互補</strong>不只是好看的化學形狀，它直接決定了複製、修復、轉錄、重組等所有後續機制。先把結構讀懂，後面五章 (基因表現、突變、修復、重組) 都會變得自然。</span>
+<span data-lang="en"><strong>Key insight:</strong> DNA structure and replication are really one answer — antiparallel strands plus base complementarity are not merely tidy chemistry; they directly dictate replication, repair, transcription, and recombination. Master the structure, and Chapters 6–8 become natural.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="化學結構" data-en="CHEMISTRY">化學結構</div>
+<h2 data-zh="一、核苷酸、磷酸二酯鍵與雙螺旋" data-en="I. Nucleotides, phosphodiester bonds, and the helix">一、核苷酸、磷酸二酯鍵與雙螺旋</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🧱</div><h4 data-zh="核苷酸 (Nucleotide)" data-en="Nucleotide">核苷酸 (Nucleotide)</h4>
+<div data-lang="zh"><p>三元素：<strong>去氧核糖 (deoxyribose)</strong> + <strong>磷酸基 (phosphate)</strong> + <strong>含氮鹼基 (A/T/G/C)</strong>。鹼基分兩類：<em>嘌呤 (purine)</em> A、G (雙環)；<em>嘧啶 (pyrimidine)</em> T、C (單環)。</p><p>磷酸由前一核苷酸的 <strong>3'-OH</strong> 攻擊下一核苷酸的 <strong>5'-α-phosphate</strong>，形成 <strong>3'→5' phosphodiester bond</strong>，定義 DNA 鏈的<strong>方向性</strong>。</p></div>
+<div data-lang="en"><p>Three parts: <strong>deoxyribose</strong> + <strong>phosphate</strong> + <strong>nitrogenous base (A/T/G/C)</strong>. Bases split into <em>purines</em> A, G (bicyclic) and <em>pyrimidines</em> T, C (monocyclic).</p><p>The 3'-OH of one nucleotide attacks the 5'-α-phosphate of the next, forming a <strong>3'→5' phosphodiester bond</strong> that fixes strand <strong>polarity</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">🌀</div><h4 data-zh="雙螺旋 (Double Helix)" data-en="Double Helix">雙螺旋 (Double Helix)</h4>
+<div data-lang="zh"><p><strong>B-form DNA</strong> (生理狀態主要形式)：右旋、每圈 10.5 bp、寬 2 nm、螺距 3.4 nm。兩股<strong>反向平行 (antiparallel)</strong>——一股 5'→3'，另一股 3'→5'。</p><p>鹼基配對：<strong>A=T (2 個氫鍵)</strong>、<strong>G≡C (3 個氫鍵)</strong>，G-C 含量高的區域 Tm 較高。雙螺旋有<strong>大溝 (major groove)</strong> 與<strong>小溝 (minor groove)</strong>——TF 多在 major groove 讀序列。</p></div>
+<div data-lang="en"><p><strong>B-form DNA</strong> (the dominant physiological form): right-handed, 10.5 bp/turn, 2 nm wide, 3.4 nm pitch. The two strands are <strong>antiparallel</strong> — one 5'→3', the other 3'→5'.</p><p>Base pairing: <strong>A=T (2 H-bonds)</strong>, <strong>G≡C (3 H-bonds)</strong>; GC-rich regions have higher Tm. The helix shows a <strong>major</strong> and <strong>minor groove</strong> — transcription factors mostly read the major groove.</p></div>
+</div>
+<div class="card"><div class="card-icon">📐</div><h4 data-zh="DNA 拓樸 (Topology)" data-en="DNA Topology">DNA 拓樸 (Topology)</h4>
+<div data-lang="zh"><p>細胞中 DNA 為<strong>負超螺旋 (negatively supercoiled)</strong>，方便 helicase 解螺旋。複製、轉錄會產生<strong>正超螺旋張力</strong>，由 <strong>Topoisomerase I</strong> (切一股、放鬆) 與 <strong>Topoisomerase II</strong> (切雙股、解纏繞)排除。Topo II 是化療標靶 (etoposide、doxorubicin)。</p></div>
+<div data-lang="en"><p>Cellular DNA is <strong>negatively supercoiled</strong>, easing helicase unwinding. Replication and transcription generate <strong>positive supercoils</strong> relieved by <strong>Topoisomerase I</strong> (single-strand nick) and <strong>Topoisomerase II</strong> (double-strand passage). Topo II is a chemotherapy target (etoposide, doxorubicin).</p></div>
+</div>
+<div class="card"><div class="card-icon">🧬</div><h4 data-zh="其他 DNA 構型" data-en="Other DNA forms">其他 DNA 構型</h4>
+<div data-lang="zh"><p><strong>A-form</strong>：脫水 / DNA-RNA 雜合；<strong>Z-form</strong>：左旋、出現在 GC-alternating 高甲基化區、與 ADAR 結合相關；<strong>G-quadruplex (G4)</strong>：富 G 重複序列形成四鏈疊片，調控端粒、原致癌基因 (c-MYC) 啟動子。</p></div>
+<div data-lang="en"><p><strong>A-form</strong>: dehydrated / DNA-RNA hybrids; <strong>Z-form</strong>: left-handed at GC-alternating, hypermethylated tracts; binds ADAR; <strong>G-quadruplex (G4)</strong>: stacked tetrads from G-rich repeats, regulates telomeres and proto-oncogene promoters (c-MYC).</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="二、鹼基互補互動練習" data-en="II. Base-pairing trainer">二、鹼基互補互動練習</h2>
+<div data-lang="zh"><p>輸入任意 DNA 序列 (僅 A/T/G/C)，自動計算互補鏈、反向互補鏈、GC% 與 Tm (Wallace 規則 / 鄰近熱力學近似)。</p></div>
+<div data-lang="en"><p>Enter any DNA sequence (A/T/G/C only). The complement, reverse-complement, GC%, and Tm (Wallace rule / nearest-neighbour approximation) update live.</p></div>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="輸入序列 (5'→3')" data-en="Input sequence (5'→3')">輸入序列 (5'→3')</span><span id="seqLen">12 nt</span></label>
+<input type="text" id="seqInput" value="ATGCGTAGCATC" style="width:100%;padding:10px 14px;border:1px solid var(--c-border);border-radius:8px;font-family:var(--font-mono);font-size:.95rem;letter-spacing:2px"></div>
+<div style="margin-top:14px;font-family:var(--font-mono);font-size:.88rem">
+  <div><span data-zh="5'→3' 模板  " data-en="5'→3' template ">5'→3' 模板  </span><span id="outTemplate" style="color:var(--c-accent-dark);font-weight:600"></span></div>
+  <div><span data-zh="3'→5' 互補  " data-en="3'→5' compl.  ">3'→5' 互補  </span><span id="outComp" style="color:var(--c-highlight)"></span></div>
+  <div><span data-zh="5'→3' 反互補" data-en="5'→3' revcomp">5'→3' 反互補</span><span id="outRev" style="color:#0c8a5e"></span></div>
+</div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statGC">GC% —</span>
+  <span class="sim-stat info" id="statTm">Tm —</span>
+  <span class="sim-stat fail" id="statN">N —</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="複製機制" data-en="REPLICATION">複製機制</div>
+<h2 data-zh="三、Meselson-Stahl 與複製叉" data-en="III. Meselson-Stahl &amp; the replication fork">三、Meselson-Stahl 與複製叉</h2>
+<div data-lang="zh">
+<p>Meselson-Stahl (1958) 將 <em>E. coli</em> 培養在 <sup>15</sup>NH<sub>4</sub>Cl 中 (重氮)，再轉至 <sup>14</sup>N (輕氮)，每代取樣用 CsCl 密度梯度離心：</p>
+<ul><li>第 0 代：單一<strong>重</strong>條帶 — 排除全保留 + 半保留以外的模型；</li>
+<li>第 1 代：單一<strong>中</strong>條帶 — 排除「保留複製」(會有重+輕兩帶)；</li>
+<li>第 2 代：<strong>中 + 輕兩條帶 (1:1)</strong> — 與半保留模型預測完全相符。</li></ul>
+<p>複製叉的關鍵酵素：</p>
+<ul>
+<li><strong>Helicase (DnaB / MCM2-7)</strong>：解螺旋，消耗 ATP；</li>
+<li><strong>Topoisomerase</strong>：紓解正超螺旋；</li>
+<li><strong>SSB / RPA</strong>：穩定單股；</li>
+<li><strong>Primase (DnaG / Pol α)</strong>：合成 RNA primer (~10 nt)；</li>
+<li><strong>DNA Pol III (E. coli) / Pol δ &amp; ε (eukaryote)</strong>：延伸；Pol ε 領頭、Pol δ 滯後；</li>
+<li><strong>Sliding clamp (β-clamp / PCNA)</strong>：增加 processivity；</li>
+<li><strong>RNase H + FEN1 + Ligase</strong>：移除 primer、填補、接合 Okazaki 片段。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p>Meselson-Stahl (1958) grew <em>E. coli</em> in <sup>15</sup>NH<sub>4</sub>Cl (heavy), shifted to <sup>14</sup>N (light), and CsCl-banded each generation:</p>
+<ul><li>Gen 0: single <strong>heavy</strong> band — rules out anything but conservative or semi-conservative;</li>
+<li>Gen 1: single <strong>intermediate</strong> band — rules out <em>conservative</em> (which predicts heavy + light);</li>
+<li>Gen 2: <strong>intermediate + light, 1:1</strong> — matches semi-conservative perfectly.</li></ul>
+<p>Replication-fork enzymes:</p>
+<ul>
+<li><strong>Helicase (DnaB / MCM2-7)</strong>: ATP-driven unwinding;</li>
+<li><strong>Topoisomerase</strong>: relieves positive supercoils;</li>
+<li><strong>SSB / RPA</strong>: stabilizes ssDNA;</li>
+<li><strong>Primase (DnaG / Pol α)</strong>: lays ~10-nt RNA primers;</li>
+<li><strong>DNA Pol III (prokaryote) / Pol δ &amp; ε (eukaryote)</strong>: elongation — Pol ε leading, Pol δ lagging;</li>
+<li><strong>Sliding clamp (β-clamp / PCNA)</strong>: boosts processivity;</li>
+<li><strong>RNase H + FEN1 + Ligase</strong>: remove RNA primer, fill, and join Okazaki fragments.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、複製異常的診斷流程" data-en="IV. Diagnosing replication anomalies">四、複製異常的診斷流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="複製缺陷判斷流程" data-en="Replication-defect diagnostic flow">複製缺陷判斷流程</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="Okazaki 片段累積、缺 ligation？ → 檢查 DNA Ligase I (LIG1) / FEN1。" data-en="Okazaki fragments accumulate, no ligation? → check LIG1 / FEN1.">Okazaki 片段累積、缺 ligation？ → 檢查 DNA Ligase I (LIG1) / FEN1。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="端粒每代縮短 50–200 bp、染色體融合？ → Telomerase (TERT/TERC) 不足，可能引發 Dyskeratosis congenita。" data-en="Telomere shortens 50–200 bp/gen, chromosomes fuse? → telomerase (TERT/TERC) deficiency; consider Dyskeratosis congenita.">端粒每代縮短 50–200 bp、染色體融合？ → Telomerase (TERT/TERC) 不足，可能引發 Dyskeratosis congenita。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="正超螺旋累積、轉錄停滯？ → Topo I/II 抑制 (camptothecin、etoposide 機制)。" data-en="Positive supercoils accumulate, transcription stalls? → Topo I/II inhibition (camptothecin, etoposide).">正超螺旋累積、轉錄停滯？ → Topo I/II 抑制 (camptothecin、etoposide 機制)。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="複製叉停滯、ATR 訊號活化？ → 進入 fork protection (BRCA1/2、FANCD2)；遺傳缺陷 → Fanconi anemia。" data-en="Fork stalled, ATR activated? → fork-protection pathway (BRCA1/2, FANCD2); germline defect → Fanconi anemia.">複製叉停滯、ATR 訊號活化？ → 進入 fork protection (BRCA1/2、FANCD2)；遺傳缺陷 → Fanconi anemia。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="複製失敗於 centromeric satellite / rDNA？ → T2T-CHM13 前難以定位；現可用長讀定序 (PacBio HiFi、ONT) 解析。" data-en="Replication fails at centromeric satellites / rDNA? → unresolvable pre-T2T-CHM13; now tractable with long reads (PacBio HiFi, ONT).">複製失敗於 centromeric satellite / rDNA？ → T2T-CHM13 前難以定位；現可用長讀定序 (PacBio HiFi、ONT) 解析。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="五、原核 vs 真核 DNA 複製" data-en="V. Prokaryotic vs Eukaryotic replication">五、原核 vs 真核 DNA 複製</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="特徵" data-en="Feature">特徵</th><th data-zh="原核 (E. coli)" data-en="Prokaryote (E. coli)">原核 (E. coli)</th><th data-zh="真核 (人類)" data-en="Eukaryote (Human)">真核 (人類)</th></tr></thead>
+<tbody>
+<tr><td data-zh="基因組大小 / 形狀" data-en="Genome size / shape">基因組大小 / 形狀</td><td>~4.6 Mbp, <span data-zh="環狀" data-en="circular">環狀</span></td><td>~3.05 Gbp (T2T-CHM13), 23 <span data-zh="對線狀染色體" data-en="pairs linear">對線狀</span></td></tr>
+<tr><td data-zh="複製起點數" data-en="Origins of replication">複製起點數</td><td>1 (oriC)</td><td>~30,000–50,000 (ORC)</td></tr>
+<tr><td data-zh="主要複製酶" data-en="Main polymerase">主要複製酶</td><td>DNA Pol III (holoenzyme)</td><td>Pol α (primer), Pol ε (leading), Pol δ (lagging)</td></tr>
+<tr><td data-zh="滑動夾" data-en="Sliding clamp">滑動夾</td><td>β-clamp</td><td>PCNA (trimer)</td></tr>
+<tr><td data-zh="Okazaki 片段長度" data-en="Okazaki fragment size">Okazaki 片段長度</td><td>1,000–2,000 nt</td><td>100–200 nt</td></tr>
+<tr><td data-zh="複製速率" data-en="Replication speed">複製速率</td><td>~1,000 nt/s</td><td>~50 nt/s</td></tr>
+<tr><td data-zh="端粒問題" data-en="End-replication problem">端粒問題</td><td><span data-zh="無 (環狀)" data-en="none (circular)">無 (環狀)</span></td><td>Telomerase + shelterin</td></tr>
+<tr><td data-zh="細胞週期控制" data-en="Cell-cycle control">細胞週期控制</td><td><span data-zh="持續可起始" data-en="continuous">持續可起始</span></td><td>S-phase only; licensed by Cdc6, Cdt1, MCM</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>端粒問題：</strong>線狀染色體的滯後股最 5' 端 RNA primer 移除後無法被填補，每次分裂縮短 50–200 bp。生殖細胞與幹細胞用 <strong>Telomerase</strong> (Greider &amp; Blackburn 1985, Nobel 2009) 重新延伸；體細胞 telomerase 沉默 → Hayflick limit (~50–70 divisions) → 細胞衰老。85% 的癌症會重新活化 telomerase 或進入 ALT (alternative lengthening of telomeres) 路徑。</span>
+<span data-lang="en"><strong>End-replication problem:</strong> On linear chromosomes, the 5'-most RNA primer on the lagging strand cannot be filled, costing 50–200 bp per division. Germline and stem cells use <strong>telomerase</strong> (Greider &amp; Blackburn 1985, Nobel 2009) to extend; somatic telomerase is silenced — hence the Hayflick limit (~50–70 divisions) and senescence. ~85% of cancers reactivate telomerase or use the ALT (alternative lengthening of telomeres) pathway.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="T2T &amp; 泛基因組" data-en="T2T &amp; PANGENOME">T2T &amp; 泛基因組</h2>
+<h2 data-zh="六、T2T-CHM13 與 HPRC 泛基因組" data-en="VI. T2T-CHM13 and HPRC pangenome">六、T2T-CHM13 與 HPRC 泛基因組</h2>
+<div data-lang="zh">
+<p><strong>T2T-CHM13 v2.0 (Nurk 2022 Science)</strong> 使用 PacBio HiFi (~30×) + ONT Ultra-Long (~120×) 長讀定序，配合 Strand-seq、Hi-C 分相，首次端粒至端粒地關閉人類基因組組裝，新增約 200 Mbp 序列，主要包含：</p>
+<ul>
+<li>5 個 acrocentric 短臂的 <strong>rDNA arrays</strong> (~10 Mbp, ~400 copies of 45S rRNA)；</li>
+<li>所有 22+X 染色體的 <strong>centromeric α-satellite 高階重複</strong> (~7 Mbp/centromere)；</li>
+<li><strong>SST1、HSat1/2/3</strong> 等大型 satellite 陣列；</li>
+<li>Y 染色體 (T2T-Y, Rhie 2023) 含 PAR 與 ampliconic 區。</li>
+</ul>
+<p><strong>HPRC v1 (Liao 2023 Nature)</strong> 釋出 47 個雙倍型 (94 條 haplotype) 構成<strong>人類泛基因組</strong>，採用 minigraph-cactus pangenome graph，平均每個個體比 GRCh38 多攜帶 ~119 Mbp 新序列。臨床上正逐步取代 GRCh38 作為變異呼叫參考。</p>
+</div>
+<div data-lang="en">
+<p><strong>T2T-CHM13 v2.0 (Nurk 2022 Science)</strong> combined PacBio HiFi (~30×) and ONT Ultra-Long (~120×) reads with Strand-seq and Hi-C phasing to close the first end-to-end human assembly, adding ~200 Mbp, including:</p>
+<ul>
+<li><strong>rDNA arrays</strong> on all five acrocentric short arms (~10 Mbp, ~400 copies of 45S rRNA);</li>
+<li><strong>centromeric α-satellite higher-order repeats</strong> on every autosome and X (~7 Mbp/centromere);</li>
+<li>large satellite arrays (<strong>SST1, HSat1/2/3</strong>);</li>
+<li><strong>T2T-Y (Rhie 2023)</strong> resolving the pseudoautosomal and ampliconic regions.</li>
+</ul>
+<p><strong>HPRC v1 (Liao 2023 Nature)</strong> released 47 phased diploid assemblies (94 haplotypes) as the first <strong>human pangenome</strong>, built with the minigraph-cactus graph; each individual carries ~119 Mbp absent from GRCh38. Clinical variant-calling pipelines are migrating from GRCh38 to T2T/HPRC references.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="七、用 R 與 Python 操作 DNA 序列" data-en="VII. Working with DNA in R &amp; Python">七、用 R 與 Python 操作 DNA 序列</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># Biostrings: GC content, reverse-complement, Tm</span>
+<span class="kw">library</span>(Biostrings)
+<span class="kw">library</span>(BSgenome.Hsapiens.UCSC.hs1)   <span class="comment"># T2T-CHM13 v2.0</span>
+
+seq &lt;- <span class="kw">DNAString</span>(<span class="str">"ATGCGTAGCATCGGATCGATTACGGCTAG"</span>)
+<span class="kw">letterFrequency</span>(seq, <span class="str">"GC"</span>, as.prob=<span class="kw">TRUE</span>)        <span class="comment"># GC%</span>
+<span class="kw">reverseComplement</span>(seq)                          <span class="comment"># 5'→3' revcomp</span>
+
+<span class="comment"># Wallace rule Tm for short oligos (&lt;20 nt)</span>
+tm_wallace &lt;- <span class="kw">function</span>(s){
+  gc &lt;- <span class="kw">sum</span>(<span class="kw">strsplit</span>(<span class="kw">as.character</span>(s),<span class="str">""</span>)[[<span class="num">1</span>]] %in% <span class="kw">c</span>(<span class="str">"G"</span>,<span class="str">"C"</span>))
+  at &lt;- <span class="kw">length</span>(s) - gc
+  <span class="num">2</span>*at + <span class="num">4</span>*gc
+}
+<span class="kw">cat</span>(<span class="str">"Tm ="</span>, <span class="kw">tm_wallace</span>(seq), <span class="str">"°C\n"</span>)
+
+<span class="comment"># Slide a GC% window across human chr1 (T2T-CHM13)</span>
+chr1 &lt;- BSgenome.Hsapiens.UCSC.hs1$chr1
+windows &lt;- <span class="kw">Views</span>(chr1, start=<span class="kw">seq</span>(<span class="num">1</span>, <span class="num">10e6</span>, by=<span class="num">100000</span>), width=<span class="num">100000</span>)
+gc &lt;- <span class="kw">letterFrequency</span>(windows, <span class="str">"GC"</span>, as.prob=<span class="kw">TRUE</span>)
+<span class="kw">summary</span>(gc[,<span class="num">1</span>])
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># Biopython: read FASTA, compute properties</span>
+<span class="kw">from</span> Bio <span class="kw">import</span> SeqIO
+<span class="kw">from</span> Bio.Seq <span class="kw">import</span> Seq
+<span class="kw">from</span> Bio.SeqUtils <span class="kw">import</span> gc_fraction, MeltingTemp <span class="kw">as</span> mt
+
+seq = Seq(<span class="str">"ATGCGTAGCATCGGATCGATTACGGCTAG"</span>)
+<span class="func">print</span>(<span class="str">f"len={len(seq)} GC={gc_fraction(seq):.2%}"</span>)
+<span class="func">print</span>(<span class="str">"revcomp:"</span>, seq.reverse_complement())
+<span class="func">print</span>(<span class="str">f"Tm_NN  = {mt.Tm_NN(seq):.1f} °C"</span>)        <span class="comment"># nearest-neighbour</span>
+<span class="func">print</span>(<span class="str">f"Tm_Wal = {mt.Tm_Wallace(seq):.1f} °C"</span>)   <span class="comment"># Wallace</span>
+
+<span class="comment"># Sliding GC% window on a FASTA contig</span>
+<span class="kw">def</span> sliding_gc(record, win=<span class="num">100000</span>, step=<span class="num">100000</span>):
+    s = <span class="kw">str</span>(record.seq).upper()
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="num">0</span>, <span class="kw">len</span>(s)-win, step):
+        w = s[i:i+win]
+        gc = (w.count(<span class="str">"G"</span>)+w.count(<span class="str">"C"</span>)) / <span class="kw">len</span>(w)
+        <span class="kw">yield</span> i, gc
+
+<span class="kw">for</span> rec <span class="kw">in</span> SeqIO.parse(<span class="str">"chm13v2.0_chr1.fa"</span>, <span class="str">"fasta"</span>):
+    <span class="kw">for</span> pos, gc <span class="kw">in</span> sliding_gc(rec):
+        <span class="kw">if</span> gc &gt; <span class="num">0.65</span>: <span class="func">print</span>(<span class="str">f"GC island @ {pos:,}: {gc:.2%}"</span>)
+        <span class="kw">break</span>
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="八、DNA 結構與複製的常見誤解" data-en="VIII. Common pitfalls">八、DNA 結構與複製的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：所有 DNA 都是 B-form" data-en="Myth 1: All DNA is B-form">迷思 1：所有 DNA 都是 B-form</span></h4>
+<div data-lang="zh"><p>B-form 是<strong>水合生理狀態</strong>的主要構型，但 A、Z、G4、R-loop、cruciform、triplex 等替代構型在轉錄、複製、端粒、CpG island 中都常見，且與疾病相關 (例如 G4 與癌症啟動子)。</p></div>
+<div data-lang="en"><p>B-form dominates under physiological hydration, but A, Z, G4, R-loops, cruciforms, and triplexes appear at transcription, replication, telomeres, and CpG islands — many with disease implications (e.g., G4s at oncogene promoters).</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：DNA Pol 自己會啟始" data-en="Myth 2: DNA Pol can initiate">迷思 2：DNA Pol 自己會啟始</span></h4>
+<div data-lang="zh"><p>所有 DNA 聚合酶都<strong>需要 3'-OH</strong> 才能延伸，無法 <em>de novo</em> 啟始。所以必須先由 <strong>Primase</strong> 合成 RNA primer——這也是為什麼端粒問題存在於滯後股。</p></div>
+<div data-lang="en"><p>Every DNA polymerase <strong>requires a 3'-OH</strong> and cannot start <em>de novo</em>. <strong>Primase</strong> must first lay an RNA primer — this is the structural reason behind the end-replication problem on the lagging strand.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：GRCh38 已是完整人類基因組" data-en="Myth 3: GRCh38 is complete">迷思 3：GRCh38 已是完整人類基因組</span></h4>
+<div data-lang="zh"><p>GRCh38 仍含 ~200 Mbp 缺口、~10% 區域為 N-padding 或低品質。<strong>T2T-CHM13 v2.0 (2022)</strong> 才真正關閉，且 <strong>HPRC pangenome</strong> 已成新標準。新分析應評估是否切換 reference。</p></div>
+<div data-lang="en"><p>GRCh38 still carried ~200 Mbp of gaps and ~10% N-padded or low-quality regions. <strong>T2T-CHM13 v2.0 (2022)</strong> finally closed it, and the <strong>HPRC pangenome</strong> is the emerging standard. New analyses should consider switching references.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：端粒酶 = 抗老化神藥" data-en="Myth 4: Telomerase is an anti-aging drug">迷思 4：端粒酶 = 抗老化神藥</span></h4>
+<div data-lang="zh"><p>體細胞端粒酶活化會解除 Hayflick limit、提高<strong>癌風險</strong>。端粒酶活性的健康表型在生殖細胞與少數幹細胞 niche 中是<strong>嚴格調控</strong>的，並非「越多越好」。</p></div>
+<div data-lang="en"><p>Reactivating telomerase in somatic cells lifts the Hayflick limit but raises <strong>cancer risk</strong>. Healthy telomerase activity in germline and stem-cell niches is <strong>tightly regulated</strong> — more is not better.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. Meselson-Stahl 實驗中，第 2 代為何同時出現「中」與「輕」兩條密度帶？" data-en="Q1. Why does the Meselson-Stahl Gen-2 sample show both intermediate and light bands?">Q1. Meselson-Stahl 實驗中，第 2 代為何同時出現「中」與「輕」兩條密度帶？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="實驗誤差，理應只有輕帶" data-en="Experimental error; should be light only">實驗誤差</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="半保留模型預測：一半分子為輕/輕 (LL)，一半為輕/中 (LH)" data-en="Semi-conservative predicts half LL, half LH">半保留模型預測：一半 LL，一半 LH</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="保留複製預測重 + 輕兩帶" data-en="Conservative predicts heavy + light">保留複製預測重 + 輕兩帶</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="分散複製預測單一中帶" data-en="Dispersive predicts a single intermediate band">分散複製預測單一中帶</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">第 1 代全 LH (中)，第 2 代每個 LH 複製為 LL + LH (1:1)。保留模型在第 1 代就應該見到 H + L 兩帶 (但實際只有中)，分散模型在第 2 代應為更輕的單一中帶 (但實際出現雙帶)。</span><span data-lang="en">Gen 1 is all LH (intermediate); each LH then replicates to LL + LH (1:1). Conservative would have shown H + L already at Gen 1; dispersive would still have one band, lighter than Gen 1.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. T2T-CHM13 v2.0 新增的 ~200 Mbp 序列主要由哪幾類組成？" data-en="Q2. The ~200 Mbp added by T2T-CHM13 v2.0 mostly comprises which classes?">Q2. T2T-CHM13 v2.0 新增的 ~200 Mbp 序列主要由哪幾類組成？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="新蛋白編碼基因" data-en="Novel protein-coding genes">新蛋白編碼基因</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="centromeric α-satellite + acrocentric rDNA arrays + Y PAR/ampliconic" data-en="centromeric α-satellite + acrocentric rDNA arrays + Y PAR/ampliconic">centromeric α-satellite + rDNA arrays + Y PAR/ampliconic</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="線粒體 DNA" data-en="Mitochondrial DNA">線粒體 DNA</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="低拷貝數 SNP" data-en="Low-frequency SNPs">低拷貝數 SNP</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">T2T 補上的多為短讀無法跨越的長重複——centromere α-satellite (~7 Mbp/centromere)、五個 acrocentric 短臂上的 rDNA、與 Y 染色體 PAR/ampliconic 區。新編碼基因數增加僅 ~140 個。</span><span data-lang="en">T2T closed regions that short reads cannot span — centromeric α-satellite (~7 Mbp each), acrocentric rDNAs, and the Y PAR/ampliconic regions. Only ~140 new protein-coding genes were added.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 包含 RNA template 與反轉錄酶活性的端粒酶催化次單元稱為？" data-en="Q3. The catalytic subunit of telomerase, containing reverse-transcriptase activity, is called?">Q3. 包含 RNA template 與反轉錄酶活性的端粒酶催化次單元稱為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>TERC</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span>TERT</span></div>
+<div class="quiz-opt"><span>C.</span><span>TRF2</span></div>
+<div class="quiz-opt"><span>D.</span><span>POT1</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">端粒酶為核糖核蛋白複合體：<strong>TERT</strong> (telomerase reverse transcriptase) 為催化次單元；<strong>TERC</strong> (RNA component) 提供 template「CCCUAA」。TRF2、POT1 屬 shelterin 端粒保護複合體。</span><span data-lang="en">Telomerase is a ribonucleoprotein: <strong>TERT</strong> (reverse transcriptase) is catalytic; <strong>TERC</strong> provides the template "CCCUAA". TRF2 and POT1 belong to the shelterin protective complex.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="linkage-recombination.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.4 連鎖與重組" data-en="Ch.4 Linkage &amp; Recombination">Ch.4 連鎖與重組</span></a>
+<a href="gene-expression.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.6 基因表現" data-en="Ch.6 Gene Expression">Ch.6 基因表現</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.5 DNA Structure &amp; Replication</footer>
+<script src="i18n.js"></script>
+<script>
+// Progress bar
+(function(){
+  const bar=document.getElementById('progressBar');
+  if(!bar) return;
+  window.addEventListener('scroll',()=>{
+    const h=document.documentElement.scrollHeight-window.innerHeight;
+    bar.style.width=(window.scrollY/h*100)+'%';
+  });
+})();
+// Base-pair interactive
+(function(){
+  const inp=document.getElementById('seqInput');
+  const outT=document.getElementById('outTemplate');
+  const outC=document.getElementById('outComp');
+  const outR=document.getElementById('outRev');
+  const sLen=document.getElementById('seqLen');
+  const sGC=document.getElementById('statGC');
+  const sTm=document.getElementById('statTm');
+  const sN=document.getElementById('statN');
+  const comp={A:'T',T:'A',G:'C',C:'G'};
+  function update(){
+    const s=inp.value.toUpperCase().replace(/[^ATGC]/g,'');
+    inp.value=s;
+    sLen.textContent=s.length+' nt';
+    outT.textContent="5'-"+s+"-3'";
+    const c=s.split('').map(b=>comp[b]||'N').join('');
+    outC.textContent="3'-"+c+"-5'";
+    outR.textContent="5'-"+c.split('').reverse().join('')+"-3'";
+    const g=(s.match(/[GC]/g)||[]).length;
+    const a=(s.match(/[AT]/g)||[]).length;
+    const gc=s.length?g/s.length*100:0;
+    sGC.textContent='GC% '+gc.toFixed(1)+'%';
+    sTm.textContent='Tm (Wallace) '+(2*a+4*g)+' °C';
+    sN.textContent='N='+s.length;
+  }
+  inp.addEventListener('input',update);
+  document.addEventListener('langchange',update);
+  update();
+})();
+// Code tabs
+(function(){
+  document.querySelectorAll('.code-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=b.dataset.tab;
+      const parent=b.closest('.code-tabs');
+      parent.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+      parent.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+    });
+  });
+})();
+// Quiz
+(function(){
+  document.querySelectorAll('.quiz-q').forEach(q=>{
+    const opts=q.querySelectorAll('.quiz-opt');
+    const fb=q.querySelector('.quiz-feedback');
+    opts.forEach(o=>{
+      o.addEventListener('click',()=>{
+        opts.forEach(x=>x.classList.remove('correct','wrong'));
+        const correct=o.dataset.correct==='1';
+        o.classList.add(correct?'correct':'wrong');
+        if(fb){fb.classList.add('show',correct?'correct-fb':'wrong-fb');}
+      });
+    });
+  });
+})();
+</script>
+</body></html>

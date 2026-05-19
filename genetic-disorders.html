@@ -1,0 +1,274 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.13 Genetic Disorders — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html" class="active">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.13 / 18 · BLOCK D</div>
+<h1 data-zh="遺傳疾病 (Genetic Disorders)" data-en="Genetic Disorders">遺傳疾病 (Genetic Disorders)</h1>
+<p class="subtitle" data-lang="zh">單基因疾病臨床圖譜——CF、SCA、HD、Marfan、DMD、三核苷酸擴增、ACMG/AMP 變異分類與 ClinVar。</p>
+<p class="subtitle" data-lang="en">Clinical atlas of monogenic disorders — CF, SCA, HD, Marfan, DMD, triplet repeats, ACMG/AMP variant interpretation, ClinVar.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從變異到臨床——分子診斷時代" data-en="From variant to clinic — the molecular diagnosis era">從變異到臨床——分子診斷時代</h2>
+<div data-lang="zh">
+<p>單基因 (Mendelian) 疾病在族群中個別罕見，合計卻影響約 <strong>1 in 17</strong> 新生兒 (Wright 2018, <em>Lancet</em>)。OMIM 至 2025 年已收錄 &gt;7,000 個有明確基因關聯的表現型；其中常染色體 (AD/AR) 約 4 倍於 X 連鎖，粒線體疾病約 100 多種。</p>
+<p>臨床診斷三大支柱：(1) <strong>臨床表型</strong>——HPO 標準術語、Face2Gene 影像比對；(2) <strong>分子檢測</strong>——panel/exome/genome；(3) <strong>變異判讀</strong>——遵循 ACMG/AMP 2015 (Richards et al.) 將變異分為 P / LP / VUS / LB / B 五級。本章聚焦於經典疾病的分子機制與最新 (2024-2026) 變異判讀規範更新。</p>
+</div>
+<div data-lang="en">
+<p>Individually rare yet collectively common — Mendelian disorders affect roughly <strong>1 in 17</strong> live births (Wright 2018, <em>Lancet</em>). OMIM contains &gt;7,000 phenotypes with defined gene associations as of 2025; autosomal (AD/AR) outnumber X-linked ~4-fold, with ~100+ mitochondrial diseases.</p>
+<p>Three pillars of diagnosis: (1) <strong>clinical phenotype</strong> — HPO ontology, Face2Gene; (2) <strong>molecular testing</strong> — panel/exome/genome; (3) <strong>variant interpretation</strong> — ACMG/AMP 2015 (Richards et al.) classifies variants into P / LP / VUS / LB / B. This chapter focuses on molecular mechanisms of classic disorders and the latest (2024-2026) updates to variant interpretation.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>「孟德爾」並不等於「簡單」——同一基因的不同變異可導致截然不同的表現型 (allelic heterogeneity)；不同基因的變異也可導致同一表現型 (locus heterogeneity)。臨床診斷不能只看「基因 X 突變」，必須評估具體變異 + 表型 + 家系。</span>
+<span data-lang="en"><strong>Key insight:</strong> "Mendelian" is not "simple" — different variants in one gene can cause distinct phenotypes (allelic heterogeneity); variants in different genes can cause identical phenotypes (locus heterogeneity). Diagnosis requires variant + phenotype + pedigree integration.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="經典疾病" data-en="CLASSIC DISORDERS">經典疾病</div>
+<h2 data-zh="一、6 個經典單基因疾病" data-en="I. Six classic monogenic disorders">一、6 個經典單基因疾病</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="疾病" data-en="Disease">疾病</th><th data-zh="基因 / 變異" data-en="Gene / Variant">基因 / 變異</th><th data-zh="遺傳模式" data-en="MOI">遺傳模式</th><th data-zh="盛行率" data-en="Prevalence">盛行率</th><th data-zh="關鍵特徵" data-en="Hallmark">關鍵特徵</th></tr></thead>
+<tbody>
+<tr><td>CF <span data-zh="囊性纖維化" data-en="Cystic fibrosis">囊性纖維化</span></td><td><em>CFTR</em> p.Phe508del</td><td>AR</td><td data-zh="1/2,500 歐裔" data-en="1/2,500 Caucasian">1/2,500 歐裔</td><td data-zh="氯離子通道功能喪失、肺部濃稠黏液" data-en="Cl⁻ channel loss; thick airway mucus">氯通道失功、肺黏液</td></tr>
+<tr><td>SCA <span data-zh="鐮形紅血球" data-en="Sickle cell">鐮形紅血球</span></td><td><em>HBB</em> p.Glu6Val</td><td>AR</td><td data-zh="1/365 非裔美人" data-en="1/365 African American">1/365 非裔</td><td data-zh="HbS 低氧聚合、血管阻塞、瘧疾抗性" data-en="HbS polymerizes when deoxy; vaso-occlusion; malaria resistance">HbS 聚合、瘧抗</td></tr>
+<tr><td>HD <span data-zh="亨丁頓舞蹈症" data-en="Huntington's">亨丁頓舞蹈症</span></td><td><em>HTT</em> CAG ≥36</td><td>AD</td><td data-zh="3-10/100,000" data-en="3-10/100,000">3-10/10 萬</td><td data-zh="毒性蛋白聚集、紋狀體神經元死亡、anticipation" data-en="Toxic poly-Q aggregates; striatal neuron loss; anticipation">poly-Q 毒性、anticipation</td></tr>
+<tr><td>Marfan</td><td><em>FBN1</em></td><td>AD</td><td data-zh="1/5,000" data-en="1/5,000">1/5,000</td><td data-zh="結締組織異常、主動脈剝離、晶體位移" data-en="Connective tissue weakness; aortic dissection; ectopia lentis">主動脈剝離、晶體位移</td></tr>
+<tr><td>DMD <span data-zh="杜興肌萎縮症" data-en="Duchenne MD">杜興肌萎縮症</span></td><td><em>DMD</em> <span data-zh="exon 缺失" data-en="exon deletions">外顯子缺失</span></td><td>XR</td><td data-zh="1/3,500 男嬰" data-en="1/3,500 male births">1/3,500 男嬰</td><td data-zh="dystrophin 缺失、進行性肌肉退化、CK 極高" data-en="Loss of dystrophin; progressive muscle wasting; high CK">dystrophin 缺失</td></tr>
+<tr><td>Tay-Sachs</td><td><em>HEXA</em></td><td>AR</td><td data-zh="Ashkenazi 1/30 帶因" data-en="Ashkenazi 1/30 carrier">猶太人 1/30 帶因</td><td data-zh="神經節苷脂堆積、嬰兒期發病、櫻桃紅斑" data-en="GM2 ganglioside accumulation; infantile onset; cherry-red spot">GM2 堆積、櫻桃紅斑</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="三核苷酸擴增" data-en="REPEAT EXPANSION">三核苷酸擴增</div>
+<h2 data-zh="二、重複擴增疾病與 anticipation" data-en="II. Repeat expansion disorders and anticipation">二、重複擴增疾病與 anticipation</h2>
+<div data-lang="zh">
+<p>重複序列在減數分裂時容易因 DNA 滑動 (slipped strand mispairing) 而擴增，臨床表現「<strong>anticipation</strong>」——後代發病年齡愈早、病程愈重。</p>
+</div>
+<div data-lang="en">
+<p>Repetitive sequences expand during meiosis via slipped-strand mispairing, clinically manifesting as <strong>anticipation</strong> — earlier onset and more severe disease in subsequent generations.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="疾病" data-en="Disease">疾病</th><th data-zh="基因 / 重複" data-en="Gene / Repeat">基因 / 重複</th><th data-zh="正常 / 患病" data-en="Normal / Pathogenic">正常 / 患病</th><th data-zh="位置 / 機制" data-en="Location / Mechanism">位置 / 機制</th></tr></thead>
+<tbody>
+<tr><td>HD <span data-zh="(Huntington)" data-en="(Huntington)">(亨丁頓)</span></td><td><em>HTT</em> CAG</td><td data-zh="&lt;27 / ≥36 (中間 27-35)" data-en="&lt;27 / ≥36 (intermediate 27-35)">&lt;27 / ≥36 (中間 27-35)</td><td data-zh="編碼區、毒性 polyQ 蛋白" data-en="Coding; toxic polyQ protein">編碼區、polyQ 毒性</td></tr>
+<tr><td>FXS <span data-zh="(脆 X)" data-en="(Fragile X)">(脆 X)</span></td><td><em>FMR1</em> CGG</td><td data-zh="&lt;45 / &gt;200 (premut 55-200)" data-en="&lt;45 / &gt;200 (premut 55-200)">&lt;45 / &gt;200 (premut 55-200)</td><td data-zh="5' UTR、甲基化沉默 FMR1" data-en="5' UTR; methylation silences FMR1">5' UTR、甲基化沉默</td></tr>
+<tr><td>Friedreich ataxia</td><td><em>FXN</em> GAA</td><td data-zh="&lt;33 / &gt;66" data-en="&lt;33 / &gt;66">&lt;33 / &gt;66</td><td data-zh="intron 1、形成三股 DNA 抑制轉錄" data-en="Intron 1; triple-helix blocks transcription">intron 1、三股 DNA</td></tr>
+<tr><td>DM1 <span data-zh="(肌強直性肌營養不良 1 型)" data-en="(Myotonic dystrophy type 1)">(肌強直性肌營養不良 1)</span></td><td><em>DMPK</em> CTG</td><td data-zh="&lt;35 / &gt;50" data-en="&lt;35 / &gt;50">&lt;35 / &gt;50</td><td data-zh="3' UTR、RNA 毒性 + MBNL1 隔離" data-en="3' UTR; toxic RNA sequesters MBNL1">3' UTR、RNA 毒性</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>父系/母系起源：</strong>HD 大幅擴增主要透過<strong>父系</strong>傳遞 (精子減數分裂不穩)；DM1 與 FXS 的大幅擴增則主要由<strong>母系</strong>傳遞。這影響家系諮詢中對發病年齡的預測。</span>
+<span data-lang="en"><strong>Parent-of-origin:</strong> Large HD expansions occur predominantly through <strong>paternal</strong> transmission (sperm meiotic instability), whereas large DM1 and FXS expansions are mainly <strong>maternal</strong>. This affects age-of-onset counseling.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="基因組印記" data-en="IMPRINTING">基因組印記</div>
+<h2 data-zh="三、印記疾病——Prader-Willi vs Angelman" data-en="III. Imprinting — Prader-Willi vs Angelman">三、印記疾病——Prader-Willi vs Angelman</h2>
+<div data-lang="zh">
+<p>同一個 15q11-q13 區域的缺失，依「來自父親或母親」呈現截然不同的疾病——這是<strong>基因組印記 (genomic imprinting)</strong> 最經典的範例：</p>
+<ul>
+<li><strong>Prader-Willi 症候群 (PWS)</strong>：父源 15q11-q13 缺失 (或母源 UPD)。父源印記基因 (<em>SNRPN</em>, <em>MAGEL2</em>) 缺失。新生兒肌張力低下、攝食障礙、後期肥胖、認知障礙。</li>
+<li><strong>Angelman 症候群 (AS)</strong>：母源 15q11-q13 缺失 (或父源 UPD)。母源印記基因 <em>UBE3A</em> 缺失。發展遲緩、不自主笑、無語言、運動失調 ("Happy Puppet")。</li>
+</ul>
+<p>這提醒我們：哺乳類的基因組並非完全等位——<strong>父母來源的 DNA 在某些位點被差異化甲基化</strong> (詳見 Ch.16 表觀遺傳)。</p>
+</div>
+<div data-lang="en">
+<p>Deletions of the same 15q11-q13 region cause two very different diseases depending on parent-of-origin — the classic example of <strong>genomic imprinting</strong>:</p>
+<ul>
+<li><strong>Prader-Willi syndrome (PWS)</strong>: paternal 15q11-q13 deletion (or maternal UPD). Loss of paternally-expressed genes (<em>SNRPN</em>, <em>MAGEL2</em>). Neonatal hypotonia, feeding difficulty, later hyperphagia/obesity, cognitive impairment.</li>
+<li><strong>Angelman syndrome (AS)</strong>: maternal 15q11-q13 deletion (or paternal UPD). Loss of maternally-expressed <em>UBE3A</em>. Developmental delay, inappropriate laughter, absent speech, ataxia ("Happy Puppet").</li>
+</ul>
+<p>Mammalian genomes are not fully equivalent allele-for-allele — <strong>parental origin matters at imprinted loci via differential methylation</strong> (see Ch.16 Epigenetics).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、ACMG/AMP 2015 變異分類流程" data-en="IV. ACMG/AMP 2015 variant classification">四、ACMG/AMP 2015 變異分類流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="變異致病性分類 (Richards 2015)" data-en="Pathogenicity classification (Richards 2015)">變異致病性分類 (Richards 2015)</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="變異為 null (nonsense, frameshift, splice ±1/2, exon del)？且基因 LOF 為已知致病機制？→ PVS1 (very strong)。" data-en="Null variant (nonsense, frameshift, splice ±1/2, exon del) in a gene where LOF is an established disease mechanism? → PVS1 (very strong).">null 變異於 LOF 機制基因 → PVS1</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="同一胺基酸位置已知為致病變異？→ PS1 (strong)。功能實驗證明損害？→ PS3。" data-en="Same amino-acid position has known pathogenic variant? → PS1. Functional studies show damage? → PS3.">同位置 known P → PS1；功能損害 → PS3</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="位於關鍵 mutational hotspot 或結構域？→ PM1。族群資料 gnomAD AF=0 (適當族群)？→ PM2_Supporting。" data-en="In a mutational hotspot/critical domain? → PM1. Absent from gnomAD population? → PM2_Supporting.">熱點/結構域 → PM1；gnomAD 不存在 → PM2_Sup</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="多重 in silico 工具支持有害 (REVEL>0.7, CADD>20, AlphaMissense 'likely_pathogenic')？→ PP3。" data-en="Multiple in silico predictors damaging (REVEL>0.7, CADD>20, AlphaMissense 'likely_pathogenic')? → PP3.">in silico 支持有害 → PP3</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="最終分級：1×PVS1 + ≥1 PS / PM = Pathogenic；2×PS / 1 PS + 3 PM = Pathogenic；不足者 LP / VUS / LB / B。" data-en="Final: 1×PVS1 + ≥1 PS or PM = Pathogenic; 2×PS or 1 PS + 3 PM = Pathogenic; lower combos → LP / VUS / LB / B.">合併證據判 P/LP/VUS/LB/B</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="ClinGen VCEP 規範會針對特定基因細化規則 (e.g., CDH1 ACMG VCEP 2018)。" data-en="ClinGen VCEPs publish gene-specific refinements (e.g., CDH1 ACMG VCEP 2018).">查 ClinGen VCEP 規範</span></div>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>2024-2026 更新：</strong>SVI Working Group (Tavtigian 2020 Bayesian framework) 提出量化點數系統；AlphaMissense (Cheng 2023 <em>Science</em>) 加入 BP4/PP3；ClinGen VCEPs 至 2025 已發布 100+ 基因特化規則。</span>
+<span data-lang="en"><strong>2024-2026 updates:</strong> SVI Working Group (Tavtigian 2020) proposed Bayesian-point scoring; AlphaMissense (Cheng 2023 <em>Science</em>) is now used in BP4/PP3; ClinGen VCEPs have published gene-specific rules for 100+ genes by 2025.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="次要發現與資料庫" data-en="SF &amp; DATABASES">次要發現與資料庫</div>
+<h2 data-zh="五、ACMG SF v3.2 與 ClinVar" data-en="V. ACMG SF v3.2 and ClinVar">五、ACMG SF v3.2 與 ClinVar</h2>
+<div data-lang="zh">
+<p>進行外顯子或基因組測序時，無論臨床指徵為何，<strong>ACMG 次要發現基因清單 (Secondary Findings, SF)</strong> 規範會主動回報已知具醫療可介入性的高風險變異：</p>
+<ul>
+<li><strong>SF v3.2 (Miller 2023)</strong> 收錄 <strong>78 個</strong>基因，涵蓋：遺傳性癌症 (<em>BRCA1/2</em>、<em>MLH1</em>、<em>MSH2</em>、<em>APC</em>)、心血管 (<em>LDLR</em>、<em>SCN5A</em>、<em>KCNQ1</em>)、結締組織 (<em>FBN1</em>、<em>COL3A1</em>)、藥物代謝 (<em>RYR1</em>、惡性高熱) 等。</li>
+<li><strong>opt-in/opt-out</strong>：患者可選擇不接受 SF 通知。</li>
+</ul>
+<p><strong>ClinVar</strong> (Landrum 2020 <em>NAR</em>)：NIH 公開資料庫，截至 2025 累積 &gt;2,500,000 個變異-疾病關聯紀錄，並以 "review status" (1-4 星 + practice guideline) 標示證據強度。<strong>Tier 1 基因組學應用</strong> (CDC, Khoury) 指有明確人群實益、循證強的應用：Lynch 症候群、HBOC、家族性高膽固醇 (FH)。</p>
+</div>
+<div data-lang="en">
+<p>During exome or genome sequencing, regardless of clinical indication, the <strong>ACMG Secondary Findings (SF) list</strong> mandates reporting of actionable high-risk variants:</p>
+<ul>
+<li><strong>SF v3.2 (Miller 2023)</strong> contains <strong>78 genes</strong>, covering hereditary cancers (<em>BRCA1/2</em>, <em>MLH1</em>, <em>MSH2</em>, <em>APC</em>), cardiovascular (<em>LDLR</em>, <em>SCN5A</em>, <em>KCNQ1</em>), connective tissue (<em>FBN1</em>, <em>COL3A1</em>), pharmacogenomic (<em>RYR1</em>, malignant hyperthermia), and more.</li>
+<li><strong>Opt-in / opt-out</strong>: patients may decline SF reporting.</li>
+</ul>
+<p><strong>ClinVar</strong> (Landrum 2020 <em>NAR</em>): NIH open database; &gt;2.5 million variant-disease records by 2025, annotated by review-status (1-4 stars + practice guideline). <strong>CDC Tier 1 genomic applications</strong> (Khoury) — evidence-based applications with population benefit: Lynch syndrome, HBOC, familial hypercholesterolemia (FH).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、用 R 與 Python 查詢變異註解" data-en="VI. Variant annotation in R &amp; Python">六、用 R 與 Python 查詢變異註解</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># VariantAnnotation: 讀 VCF + 註解 ClinVar</span>
+<span class="kw">library</span>(VariantAnnotation)
+<span class="kw">library</span>(BSgenome.Hsapiens.UCSC.hg38)
+vcf &lt;- <span class="kw">readVcf</span>(<span class="str">"sample.vcf.gz"</span>, <span class="str">"hg38"</span>)
+clinvar &lt;- <span class="kw">readVcf</span>(<span class="str">"clinvar_20250120.vcf.gz"</span>, <span class="str">"hg38"</span>)
+hits &lt;- <span class="kw">findOverlaps</span>(<span class="kw">rowRanges</span>(vcf), <span class="kw">rowRanges</span>(clinvar))
+annotated &lt;- vcf[<span class="kw">queryHits</span>(hits)]
+<span class="kw">info</span>(annotated)$CLNSIG
+
+<span class="comment"># cBioPortalData: 查詢 BRCA1 在 TCGA-BRCA 的變異頻率</span>
+<span class="kw">library</span>(cBioPortalData)
+cbio &lt;- <span class="kw">cBioPortal</span>()
+mol  &lt;- <span class="kw">molecularProfiles</span>(cbio, <span class="str">"brca_tcga"</span>)
+brca &lt;- <span class="kw">mutations</span>(cbio, studyId=<span class="str">"brca_tcga"</span>,
+                  hugoGeneSymbol=<span class="str">"BRCA1"</span>)
+<span class="kw">head</span>(brca[, <span class="kw">c</span>(<span class="str">"sampleId"</span>,<span class="str">"proteinChange"</span>,<span class="str">"mutationType"</span>)])
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># pyclinvar + Bio.Entrez: 查 OMIM 與 ClinVar</span>
+<span class="kw">from</span> Bio <span class="kw">import</span> Entrez
+Entrez.email = <span class="str">"you@example.com"</span>
+
+<span class="comment"># 查 OMIM: Huntington disease</span>
+h = Entrez.esearch(db=<span class="str">"omim"</span>, term=<span class="str">"Huntington disease"</span>)
+rec = Entrez.read(h)
+<span class="func">print</span>(rec[<span class="str">"IdList"</span>][:<span class="num">3</span>])  <span class="comment"># OMIM IDs</span>
+
+<span class="comment"># 查 ClinVar: HTT</span>
+h = Entrez.esearch(db=<span class="str">"clinvar"</span>, term=<span class="str">"HTT[gene]"</span>, retmax=<span class="num">5</span>)
+rec = Entrez.read(h)
+<span class="kw">for</span> uid <span class="kw">in</span> rec[<span class="str">"IdList"</span>]:
+    summ = Entrez.read(Entrez.esummary(db=<span class="str">"clinvar"</span>, id=uid))
+    <span class="func">print</span>(uid, summ[<span class="str">"DocumentSummarySet"</span>][<span class="str">"DocumentSummary"</span>][<span class="num">0</span>][<span class="str">"clinical_significance"</span>][<span class="str">"description"</span>])
+
+<span class="comment"># ACMG point scoring (Tavtigian 2020 Bayesian)</span>
+points = {<span class="str">"PVS1"</span>: <span class="num">8</span>, <span class="str">"PS1"</span>: <span class="num">4</span>, <span class="str">"PM1"</span>: <span class="num">2</span>, <span class="str">"PP3"</span>: <span class="num">1</span>}
+total = <span class="kw">sum</span>(points.values())   <span class="comment"># ≥10 → Pathogenic; 6-9 → LP</span>
+<span class="func">print</span>(<span class="str">f"Total points: {total}"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. HTT 基因 CAG 重複數為 30 屬於哪一類？" data-en="Q1. An HTT CAG repeat count of 30 belongs to which category?">Q1. HTT 基因 CAG 重複數為 30 屬於哪一類？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="正常等位 (Normal)" data-en="Normal allele">正常等位 (Normal)</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="中間 / 降低外顯率 (intermediate / reduced-penetrance)" data-en="Intermediate / reduced-penetrance">中間 / 降低外顯率</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="完全外顯致病等位 (≥40)" data-en="Fully penetrant pathogenic (≥40)">完全外顯致病等位</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="與 HD 無關" data-en="Unrelated to HD">與 HD 無關</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">HTT 標準分類：&lt;27 正常、27-35 中間 (本身不發病但可能擴增傳給後代)、36-39 reduced-penetrance、≥40 完全外顯。30 落在 intermediate。</span><span data-lang="en">HTT classification: &lt;27 normal, 27-35 intermediate (unaffected but may expand in offspring), 36-39 reduced-penetrance, ≥40 fully penetrant. 30 falls in the intermediate range.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. ACMG/AMP 將「已知 LOF 致病基因中的無義變異」歸類為哪個證據碼？" data-en="Q2. ACMG/AMP classifies a nonsense variant in a gene with established LOF mechanism as which evidence code?">Q2. ACMG/AMP 將「已知 LOF 致病基因中的無義變異」歸類為哪個證據碼？</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-correct="1"><span>A.</span><span>PVS1 (Pathogenic Very Strong)</span></div>
+<div class="quiz-opt"><span>B.</span><span>PM2 (Pathogenic Moderate)</span></div>
+<div class="quiz-opt"><span>C.</span><span>PP3 (Pathogenic Supporting)</span></div>
+<div class="quiz-opt"><span>D.</span><span>BS1 (Benign Strong)</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">PVS1 = Pathogenic Very Strong，專門針對 null 變異 (nonsense / frameshift / splice ±1,2 / exon del / initiation codon) 落在 LOF 是已知致病機制的基因。需配合 SVI 的 PVS1 decision tree 細化。</span><span data-lang="en">PVS1 = Pathogenic Very Strong, designed for null variants (nonsense / frameshift / canonical splice / exon deletion / initiation codon) in genes where LOF is an established mechanism. The SVI PVS1 decision tree refines its application.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 同一染色體區域缺失，父系傳遞造成 Prader-Willi、母系傳遞造成 Angelman——這現象稱？" data-en="Q3. The same deletion causes Prader-Willi when paternal, Angelman when maternal. This phenomenon is called?">Q3. 同一染色體區域缺失，父系傳遞造成 Prader-Willi、母系傳遞造成 Angelman——這現象稱？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="anticipation" data-en="Anticipation">anticipation (預期效應)</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="不完全外顯" data-en="Incomplete penetrance">不完全外顯</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="基因組印記 (genomic imprinting) / 親源效應" data-en="Genomic imprinting / parent-of-origin effect">基因組印記 / 親源效應</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="嵌合 (mosaicism)" data-en="Mosaicism">嵌合</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">基因組印記 (genomic imprinting) 指特定區域的等位基因在配子形成時被差異化甲基化，僅父或母來源的拷貝表現。15q11-q13 含父源印記 (PWS 區) 與母源印記 (AS 區 / UBE3A) 兩組基因，缺失方向決定疾病類型。</span><span data-lang="en">Genomic imprinting refers to allele-specific methylation established in gametogenesis, where only the paternal or maternal copy is expressed. 15q11-q13 contains both paternally-imprinted (PWS region) and maternally-imprinted (AS region / UBE3A) genes, so the parental origin of the deletion determines which disease results.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="human-genetics-pedigree.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.12 家系遺傳" data-en="Ch.12 Pedigree">Ch.12 家系遺傳</span></a>
+<a href="gwas-prs.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.14 GWAS / PRS" data-en="Ch.14 GWAS / PRS">Ch.14 GWAS / PRS</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.13 Genetic Disorders</footer>
+<script src="i18n.js"></script>
+<script>
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',function(){
+    const q = this.closest('.quiz-q');
+    q.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('correct','wrong'));
+    const fb = q.querySelector('.quiz-feedback');
+    if(this.dataset.correct){
+      this.classList.add('correct');
+      fb.classList.add('show','correct-fb');
+      fb.classList.remove('wrong-fb');
+    } else {
+      this.classList.add('wrong');
+      q.querySelector('.quiz-opt[data-correct]').classList.add('correct');
+      fb.classList.add('show','wrong-fb');
+      fb.classList.remove('correct-fb');
+    }
+  });
+});
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const tabs=b.closest('.code-tabs');
+    tabs.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+    tabs.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));
+  });
+});
+</script>
+</body></html>

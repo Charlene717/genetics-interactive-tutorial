@@ -1,0 +1,374 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.9 Population Genetics — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html" class="active">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.9 / 18 · BLOCK C</div>
+<h1 data-zh="族群遺傳學 (Population Genetics)" data-en="Population Genetics">族群遺傳學 (Population Genetics)</h1>
+<p class="subtitle" data-lang="zh">族群中等位基因頻率的命運——Hardy-Weinberg、突變、遷移、漂變、選擇、F_ST 與族群結構。</p>
+<p class="subtitle" data-lang="en">Fate of alleles in populations — Hardy-Weinberg, mutation, migration, drift, selection, F_ST and population structure.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從個體到族群：思考尺度的轉換" data-en="From individual to population: a shift in scale">從個體到族群：思考尺度的轉換</h2>
+<div data-lang="zh">
+<p>前 8 章關注「<strong>個體層次</strong>」的遺傳——一個 Aa × Aa 雜交產生哪些子代。從本章起，我們把鏡頭拉遠到「<strong>族群層次</strong>」：在一群可互相交配的個體中，等位基因 (allele) 與基因型 (genotype) 的<strong>頻率</strong>如何隨世代改變。族群遺傳學是達爾文演化論的數學語言，由 <strong>R. A. Fisher、J. B. S. Haldane、Sewall Wright</strong> 在 1920–1930 年代奠定 (現代演化綜論 Modern Synthesis)。</p>
+<p>核心觀念：基因頻率 <em>p</em>、<em>q</em> = 1 − <em>p</em>，基因型頻率 (AA, Aa, aa)。在無演化力作用的<strong>理想族群</strong>中，基因型頻率服從 <em>p²</em> + 2<em>pq</em> + <em>q²</em> = 1，這就是 <strong>Hardy-Weinberg 平衡 (HWE)</strong>。當觀察值偏離 HWE，必定有一個或多個演化力 (突變、遷移、漂變、選擇、非隨機交配) 在作用——HWE 因此是<strong>偵測演化的零模型</strong>。</p>
+</div>
+<div data-lang="en">
+<p>Chapters 1–8 focused on the <strong>individual level</strong> — what offspring Aa × Aa produces. From here we zoom out to the <strong>population level</strong>: how allele and genotype <strong>frequencies</strong> change across generations within an interbreeding group. Population genetics is the mathematical language of Darwinian evolution, founded by <strong>R. A. Fisher, J. B. S. Haldane, and Sewall Wright</strong> (1920s–30s, the Modern Synthesis).</p>
+<p>Core notation: allele frequencies <em>p</em>, <em>q</em> = 1 − <em>p</em>; genotype frequencies (AA, Aa, aa). In an <strong>idealized population</strong> with no evolutionary forces, genotype frequencies follow <em>p²</em> + 2<em>pq</em> + <em>q²</em> = 1 — the <strong>Hardy-Weinberg equilibrium (HWE)</strong>. Deviations from HWE imply one or more forces (mutation, migration, drift, selection, non-random mating) — HWE is the <strong>null model for detecting evolution</strong>.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>歷史插曲：</strong>1908 年，數學家 <strong>G. H. Hardy</strong> (英) 與醫師 <strong>Wilhelm Weinberg</strong> (德) 各自獨立發表了相同結論。Hardy 在《Science》上寫的論文僅一頁，他覺得這個結果「太顯而易見以致不值得發表」——這正體現了純粹邏輯如何撐起一整門學科。</span>
+<span data-lang="en"><strong>Historical aside:</strong> In 1908, mathematician <strong>G. H. Hardy</strong> (UK) and physician <strong>Wilhelm Weinberg</strong> (Germany) independently derived the same result. Hardy's <em>Science</em> note was a single page — he found it "so obvious it hardly seemed worth publishing." A perfect example of pure logic underpinning an entire discipline.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心定律" data-en="CORE LAW">核心定律</div>
+<h2 data-zh="一、Hardy-Weinberg 平衡與五大前提" data-en="I. Hardy-Weinberg equilibrium and its five assumptions">一、Hardy-Weinberg 平衡與五大前提</h2>
+<div data-lang="zh">
+<p>HWE 描述：若族群<strong>無演化力作用</strong>，等位基因頻率 <em>p</em>、<em>q</em> 不變，基因型頻率在<strong>一代隨機交配後</strong>即達 <em>p²</em> : 2<em>pq</em> : <em>q²</em>，並世代保持不變。它的證明只需展開 (<em>pA</em> + <em>qa</em>)² 即可。</p>
+</div>
+<div data-lang="en">
+<p>HWE: if no evolutionary force acts, allele frequencies <em>p</em>, <em>q</em> remain constant, and genotype frequencies reach <em>p²</em> : 2<em>pq</em> : <em>q²</em> after a <strong>single generation of random mating</strong>, holding constant thereafter. Proof is simply the expansion of (<em>pA</em> + <em>qa</em>)².</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="前提" data-en="Assumption">前提</th><th data-zh="違反後的結果" data-en="What happens if violated">違反後的結果</th></tr></thead>
+<tbody>
+<tr><td data-zh="無突變 (no mutation)" data-en="No mutation">無突變 (no mutation)</td><td data-zh="新等位基因產生；長期改變 p、q (速率慢，μ ≈ 10⁻⁸/bp/gen)" data-en="New alleles arise; slowly shifts p, q (μ ≈ 10⁻⁸/bp/gen)">新等位基因產生；長期改變 p, q (μ ≈ 10⁻⁸/bp/gen)</td></tr>
+<tr><td data-zh="無遷移 (no migration)" data-en="No migration">無遷移 (no migration)</td><td data-zh="基因流 (gene flow) 使族群同質化、降低 F_ST" data-en="Gene flow homogenizes populations, lowers F_ST">基因流使族群同質化、降低 F_ST</td></tr>
+<tr><td data-zh="無自然選擇 (no selection)" data-en="No selection">無自然選擇</td><td data-zh="適應性高的等位基因頻率上升；hard/soft sweep" data-en="Fitter alleles rise; hard/soft sweeps">適應性高的等位基因頻率上升</td></tr>
+<tr><td data-zh="隨機交配 (random mating)" data-en="Random mating">隨機交配</td><td data-zh="近親繁殖 (inbreeding) 提高純合子頻率，F &gt; 0" data-en="Inbreeding raises homozygote frequency, F > 0">近親繁殖提高純合子頻率，F &gt; 0</td></tr>
+<tr><td data-zh="族群無限大 (infinite N)" data-en="Infinite N">族群無限大 (infinite N)</td><td data-zh="遺傳漂變 (drift) 使 p 隨機改變，方差 = p(1-p)/(2N)" data-en="Genetic drift; Var(p) = p(1-p)/(2N)">遺傳漂變使 p 隨機改變，Var(p) = p(1-p)/(2N)</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>HWE χ² 檢定：</strong>觀察基因型計數 (O_AA, O_Aa, O_aa)，估算 p̂ = (2·O_AA + O_Aa)/(2N)。計算期望值 E = N·(p̂², 2p̂q̂, q̂²)，做 χ² = Σ (O−E)²/E。<strong>自由度 = 1</strong> (因為從資料估了 1 個參數 p̂；不是 2)。p &lt; 0.05 顯著偏離。</span>
+<span data-lang="en"><strong>HWE χ² test:</strong> from genotype counts compute p̂ = (2·O_AA + O_Aa)/(2N), then expected E = N·(p̂², 2p̂q̂, q̂²) and χ² = Σ (O−E)²/E. <strong>df = 1</strong> (one parameter p̂ estimated from data, not 2). p < 0.05 indicates deviation.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="HWE 等位基因頻率滑桿" data-en="HWE allele frequency slider">HWE 等位基因頻率滑桿</h2>
+<div data-lang="zh"><p>拖動 <em>p</em> 觀察 HWE 下三種基因型 (AA, Aa, aa) 的頻率變化。注意：當 <em>p</em> = 0.5 時雜合子比例最高 (50%)；極端時雜合子稀少。</p></div>
+<div data-lang="en"><p>Drag <em>p</em> and observe HWE genotype frequencies (AA, Aa, aa). Heterozygotes peak at <em>p</em> = 0.5 (50%) and become rare at the extremes.</p></div>
+<div class="interactive-panel">
+<div class="slider-group">
+  <label><span data-zh="等位基因頻率 p" data-en="Allele freq p">等位基因頻率 p</span> <span id="hwePVal">0.50</span></label>
+  <input type="range" id="hwePSlider" min="0" max="100" value="50">
+</div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="hweAA">AA: —</span>
+  <span class="sim-stat info" id="hweAa">Aa: —</span>
+  <span class="sim-stat fail" id="hweaa">aa: —</span>
+</div>
+<div class="chart-container"><canvas id="hweChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="演化力" data-en="EVOLUTIONARY FORCES">演化力</div>
+<h2 data-zh="二、五大演化力及其特徵" data-en="II. The five evolutionary forces">二、五大演化力及其特徵</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="演化力" data-en="Force">演化力</th><th data-zh="方向性" data-en="Directional?">方向性</th><th data-zh="對 p 的影響" data-en="Effect on p">對 p 的影響</th><th data-zh="關鍵參數" data-en="Key parameter">關鍵參數</th></tr></thead>
+<tbody>
+<tr><td data-zh="突變 (mutation)" data-en="Mutation">突變 (mutation)</td><td data-zh="慢、雙向" data-en="Slow, bidirectional">慢、雙向</td><td data-zh="新等位基因產生；單獨作用下 Δp 很慢" data-en="New alleles; Δp slow alone">新等位基因；Δp 很慢</td><td><em>μ</em> ≈ 10⁻⁸ /bp/gen</td></tr>
+<tr><td data-zh="遷移 (migration)" data-en="Migration">遷移 (migration)</td><td data-zh="有方向 (依 m)" data-en="Directional">有方向</td><td data-zh="p′ = (1−m)p + m·p_source" data-en="p' = (1−m)p + m·p_source">p′ = (1−m)p + m·p_source</td><td><em>m</em> 遷移率</td></tr>
+<tr><td data-zh="遺傳漂變 (drift)" data-en="Drift">遺傳漂變 (drift)</td><td data-zh="無方向、隨機" data-en="Random, no direction">無方向、隨機</td><td data-zh="Var(p) = p(1−p)/(2N)，小 N 影響大" data-en="Var(p) = p(1−p)/(2N), strong in small N">Var(p) = p(1−p)/(2N)</td><td><em>N_e</em> 有效族群大小</td></tr>
+<tr><td data-zh="自然選擇 (selection)" data-en="Selection">自然選擇</td><td data-zh="有方向" data-en="Directional">有方向</td><td data-zh="Δp ∝ s·p(1−p)；高適應性的等位基因頻率↑" data-en="Δp ∝ s·p(1−p)">Δp ∝ s·p(1−p)</td><td><em>s</em> 選擇係數</td></tr>
+<tr><td data-zh="非隨機交配 (mating)" data-en="Non-random mating">非隨機交配</td><td data-zh="改變基因型分布" data-en="Changes genotype distribution">改變基因型分布 (非等位基因頻率)</td><td data-zh="純合子↑，雜合子↓" data-en="Homozygotes↑, heterozygotes↓">純合子↑，雜合子↓</td><td><em>F</em> 近交係數</td></tr>
+</tbody></table>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>關鍵直覺：</strong>突變製造變異 (variation)，漂變與選擇消耗變異。N_e 是兩者拉鋸的關鍵——小族群中漂變主導 (中性等位基因可被固定)，大族群中選擇主導 (即使 s 很小也能被「看見」)。 Ohta 1973 的近中性理論 (nearly neutral theory) 就建立在此框架上。</span>
+<span data-lang="en"><strong>Key intuition:</strong> Mutation creates variation; drift and selection consume it. N_e governs the tug-of-war — in small populations drift dominates (neutral alleles fix by chance); in large ones selection dominates (even tiny <em>s</em> becomes visible). Ohta's 1973 nearly-neutral theory rests on this trade-off.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="族群結構" data-en="POPULATION STRUCTURE">族群結構</div>
+<h2 data-zh="三、F-statistics 與族群分化" data-en="III. F-statistics and population differentiation">三、F-statistics 與族群分化</h2>
+<div data-lang="zh">
+<p><strong>Sewall Wright</strong> 1949 年提出 F-statistics，量化純合度 (homozygosity) 在不同層級的分布：</p>
+<ul>
+<li><strong>F_IS</strong> (individual within subpopulation)：個體相對於其<strong>子族群</strong>的純合度過剩——衡量近親繁殖。</li>
+<li><strong>F_ST</strong> (subpopulation within total)：子族群間相對於<strong>總族群</strong>的分化——人類洲際 F_ST 約 0.05–0.15 (中等)。</li>
+<li><strong>F_IT</strong> (individual within total)：個體相對於<strong>總族群</strong>。三者關係：(1 − F_IT) = (1 − F_IS)(1 − F_ST)。</li>
+</ul>
+<p>實務上使用 <strong>Weir &amp; Cockerham (1984)</strong> 的方差成分估計式，能處理樣本量不均、產生較少偏差。1000 Genomes (2015, <em>Nature</em>) 涵蓋 26 個族群、2,504 人——成為今日大多數 F_ST、PCA、ADMIXTURE 分析的基準資料集。</p>
+</div>
+<div data-lang="en">
+<p><strong>Sewall Wright</strong> (1949) introduced F-statistics to partition homozygosity across hierarchical levels:</p>
+<ul>
+<li><strong>F_IS</strong>: excess homozygosity of individuals relative to their <strong>subpopulation</strong> — measures inbreeding.</li>
+<li><strong>F_ST</strong>: differentiation among subpopulations relative to the <strong>total</strong> — human inter-continental F_ST ≈ 0.05–0.15 (moderate).</li>
+<li><strong>F_IT</strong>: individuals vs. total population. Relation: (1 − F_IT) = (1 − F_IS)(1 − F_ST).</li>
+</ul>
+<p>The <strong>Weir &amp; Cockerham (1984)</strong> variance-components estimator is standard — robust to unequal sample sizes. The 1000 Genomes Project (2015, <em>Nature</em>) covers 26 populations, 2,504 individuals — the reference dataset for F_ST, PCA, and ADMIXTURE analyses.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th>F_ST</th><th data-zh="分化程度" data-en="Differentiation">分化程度</th><th data-zh="範例" data-en="Example">範例</th></tr></thead>
+<tbody>
+<tr><td>0 – 0.05</td><td data-zh="低 (low)" data-en="Low">低 (low)</td><td data-zh="歐洲內各國族群" data-en="Within European subpopulations">歐洲內各國族群</td></tr>
+<tr><td>0.05 – 0.15</td><td data-zh="中等 (moderate)" data-en="Moderate">中等</td><td data-zh="人類洲際 (歐、亞、非)" data-en="Human continental groups">人類洲際 (歐、亞、非)</td></tr>
+<tr><td>0.15 – 0.25</td><td data-zh="高 (high)" data-en="High">高</td><td data-zh="若干孤島族群、家養品種間" data-en="Isolated island populations; livestock breeds">孤島族群、家養品種間</td></tr>
+<tr><td>&gt; 0.25</td><td data-zh="極高 (very high)" data-en="Very high">極高</td><td data-zh="物種間瀕臨分化界線" data-en="Approaching speciation">物種間瀕臨分化界線</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、HWE 偏離原因診斷流程" data-en="IV. Diagnosing HWE deviation">四、HWE 偏離原因診斷流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="HWE χ² 顯著 (p &lt; 0.05) → 找原因" data-en="HWE χ² significant (p < 0.05) → find the cause">HWE χ² 顯著 (p &lt; 0.05) → 找原因</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="雜合子過少 (Aa &lt; 2pq)？ → 近親繁殖、Wahlund 效應 (族群結構)、或選擇對雜合不利。" data-en="Heterozygote deficit (Aa < 2pq)? → inbreeding, Wahlund effect (population structure), or selection against heterozygotes.">雜合子過少 (Aa &lt; 2pq)？ → 近親繁殖、Wahlund 效應、或選擇對雜合不利。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="雜合子過多 (Aa &gt; 2pq)？ → 平衡選擇 (鎌型細胞 HbS)、外族交配 (outbreeding)、或負同類交配。" data-en="Heterozygote excess (Aa > 2pq)? → balancing selection (sickle-cell HbS), outbreeding, or negative assortative mating.">雜合子過多？ → 平衡選擇 (鎌型細胞)、外族交配、或負同類交配。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="樣本是案例-對照混合 (case-control)？ → 對<strong>對照組</strong>單獨檢 HWE；患者組偏離可能是真實關聯訊號。" data-en="Case-control sample? → run HWE on controls only; deviation in cases may signal a true association.">案例-對照混合？ → 對<strong>對照</strong>單獨檢 HWE；患者組偏離可能是關聯訊號。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="是否只在少數 SNP 顯著？ → 可能是 genotyping error (PLINK 預設過濾 p &lt; 10⁻⁶)。" data-en="Significant only at a few SNPs? → likely genotyping error (PLINK default filters p < 10⁻⁶).">只在少數 SNP？ → 可能是 genotyping 錯誤 (PLINK 預設過濾 p &lt; 10⁻⁶)。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="是否性連鎖位點 (X-linked)？ → 男性僅單套，HWE 需另計算 (males 看等位、females 看基因型)。" data-en="X-linked locus? → males are hemizygous; compute HWE differently (allele freq in males, genotype freq in females).">X 染色體位點？ → 男性僅單套，HWE 需另計算。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="族群結構工具" data-en="STRUCTURE TOOLS">族群結構工具</div>
+<h2 data-zh="五、PCA、ADMIXTURE 與 IBD" data-en="V. PCA, ADMIXTURE and IBD">五、PCA、ADMIXTURE 與 IBD</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">📊</div><h4>PCA <span data-zh="(主成分分析)" data-en="(Principal Component Analysis)">(主成分分析)</span></h4>
+<div data-lang="zh"><p>Patterson 等人 (2006) 把 PCA 引入族群遺傳。把每個個體投影到 SNP 變異的主要軸上——歐洲人 PCA 圖驚人地<strong>重現了歐洲地圖</strong> (Novembre 2008, <em>Nature</em>)。是 GWAS 控制族群分層 (population stratification) 的標準前處理 (前 10 PC 作為共變量)。</p></div>
+<div data-lang="en"><p>Patterson et al. (2006) brought PCA to popgen. Projecting individuals onto top SNP-variance axes — the European PCA strikingly <strong>recapitulates the map of Europe</strong> (Novembre 2008, <em>Nature</em>). Standard GWAS preprocessing for population stratification (top 10 PCs as covariates).</p></div>
+</div>
+<div class="card"><div class="card-icon">🧪</div><h4>ADMIXTURE / STRUCTURE</h4>
+<div data-lang="zh"><p>STRUCTURE (Pritchard 2000)、ADMIXTURE (Alexander 2009) 假設個體基因組由 <em>K</em> 個祖源族群混合而成，最大概似估計每個個體的混合比例 (Q matrix)。K 的選擇用交叉驗證或 ΔK (Evanno 2005)。常見於人類遷徙重建與雜交品系分析。</p></div>
+<div data-lang="en"><p>STRUCTURE (Pritchard 2000) and ADMIXTURE (Alexander 2009) model each genome as a mixture of <em>K</em> ancestral populations and maximum-likelihood-estimate per-individual proportions (Q matrix). Choose K via cross-validation or ΔK (Evanno 2005). Used for human migration reconstruction and admixed-line analysis.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧬</div><h4>ROH / IBD</h4>
+<div data-lang="zh"><p><strong>ROH (Runs of Homozygosity)：</strong>同源純合區段，反映共同祖先。長 ROH 暗示近親；短 ROH 是古老近交。<strong>IBD (Identity By Descent)：</strong>共享自共同祖先的片段，可用 KING、PLINK 的 --genome、IBDSeq、hap-IBD 偵測，用於親緣推斷。</p></div>
+<div data-lang="en"><p><strong>ROH (Runs of Homozygosity):</strong> homozygous tracts inherited identical-by-descent — long ROH = recent inbreeding, short = ancient. <strong>IBD (Identity By Descent):</strong> segments shared from a common ancestor; detected with KING, PLINK --genome, IBDSeq, hap-IBD — used in kinship inference.</p></div>
+</div>
+<div class="card"><div class="card-icon">📈</div><h4>N_e <span data-zh="(有效族群大小)" data-en="(Effective population size)">(有效族群大小)</span></h4>
+<div data-lang="zh"><p>N_e 不是普查數，而是「同等漂變量下的理想族群」。Wright 顯示 N_e = 諧波平均 (harmonic mean)——受瓶頸 (bottleneck) 主導。人類全球 N_e ≈ 10,000 (出非洲後)，遠小於現今 80 億的普查數，因為瓶頸期已決定大部分變異。</p></div>
+<div data-lang="en"><p>N_e is not the census size but the "ideal population matching observed drift." Wright showed N_e = harmonic mean — bottlenecks dominate. Human global N_e ≈ 10,000 (post out-of-Africa), far smaller than today's 8 billion, because bottlenecks shaped most variation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、用 R 與 Python 做族群遺傳分析" data-en="VI. Popgen analysis in R &amp; Python">六、用 R 與 Python 做族群遺傳分析</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># SNPRelate (Zheng 2012) — F_ST 與 HWE</span>
+<span class="kw">library</span>(SNPRelate); <span class="kw">library</span>(HardyWeinberg)
+
+<span class="comment"># 1. HWE χ² 檢定 (基因型計數: AA, Aa, aa)</span>
+geno &lt;- <span class="kw">c</span>(AA=<span class="num">298</span>, Aa=<span class="num">489</span>, aa=<span class="num">213</span>)
+HWChisq(geno, cc=<span class="num">0</span>)            <span class="comment"># df=1, p &lt; 0.05 即顯著偏離</span>
+
+<span class="comment"># 2. F_ST (Weir &amp; Cockerham 1984)</span>
+snpgdsOpen(<span class="str">"1KG.gds"</span>) -&gt; gf
+fst &lt;- <span class="kw">snpgdsFst</span>(gf, population=pop_factor, method=<span class="str">"W&amp;C84"</span>)
+<span class="kw">print</span>(fst$Fst)                  <span class="comment"># global F_ST</span>
+<span class="kw">print</span>(<span class="kw">head</span>(fst$FstSNP))          <span class="comment"># per-SNP F_ST</span>
+
+<span class="comment"># 3. PCA 族群結構</span>
+pca &lt;- <span class="kw">snpgdsPCA</span>(gf, num.thread=<span class="num">4</span>)
+<span class="kw">plot</span>(pca$eigenvect[,<span class="num">1</span>], pca$eigenvect[,<span class="num">2</span>], col=pop_factor,
+     xlab=<span class="str">"PC1"</span>, ylab=<span class="str">"PC2"</span>)
+
+<span class="comment"># 4. 漂變模擬：N=100, p0=0.5, 200 世代</span>
+N &lt;- <span class="num">100</span>; gens &lt;- <span class="num">200</span>; p &lt;- <span class="num">0.5</span>
+traj &lt;- <span class="kw">numeric</span>(gens)
+<span class="kw">for</span>(i <span class="kw">in</span> <span class="num">1</span>:gens){
+  p &lt;- <span class="kw">rbinom</span>(<span class="num">1</span>, <span class="num">2</span>*N, p)/(<span class="num">2</span>*N); traj[i] &lt;- p
+}
+<span class="kw">plot</span>(traj, type=<span class="str">"l"</span>, ylim=<span class="kw">c</span>(<span class="num">0</span>,<span class="num">1</span>))
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># scikit-allel (Miles 2017) — HWE + PCA + F_ST</span>
+<span class="kw">import</span> allel, numpy <span class="kw">as</span> np, pandas <span class="kw">as</span> pd
+
+<span class="comment"># 1. HWE χ²</span>
+geno = allel.GenotypeArray(...)         <span class="comment"># shape (n_variants, n_samples, 2)</span>
+hwe_p = allel.hwe_chi2(geno)            <span class="comment"># returns p-value per SNP</span>
+<span class="func">print</span>((hwe_p &lt; <span class="num">1e-6</span>).sum(), <span class="str">"SNPs deviate"</span>)
+
+<span class="comment"># 2. Weir &amp; Cockerham F_ST per SNP</span>
+ac1 = geno.count_alleles(subpop=pop1_idx)
+ac2 = geno.count_alleles(subpop=pop2_idx)
+a, b, c = allel.weir_cockerham_fst(geno, [pop1_idx, pop2_idx])
+fst = np.sum(a) / np.sum(a + b + c)
+<span class="func">print</span>(<span class="str">f"Global F_ST = {fst:.4f}"</span>)
+
+<span class="comment"># 3. PCA via sklearn — 用 ALT allele count matrix</span>
+<span class="kw">from</span> sklearn.decomposition <span class="kw">import</span> PCA
+X = geno.to_n_alt().T                    <span class="comment"># (n_samples, n_snps)</span>
+pcs = PCA(n_components=<span class="num">10</span>).fit_transform(X)
+
+<span class="comment"># 4. 漂變模擬 (Wright-Fisher)</span>
+np.random.seed(<span class="num">0</span>); N=<span class="num">100</span>; p=<span class="num">0.5</span>; traj=[]
+<span class="kw">for</span> _ <span class="kw">in</span> <span class="kw">range</span>(<span class="num">200</span>):
+    p = np.random.binomial(<span class="num">2</span>*N, p) / (<span class="num">2</span>*N); traj.append(p)
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="七、族群遺傳的常見誤解" data-en="VII. Common pitfalls">七、族群遺傳的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：「F_ST = 0.15 代表 15% 的差別」" data-en="Myth 1: F_ST 0.15 means 15% different">迷思 1：F_ST = 0.15 = 15% 差別</span></h4>
+<div data-lang="zh"><p>F_ST 是<strong>方差分量比</strong>，不是「百分之多少不同」。Lewontin 1972 指出人類 ~85% 變異在族群<strong>內</strong>、~15% 在族群<strong>間</strong>——個體間的差異遠大於族群間。</p></div>
+<div data-lang="en"><p>F_ST is a <strong>variance ratio</strong>, not a percent difference. Lewontin (1972) showed ~85% of human variation lies <strong>within</strong> populations and only ~15% <strong>between</strong> — individuals differ far more than groups.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：HWE 一次達成永遠成立" data-en="Myth 2: HWE established once, holds forever">迷思 2：HWE 永遠成立</span></h4>
+<div data-lang="zh"><p>HWE 是「<strong>瞬間</strong>」平衡——只要任何前提被打破，就立刻偏離。但等位基因頻率改變需要時間，所以短期內 HWE 仍可作為良好近似。</p></div>
+<div data-lang="en"><p>HWE is an <strong>instantaneous</strong> equilibrium — violate any assumption and it shifts. But allele-frequency change is slow, so HWE is a good short-term approximation.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：N_e = 人口普查數" data-en="Myth 3: N_e = census size">迷思 3：N_e = 普查數</span></h4>
+<div data-lang="zh"><p>N_e 遠小於普查 N，因為瓶頸、性別比偏差、繁殖力差異都降低 N_e (諧波平均拉低)。人類 N_e ≈ 10,000，普查卻是 80 億。</p></div>
+<div data-lang="en"><p>N_e is much smaller than census N — bottlenecks, sex-ratio bias, and variance in reproductive success all lower it (harmonic mean drags down). Human N_e ≈ 10,000 vs. census 8 billion.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：HWE 偏離 = 自然選擇" data-en="Myth 4: HWE deviation = selection">迷思 4：偏離 HWE = 選擇</span></h4>
+<div data-lang="zh"><p>偏離 HWE 最常見的原因不是選擇，而是<strong>族群結構 (Wahlund 效應)</strong> 與<strong>genotyping 錯誤</strong>。QC 步驟必須先排除這兩者。</p></div>
+<div data-lang="en"><p>Most HWE deviations are not selection but <strong>population structure (Wahlund effect)</strong> or <strong>genotyping error</strong>. QC must rule these out first.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 若某隱性疾病等位基因頻率 q = 0.01，在 HWE 下，雜合子 Aa (carrier) 頻率約為？" data-en="Q1. Recessive disease allele q = 0.01 in HWE. Carrier (Aa) frequency?">Q1. 若隱性致病等位基因 q = 0.01，HWE 下雜合 Aa 頻率為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>0.0001</span></div>
+<div class="quiz-opt"><span>B.</span><span>0.01</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span>≈ 0.0198 (≈ 2%)</span></div>
+<div class="quiz-opt"><span>D.</span><span>0.99</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">2pq = 2 × 0.99 × 0.01 ≈ 0.0198。即使疾病罕見 (q² = 10⁻⁴)，攜帶者 (Aa) 仍佔 ~2%——這是遺傳諮詢中「隱性疾病的攜帶者比想像中多」的數學基礎。</span><span data-lang="en">2pq = 2 × 0.99 × 0.01 ≈ 0.0198. Even when disease is rare (q² = 10⁻⁴), carriers (Aa) reach ~2% — the mathematical reason "recessive carriers are commoner than you think."</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. F_ST = 0.15 在人類族群間屬於？" data-en="Q2. F_ST = 0.15 between human populations represents?">Q2. F_ST = 0.15 在人類族群間屬於？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="低分化" data-en="Low differentiation">低分化</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="中等分化，符合人類洲際範圍" data-en="Moderate, matches human inter-continental range">中等分化，符合人類洲際範圍</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="高分化，接近物種界線" data-en="High, near speciation">高分化，接近物種界線</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="無法判讀" data-en="Cannot interpret">無法判讀</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">人類洲際 F_ST 約 0.05–0.15 為中等分化區間。Lewontin 1972 強調這代表族群內變異仍佔絕大多數。</span><span data-lang="en">Human inter-continental F_ST ≈ 0.05–0.15 falls in the moderate range. Lewontin (1972) showed within-population variation still dominates.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 遺傳漂變 (drift) 在哪種族群影響最大？" data-en="Q3. Drift has the greatest effect in which population?">Q3. 遺傳漂變在哪種族群影響最大？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="大族群 (large N)" data-en="Large N">大族群</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="小族群 (small N)" data-en="Small N">小族群</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="高遷移率族群" data-en="High migration">高遷移率族群</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="與 N 無關" data-en="Independent of N">與 N 無關</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Var(p) = p(1−p)/(2N) — N 越小方差越大，等位基因更易隨機固定或消失。瓶頸、奠基者效應 (founder effect) 都是強烈漂變的歷史事件。</span><span data-lang="en">Var(p) = p(1−p)/(2N) — small N gives large variance, so alleles fix or vanish faster. Bottlenecks and founder effects are historic drift events.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="gene-regulation.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.8 基因調控" data-en="Ch.8 Gene Regulation">Ch.8 基因調控</span></a>
+<a href="quantitative-genetics.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.10 數量遺傳學" data-en="Ch.10 Quantitative Genetics">Ch.10 數量遺傳學</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.9 Population Genetics</footer>
+<script src="i18n.js"></script>
+<script>
+// HWE allele frequency interactive chart
+(function(){
+  const slider = document.getElementById('hwePSlider');
+  const pVal = document.getElementById('hwePVal');
+  const sAA = document.getElementById('hweAA');
+  const sAa = document.getElementById('hweAa');
+  const saa = document.getElementById('hweaa');
+  const ctx = document.getElementById('hweChart').getContext('2d');
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['AA (p²)', 'Aa (2pq)', 'aa (q²)'],
+      datasets: [{ label: 'Frequency', data: [0.25, 0.5, 0.25],
+        backgroundColor: ['#7c2d4a', '#d97706', '#c0392b'],
+        borderRadius: 6 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false } },
+      scales: { y: { min: 0, max: 1, ticks: { stepSize: 0.1 } } }
+    }
+  });
+  function update(){
+    const p = +slider.value / 100;
+    const q = 1 - p;
+    const f = [p*p, 2*p*q, q*q];
+    pVal.textContent = p.toFixed(2);
+    sAA.textContent = `AA = p² = ${f[0].toFixed(3)}`;
+    sAa.textContent = `Aa = 2pq = ${f[1].toFixed(3)}`;
+    saa.textContent = `aa = q² = ${f[2].toFixed(3)}`;
+    chart.data.datasets[0].data = f;
+    chart.update('none');
+  }
+  slider.addEventListener('input', update);
+  update();
+})();
+// Code tab switcher
+document.querySelectorAll('.code-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    const parent = btn.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    parent.querySelectorAll('.code-tab-content').forEach(c => c.classList.toggle('active', c.dataset.tab === tab));
+  });
+});
+// Quiz interactivity
+document.querySelectorAll('.quiz-q').forEach(q => {
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.dataset.correct === '1';
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      const fb = q.querySelector('.quiz-feedback');
+      fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    });
+  });
+});
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+</script>
+</body></html>

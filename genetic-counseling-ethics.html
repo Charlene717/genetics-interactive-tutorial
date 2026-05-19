@@ -1,0 +1,446 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.18 Genetic Counseling &amp; Ethics — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html" class="active">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.18 / 18 · BLOCK E</div>
+<h1 data-zh="遺傳諮詢與倫理 (Genetic Counseling &amp; Ethics)" data-en="Genetic Counseling &amp; Ethics">遺傳諮詢與倫理 (Genetic Counseling &amp; Ethics)</h1>
+<p class="subtitle" data-lang="zh">從 NIPT 到 ACMG SF v3.2——載體篩檢、孕產前診斷、GINA 法規、隱私挑戰與 23andMe 事件、遺傳諮詢實務。</p>
+<p class="subtitle" data-lang="en">From NIPT to ACMG SF v3.2 — carrier screening, prenatal diagnosis, GINA legislation, privacy challenges, 23andMe incident, counseling practice.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="遺傳諮詢的角色" data-en="The role of genetic counseling">遺傳諮詢的角色</h2>
+<div data-lang="zh">
+<p><strong>遺傳諮詢 (genetic counseling)</strong> 是「協助個人或家庭理解並適應疾病的遺傳、心理、家族影響」的醫療專業 (NSGC 2006 定義)。當分子診斷技術 (WGS, WES, NIPT, 載體篩檢) 變得便宜且普及，諮詢的瓶頸從「能不能測」變成「<strong>測完後怎麼說</strong>」。</p>
+<p>標準諮詢流程包括六步：</p>
+<ol>
+<li><strong>家族病史採集</strong>：三代家系圖 (pedigree, see Ch.12)。</li>
+<li><strong>風險評估</strong>：Bayesian 計算、PRS、家族 segregation。</li>
+<li><strong>檢測選擇</strong>：載體篩檢、診斷性 NGS、染色體微陣列、生化檢測。</li>
+<li><strong>結果解釋</strong>：ACMG/AMP variant 分類 (P/LP/VUS/LB/B)；不確定性溝通。</li>
+<li><strong>心理支持</strong>：罪疚感、複本生殖決定、保險擔憂。</li>
+<li><strong>後續追蹤</strong>：cascade testing 家屬連動、新療法資訊更新。</li>
+</ol>
+</div>
+<div data-lang="en">
+<p><strong>Genetic counseling</strong> is the professional process of "helping individuals or families understand and adapt to the medical, psychological, and familial implications of genetic conditions" (NSGC 2006 definition). As molecular diagnostics (WGS, WES, NIPT, carrier screens) become cheap and ubiquitous, the bottleneck shifts from "can we test" to "<strong>what do we say after testing</strong>."</p>
+<p>Six-step counseling workflow:</p>
+<ol>
+<li><strong>Family history</strong>: three-generation pedigree (see Ch.12).</li>
+<li><strong>Risk assessment</strong>: Bayesian calculation, PRS, family segregation.</li>
+<li><strong>Test selection</strong>: carrier, diagnostic NGS, chromosomal microarray, biochemical.</li>
+<li><strong>Result interpretation</strong>: ACMG/AMP variant classification (P/LP/VUS/LB/B); uncertainty communication.</li>
+<li><strong>Psychological support</strong>: guilt, reproductive decisions, insurance concerns.</li>
+<li><strong>Follow-up</strong>: cascade testing of relatives, updates as new therapies emerge.</li>
+</ol>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>遺傳諮詢的黃金原則是「<strong>非指導性 (non-directive)</strong>」——提供完整、無偏的資訊，讓病人 (或家庭) 依其價值觀做決定。諮詢師不應對「要不要終止妊娠」「要不要做 PGT」表達個人意見，而是支持<strong>知情自主決定</strong>。</span>
+<span data-lang="en"><strong>Key principle:</strong> The gold standard of genetic counseling is <strong>non-directiveness</strong> — provide complete, unbiased information so the patient (or family) decides per their own values. Counselors should not voice personal opinions on "terminate or continue pregnancy" or "do PGT or not" — they support <strong>informed autonomous decision-making</strong>.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="載體篩檢" data-en="CARRIER SCREENING">載體篩檢</div>
+<h2 data-zh="一、從族群特異到泛族群擴展性篩檢" data-en="I. From ethnic to pan-ethnic expanded screening">一、從族群特異到泛族群擴展性篩檢</h2>
+<div data-lang="zh">
+<p><strong>載體篩檢 (carrier screening)</strong> 識別表面健康但攜帶隱性致病變異的個體。歷史上，篩檢以「族群」為單位：</p>
+<ul>
+<li><strong>Ashkenazi Jewish panel</strong>：Tay-Sachs (HEXA)、Gaucher (GBA)、Canavan、Niemann-Pick、Fanconi C、BRCA1/2 創始者變異 (6 個 mutation 涵蓋 ~95% 案例)。</li>
+<li><strong>地中海貧血</strong>：南亞、地中海、東南亞族群高頻 (HBB)。</li>
+<li><strong>SCD</strong>：非裔族群 (HBB E6V)。</li>
+</ul>
+<p><strong>ACMG 2021 (Gregg et al., Genet Med)</strong> 推薦轉向<strong>泛族群擴展性篩檢 (pan-ethnic expanded screening)</strong>：</p>
+<ul>
+<li><strong>Tier 3</strong>：113 條件，frequency ≥ 1/100 (carrier)，所有族群推薦。</li>
+<li><strong>Tier 4</strong>：≥ 1/200 條件，可選。</li>
+<li>取代以族群自報為基礎的舊框架——避免漏網 (混合族群、未自知血統)。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>Carrier screening</strong> identifies phenotypically healthy individuals carrying recessive pathogenic variants. Historically ethnicity-based:</p>
+<ul>
+<li><strong>Ashkenazi Jewish panel</strong>: Tay-Sachs (HEXA), Gaucher (GBA), Canavan, Niemann-Pick, Fanconi C, BRCA1/2 founder mutations (6 mutations cover ~95%).</li>
+<li><strong>Thalassemia</strong>: high frequency in South Asian, Mediterranean, SE Asian populations (HBB).</li>
+<li><strong>SCD</strong>: African ancestry (HBB E6V).</li>
+</ul>
+<p><strong>ACMG 2021 (Gregg et al., Genet Med)</strong> recommends a shift to <strong>pan-ethnic expanded screening</strong>:</p>
+<ul>
+<li><strong>Tier 3</strong>: 113 conditions with carrier frequency ≥1/100, recommended for all.</li>
+<li><strong>Tier 4</strong>: ≥1/200, optional.</li>
+<li>Replaces ethnicity-self-report framework, which misses admixed and unaware-ancestry patients.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="產前篩檢與診斷" data-en="PRENATAL">產前篩檢與診斷</div>
+<h2 data-zh="二、NIPT、CVS、Amnio 與 PGT" data-en="II. NIPT, CVS, Amnio, and PGT">二、NIPT、CVS、Amnio 與 PGT</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="檢測" data-en="Test">檢測</th><th data-zh="時機" data-en="Timing">時機</th><th data-zh="侵入性" data-en="Invasive">侵入性</th><th data-zh="主要範圍" data-en="Scope">主要範圍</th><th data-zh="效能 (T21)" data-en="Performance (T21)">T21 效能</th></tr></thead>
+<tbody>
+<tr><td><strong>First-trimester combined</strong></td><td>11–13⁺⁶ w</td><td data-zh="非侵入" data-en="Non-invasive">非侵入</td><td>NT + PAPP-A + β-hCG</td><td data-zh="sens ~85%, FPR ~5%" data-en="sens ~85%, FPR ~5%">sens 85%, FPR 5%</td></tr>
+<tr><td><strong>NIPT (cffDNA)</strong></td><td>≥ 10 w</td><td data-zh="非侵入 (採母血)" data-en="Non-invasive (maternal blood)">非侵入</td><td data-zh="T13/18/21 ± 性染色體 ± 微缺失 (22q11.2)" data-en="T13/18/21 ± sex chrom ± microdel (22q11.2)">T21/18/13 ± 性染色體 ± 微缺失</td><td data-zh="sens ~99%, FPR &lt; 0.5%" data-en="sens ~99%, FPR &lt; 0.5%">sens ~99%</td></tr>
+<tr><td><strong>CVS</strong></td><td>10–13 w</td><td data-zh="侵入 (~0.2% 流產風險)" data-en="Invasive (~0.2% loss)">侵入</td><td data-zh="全核型 + CMA + 單基因" data-en="Karyotype + CMA + single-gene">核型 + CMA</td><td data-zh="診斷性" data-en="Diagnostic">診斷</td></tr>
+<tr><td><strong>Amniocentesis</strong></td><td>15–20 w</td><td data-zh="侵入 (~0.1–0.3% 流產)" data-en="Invasive (~0.1–0.3% loss)">侵入</td><td data-zh="同 CVS + 神經管缺陷 AFP" data-en="As CVS + AFAFP for NTD">同 CVS + AFP</td><td data-zh="診斷性" data-en="Diagnostic">診斷</td></tr>
+<tr><td><strong>PGT-A</strong></td><td data-zh="胚胎 (IVF)" data-en="Embryo (IVF)">胚胎 (IVF)</td><td data-zh="IVF 流程" data-en="IVF procedure">IVF</td><td data-zh="非整倍體篩檢" data-en="Aneuploidy screen">非整倍體</td><td>—</td></tr>
+<tr><td><strong>PGT-M</strong></td><td data-zh="胚胎 (IVF)" data-en="Embryo (IVF)">胚胎 (IVF)</td><td>IVF</td><td data-zh="單基因 (HD, CF, BRCA)" data-en="Monogenic (HD, CF, BRCA)">單基因</td><td>—</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>NIPT 的 PPV 陷阱：</strong>NIPT 是<strong>篩檢</strong>而非<strong>診斷</strong>。在<strong>低風險族群</strong> (年輕孕婦) 中，T21 的陽性預測值 (PPV) 可低至 ~50%，因 prior 低；在高齡 (≥ 35) 族群可達 ~80%+。任何 NIPT 陽性必須以 CVS 或 Amniocentesis 確認。Bayesian 規則：PPV = sens × prior / (sens × prior + (1-spec) × (1-prior))。</span>
+<span data-lang="en"><strong>NIPT PPV pitfall:</strong> NIPT is a <strong>screen</strong>, not a <strong>diagnostic</strong>. In <strong>low-risk women</strong> (young), T21 PPV can be as low as ~50% (low prior); in advanced maternal age (≥35), PPV may reach ~80%+. Any positive NIPT requires CVS or amniocentesis confirmation. Bayes: PPV = sens × prior / (sens × prior + (1-spec) × (1-prior)).</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="NIPT PPV 計算器" data-en="NIPT PPV calculator">NIPT PPV 計算器</h2>
+<div data-lang="zh"><p>調整孕婦年齡 (決定 T21 prior) 與檢測效能，計算陽性預測值 (PPV)。</p></div>
+<div data-lang="en"><p>Adjust maternal age (T21 prior) and test performance; compute the positive predictive value (PPV).</p></div>
+<div class="interactive-panel">
+<div class="slider-group">
+  <label><span data-zh="孕婦年齡" data-en="Maternal age">孕婦年齡</span><span id="ageVal">30</span></label>
+  <input type="range" id="ageIn" min="20" max="45" value="30">
+</div>
+<div class="slider-group">
+  <label><span data-zh="敏感度 (sensitivity)" data-en="Sensitivity">敏感度</span><span id="sensVal">99%</span></label>
+  <input type="range" id="sensIn" min="90" max="99" value="99">
+</div>
+<div class="slider-group">
+  <label><span data-zh="特異度 (specificity)" data-en="Specificity">特異度</span><span id="specVal">99.5%</span></label>
+  <input type="range" id="specIn" min="980" max="999" value="995">
+</div>
+<div class="sim-stats">
+  <span class="sim-stat info" id="priorOut">—</span>
+  <span class="sim-stat pass" id="ppvOut">—</span>
+  <span class="sim-stat fail" id="fprOut">—</span>
+</div>
+<div class="chart-container" style="height:220px"><canvas id="ppvChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="次要發現" data-en="SECONDARY FINDINGS">次要發現</div>
+<h2 data-zh="三、ACMG SF v3.2：78 個基因的「附帶發現」" data-en="III. ACMG SF v3.2: 78 genes for secondary findings">三、ACMG SF v3.2：78 個基因的「附帶發現」</h2>
+<div data-lang="zh">
+<p><strong>次要發現 (secondary findings)</strong>：當實驗室執行 WES / WGS 時，除了原本臨床問題外，可能<strong>意外發現</strong>其他疾病風險基因變異。ACMG 自 2013 起定期公布「可選擇報告」基因列表：</p>
+<ul>
+<li><strong>v1.0 (2013, Green)</strong>：56 個基因 (主要為癌症、心血管)。</li>
+<li><strong>v2.0 (2017, Kalia)</strong>：59 個基因。</li>
+<li><strong>v3.0 (2021, Miller)</strong>：73 個基因。</li>
+<li><strong>v3.2 (2023, Miller)</strong>：<strong>78 個基因</strong>——新增 transthyretin (TTR, ATTR amyloidosis 治療可及性提升)、ACTA2 (主動脈瘤)、RPE65 (Luxturna 適用)、PCSK9、LMNA 等。</li>
+</ul>
+<p><strong>類別：</strong></p>
+<ul>
+<li>遺傳性癌症 (HBOC: BRCA1/2; Lynch: MLH1/MSH2/MSH6/PMS2/EPCAM; APC; MEN1/2)。</li>
+<li>心血管 (HCM: MYH7, MYBPC3; ARVC; QT 長/短: KCNQ1, KCNH2; FH: LDLR, APOB, PCSK9)。</li>
+<li>代謝 / 全身性 (馬凡 FBN1, vEDS COL3A1, OTC, biotinidase, RYR1 惡性高熱)。</li>
+</ul>
+<p>病人可<strong>選擇是否接收次要發現</strong> (opt-in / opt-out)；對未成年人，建議僅報告可預防或可治療的條件 (避免 HD pre-symptomatic 等敏感發現)。</p>
+</div>
+<div data-lang="en">
+<p><strong>Secondary findings</strong>: when labs perform WES/WGS, they may <strong>incidentally identify</strong> pathogenic variants outside the original clinical question. ACMG has published reportable lists since 2013:</p>
+<ul>
+<li><strong>v1.0 (2013, Green)</strong>: 56 genes (cancer, cardiovascular).</li>
+<li><strong>v2.0 (2017, Kalia)</strong>: 59 genes.</li>
+<li><strong>v3.0 (2021, Miller)</strong>: 73 genes.</li>
+<li><strong>v3.2 (2023, Miller)</strong>: <strong>78 genes</strong> — added TTR (ATTR amyloidosis: treatable), ACTA2 (aortopathy), RPE65 (Luxturna-treatable), PCSK9, LMNA, etc.</li>
+</ul>
+<p><strong>Categories:</strong></p>
+<ul>
+<li>Hereditary cancer (HBOC: BRCA1/2; Lynch: MLH1/MSH2/MSH6/PMS2/EPCAM; APC; MEN1/2).</li>
+<li>Cardiovascular (HCM: MYH7, MYBPC3; ARVC; LQTS: KCNQ1, KCNH2; FH: LDLR, APOB, PCSK9).</li>
+<li>Metabolic / systemic (Marfan FBN1, vEDS COL3A1, OTC, biotinidase, RYR1 MH).</li>
+</ul>
+<p>Patients can <strong>opt-in / opt-out</strong> of receiving secondary findings; for minors, only actionable conditions are recommended (avoiding HD-like pre-symptomatic predictions).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="法規與隱私" data-en="LAW &amp; PRIVACY">法規與隱私</div>
+<h2 data-zh="四、GINA、GDPR、台灣個資法與 DTC 風暴" data-en="IV. GINA, GDPR, Taiwan PDPA, and the DTC storm">四、GINA、GDPR、台灣個資法與 DTC 風暴</h2>
+<div data-lang="zh">
+<p><strong>GINA 2008 (Genetic Information Nondiscrimination Act, 美國)：</strong></p>
+<ul>
+<li><strong>保護：</strong>健康保險 (Title I) 與雇用 (Title II) 不可基於遺傳資訊歧視。</li>
+<li><strong>不保護：</strong>人壽保險、失能保險 (disability insurance)、長期照護保險 (LTC insurance)、軍人、小型雇主 (&lt; 15 人) 之雇主——這是當前最大缺口，許多病人會因此<strong>拒絕做 WGS</strong>。</li>
+</ul>
+<p><strong>GDPR (歐盟 2018)：</strong>第 9 條將遺傳資料歸為<strong>特殊類別 (special category) 敏感資料</strong>，須明確同意 (explicit consent)，違反最高罰 4% 全球營收。</p>
+<p><strong>台灣個資法 (2010) 第 6 條：</strong>醫療、健康檢查、基因、性生活、犯罪前科視為「<strong>特種個資</strong>」，原則上禁止蒐集處理利用，除非有明確同意或公共利益例外。</p>
+<p><strong>DTC (Direct-to-Consumer) 基因檢測：</strong></p>
+<ul>
+<li><strong>23andMe (2007–)</strong>：祖先 + 健康風險。FDA 2013 命令暫停健康報告；2017 解禁部分 (BRCA 3 founder, MUTYH, 慢性病風險如 Parkinson's)。</li>
+<li><strong>AncestryDNA, MyHeritage, FamilyTreeDNA</strong>：以祖先為主。</li>
+<li><strong>2023 年 10 月 23andMe 資料外洩</strong>：~ 6.9 M 用戶遺傳資料外流 (credential stuffing 攻擊)，受影響者特別針對阿什肯納茲猶太裔與華裔。</li>
+<li><strong>2024 年 23andMe 財務危機</strong>：股價跌 99%，全體獨立董事辭職；引發對「破產後資料庫所有權」的擔憂——一旦公司被收購，1500 萬用戶的基因資料歸屬未定。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>GINA 2008 (Genetic Information Nondiscrimination Act, US):</strong></p>
+<ul>
+<li><strong>Covers:</strong> health insurance (Title I) and employment (Title II) — no discrimination based on genetic info.</li>
+<li><strong>Does NOT cover:</strong> life, disability, long-term care insurance, the military, small employers (&lt;15). This is the largest gap — many patients <strong>refuse WGS</strong> for this reason.</li>
+</ul>
+<p><strong>GDPR (EU 2018):</strong> Article 9 classifies genetic data as <strong>special category sensitive data</strong>, requiring explicit consent; fines up to 4% global revenue.</p>
+<p><strong>Taiwan Personal Data Protection Act (2010), Article 6:</strong> medical, health-exam, genetic, sexual-life, and criminal data are "<strong>special personal data</strong>" — generally prohibited from collection/processing absent explicit consent or public-interest exception.</p>
+<p><strong>DTC (Direct-to-Consumer) genetic testing:</strong></p>
+<ul>
+<li><strong>23andMe (2007–)</strong>: ancestry + health risk. FDA halted health reports in 2013; partially restored in 2017 (BRCA 3 founders, MUTYH, common-disease risk for Parkinson's, etc.).</li>
+<li><strong>AncestryDNA, MyHeritage, FamilyTreeDNA</strong>: ancestry-focused.</li>
+<li><strong>October 2023 23andMe breach</strong>: ~6.9 M users' genetic data exposed (credential stuffing); Ashkenazi Jewish and Chinese ancestry users specifically targeted.</li>
+<li><strong>2024 23andMe financial crisis</strong>: stock down 99%, all independent directors resigned — raising concerns over "post-bankruptcy data ownership" for 15 M users' genetic records.</li>
+</ul>
+</div>
+<div class="callout danger"><span class="callout-icon">🚨</span><div>
+<span data-lang="zh"><strong>實務警示：</strong>在做 WGS / 重大遺傳檢測<strong>之前</strong>，建議：(1) 已購買的人壽 / 失能保險可保留——保單成立前不可追溯；(2) 若計畫購買，先買再測；(3) 知情同意書應明確列出資料儲存期、第三方共享、撤回權與後代使用權。</span>
+<span data-lang="en"><strong>Practical alert:</strong> <strong>Before</strong> doing WGS or major testing: (1) keep already-issued life/disability policies — they cannot be retroactively voided; (2) buy first, test second if planning to purchase; (3) consent forms should explicitly state retention period, third-party sharing, withdrawal rights, and descendant use.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="五、孕前 / 產前載體諮詢流程" data-en="V. Pre/postconception carrier counseling flow">五、孕前 / 產前載體諮詢流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="從首次門診到結果回報" data-en="From first visit to result return">從首次門診到結果回報</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="孕前還是孕後？→ 孕前：可選 PGT-M/A；孕後：限 NIPT / CVS / Amnio。" data-en="Preconception or postconception? → Pre: PGT options available; Post: NIPT / CVS / Amnio.">孕前還是孕後？→ 決定可用工具。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="有無家族史？→ 有 → 目標性 cascade testing；無 → 泛族群擴展性篩檢 (ACMG tier 3)。" data-en="Family history? → Yes → targeted cascade testing; No → pan-ethnic expanded panel (ACMG tier 3).">家族史？→ targeted 或 expanded。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="兩方皆陽性 (同基因)？→ 1/4 風險 → 提供 PGT-M / 產前診斷選項，或自然受孕後 CVS/Amnio 確認。" data-en="Both carriers of same gene? → 1/4 risk → offer PGT-M / prenatal diagnosis or natural conception with CVS/Amnio confirmation.">兩方皆陽性？→ 1/4 風險，提供選項。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="NIPT 陽性？→ 諮詢 PPV，安排 CVS / Amniocentesis 確認，不直接做臨床決定。" data-en="NIPT positive? → discuss PPV, arrange CVS/Amnio for confirmation; do not act on screen alone.">NIPT 陽性？→ 必須確認檢測。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="結果為 VUS？→ 不應做臨床決策；建議家族 segregation、功能性研究、ClinVar 再評估。" data-en="Result is VUS? → not actionable; recommend family segregation, functional studies, ClinVar re-evaluation.">VUS？→ 不作臨床決策。</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="陽性結果回報後 → 啟動 cascade testing；提供心理諮商；GINA / 保險諮詢。" data-en="After positive result → initiate cascade testing; offer psychological counseling; GINA / insurance counseling.">陽性 → cascade + 心理 + 保險諮詢。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="倫理熱點" data-en="ETHICAL FLASHPOINTS">倫理熱點</div>
+<h2 data-zh="六、生殖細胞系編輯、設計嬰兒、健保 PRS" data-en="VI. Germline editing, designer babies, insurer PRS">六、生殖細胞系編輯、設計嬰兒、健保 PRS</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🚫</div><h4 data-zh="He Jiankui 2018 CCR5 嬰兒" data-en="He Jiankui 2018 CCR5 babies">He Jiankui 2018 CCR5 嬰兒</h4>
+<div data-lang="zh"><p>賀建奎在中國以 CRISPR 編輯胚胎 CCR5 (聲稱為了 HIV 抵抗)，產下「露露」與「娜娜」雙胞胎。違反全球科學界共識——多次未達標的「同意」、嵌合現象嚴重、健康受益不存在 (已有 PrEP 等替代)。2019 年被判 3 年有期徒刑與罰款。WHO 2021 報告呼籲全球統一管理。</p></div>
+<div data-lang="en"><p>He Jiankui edited CCR5 in human embryos in China (purportedly for HIV resistance), producing "Lulu" and "Nana." Violated global scientific consensus — flawed consent, severe mosaicism, no health benefit (PrEP existed). Sentenced to 3 years in 2019. WHO 2021 called for global governance.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧪</div><h4 data-zh="設計嬰兒 vs 預防疾病" data-en="Designer babies vs disease prevention">設計嬰兒 vs 預防疾病</h4>
+<div data-lang="zh"><p>PGT-M 篩 HD、CF 被廣泛接受；但篩耳聾、自閉特徵、身高、智商則引爭議。Orchid Health 2024 推「胚胎 PRS 排序」服務，可能讓「合法 PGT-A」滑向「軟設計」。</p></div>
+<div data-lang="en"><p>PGT-M for HD, CF widely accepted; but selection for deafness, autism traits, height, IQ remains contested. Orchid Health (2024) launched embryo PRS ranking, potentially shifting "legal PGT-A" toward "soft design."</p></div>
+</div>
+<div class="card"><div class="card-icon">⚖️</div><h4 data-zh="新生兒篩檢擴大 (RUSP)" data-en="Newborn screening expansion (RUSP)">新生兒篩檢擴大 (RUSP)</h4>
+<div data-lang="zh"><p>美國 Recommended Uniform Screening Panel 從 2006 年 29 條件擴增至 2024 年 38 條件 (新增 X-ALD, Pompe, MPS-I, SMA, KrabBe 部分州)。爭議：低盛行率條件的偽陽性、家屬心理負擔、未顯著預後條件的入選。</p></div>
+<div data-lang="en"><p>US RUSP grew from 29 conditions (2006) to 38 (2024) — added X-ALD, Pompe, MPS-I, SMA, Krabbe in some states. Debate: false positives in low-prevalence conditions, family distress, inclusion of conditions without strong evidence of benefit.</p></div>
+</div>
+<div class="card"><div class="card-icon">📜</div><h4 data-zh="Myriad v. AMP 2013" data-en="Myriad v. AMP 2013">Myriad v. AMP 2013</h4>
+<div data-lang="zh"><p>美國最高法院判決：<strong>天然 DNA 序列不可申請專利</strong>，但人為合成 cDNA 可。Myriad Genetics 失去 BRCA1/2 檢測壟斷，價格大幅下降；推動全美 BRCA 檢測普及與多家實驗室提供。</p></div>
+<div data-lang="en"><p>US Supreme Court ruled <strong>naturally occurring DNA sequences are not patentable</strong>, but synthetic cDNA is. Myriad lost BRCA1/2 testing monopoly; prices dropped sharply; multiple labs now offer BRCA testing, broadening US access.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="七、R 與 Python：家系、Bayesian 風險、NIPT PPV" data-en="VII. Pedigree, Bayes risk, NIPT PPV in R &amp; Python">七、R 與 Python：家系、Bayesian 風險、NIPT PPV</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># --- 家系繪製: kinship2 ---</span>
+<span class="kw">library</span>(kinship2)
+ped &lt;- <span class="kw">data.frame</span>(
+  id     = <span class="num">1</span>:<span class="num">7</span>,
+  dadid  = <span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>,<span class="num">0</span>,<span class="num">4</span>,<span class="num">4</span>),
+  momid  = <span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">0</span>,<span class="num">5</span>,<span class="num">5</span>),
+  sex    = <span class="kw">c</span>(<span class="num">1</span>,<span class="num">2</span>,<span class="num">2</span>,<span class="num">1</span>,<span class="num">2</span>,<span class="num">1</span>,<span class="num">2</span>),
+  affected=<span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>)
+)
+p &lt;- <span class="kw">pedigree</span>(id=ped$id, dadid=ped$dadid, momid=ped$momid,
+              sex=ped$sex, affected=ped$affected)
+<span class="kw">plot</span>(p)
+
+<span class="comment"># --- Bayesian risk: Huntington pre-symptomatic Huggins protocol ---</span>
+<span class="comment"># Proband: 父為 HD (Aa) 但檢測前已 50 歲未發病</span>
+<span class="comment"># Penetrance by age 50: 0.5 → Bayes 修正其為 Aa 的後驗</span>
+prior_Aa  &lt;- <span class="num">0.5</span>; prior_aa &lt;- <span class="num">0.5</span>
+likeli_Aa &lt;- <span class="num">1</span> - <span class="num">0.5</span>            <span class="comment"># 未發病 given Aa = 1-penetrance</span>
+likeli_aa &lt;- <span class="num">1</span>
+post_Aa   &lt;- prior_Aa * likeli_Aa / (prior_Aa*likeli_Aa + prior_aa*likeli_aa)
+post_Aa   <span class="comment"># 0.333  → 子代為 Aa 的風險 = 0.333/2 = 0.167</span>
+
+<span class="comment"># --- NIPT PPV (Bayes) ---</span>
+nipt_ppv &lt;- <span class="kw">function</span>(prior, sens=<span class="num">0.99</span>, spec=<span class="num">0.995</span>){
+  sens*prior / (sens*prior + (<span class="num">1</span>-spec)*(<span class="num">1</span>-prior))
+}
+<span class="kw">sapply</span>(<span class="kw">c</span>(<span class="num">1</span>/<span class="num">1000</span>, <span class="num">1</span>/<span class="num">350</span>, <span class="num">1</span>/<span class="num">100</span>), nipt_ppv)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># --- Pedigree handling: pyped / networkx ---</span>
+<span class="kw">import</span> networkx <span class="kw">as</span> nx
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+
+G = nx.DiGraph()
+nodes = {<span class="num">1</span>:{<span class="str">"sex"</span>:<span class="str">"M"</span>,<span class="str">"aff"</span>:<span class="num">0</span>}, <span class="num">2</span>:{<span class="str">"sex"</span>:<span class="str">"F"</span>,<span class="str">"aff"</span>:<span class="num">0</span>},
+         <span class="num">3</span>:{<span class="str">"sex"</span>:<span class="str">"F"</span>,<span class="str">"aff"</span>:<span class="num">1</span>}, <span class="num">4</span>:{<span class="str">"sex"</span>:<span class="str">"M"</span>,<span class="str">"aff"</span>:<span class="num">0</span>}}
+<span class="kw">for</span> n,attr <span class="kw">in</span> nodes.items(): G.add_node(n, **attr)
+G.add_edges_from([(<span class="num">1</span>,<span class="num">3</span>),(<span class="num">2</span>,<span class="num">3</span>),(<span class="num">1</span>,<span class="num">4</span>),(<span class="num">2</span>,<span class="num">4</span>)])
+
+<span class="comment"># --- Bayesian risk for HD pre-symptomatic (age 50, penetrance 0.5) ---</span>
+<span class="kw">def</span> hd_posterior(prior_Aa=<span class="num">0.5</span>, penetrance=<span class="num">0.5</span>):
+    likeli_Aa = <span class="num">1</span> - penetrance
+    likeli_aa = <span class="num">1</span>
+    post = prior_Aa * likeli_Aa / (prior_Aa*likeli_Aa + (<span class="num">1</span>-prior_Aa)*likeli_aa)
+    <span class="kw">return</span> post
+
+<span class="func">print</span>(<span class="str">"P(Aa | unaffected at 50) ="</span>, hd_posterior())
+<span class="func">print</span>(<span class="str">"Child risk = P(Aa)/2 ="</span>, hd_posterior()/<span class="num">2</span>)
+
+<span class="comment"># --- NIPT PPV calculator ---</span>
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> norm
+<span class="kw">def</span> t21_prior(age):
+    <span class="str">"""Approximation: T21 prior at term by maternal age."""</span>
+    <span class="kw">return</span> <span class="num">1</span> / (<span class="num">1</span> + <span class="kw">max</span>(<span class="num">1</span>, <span class="num">1500</span> - (age-<span class="num">20</span>)*<span class="num">50</span> - <span class="kw">max</span>(<span class="num">0</span>,(age-<span class="num">35</span>))**<span class="num">2</span>*<span class="num">10</span>))
+
+<span class="kw">def</span> nipt_ppv(age, sens=<span class="num">0.99</span>, spec=<span class="num">0.995</span>):
+    p = t21_prior(age)
+    <span class="kw">return</span> sens*p / (sens*p + (<span class="num">1</span>-spec)*(<span class="num">1</span>-p)), p
+
+<span class="kw">for</span> age <span class="kw">in</span> [<span class="num">25</span>, <span class="num">30</span>, <span class="num">35</span>, <span class="num">40</span>]:
+    ppv, prior = nipt_ppv(age)
+    <span class="func">print</span>(<span class="str">f"Age {age}: prior=1/{1/prior:.0f}, PPV={ppv*100:.1f}%"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. GINA 2008 不適用於下列哪類保險？" data-en="Q1. GINA 2008 does NOT apply to which insurance type?">Q1. GINA 2008 不適用於下列哪類保險？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="健康保險" data-en="Health insurance">健康保險</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="人壽、失能與長期照護保險" data-en="Life, disability, and long-term care insurance">人壽、失能與長期照護保險</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="Medicare / Medicaid" data-en="Medicare / Medicaid">Medicare / Medicaid</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="兒童健保 (CHIP)" data-en="CHIP">兒童健保</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">GINA 僅涵蓋健康保險與雇用，不含人壽 / 失能 / 長期照護。許多病人擔心做完 WGS 後這類保險被拒，是當前最大法律缺口。實務上建議「先買保險再做檢測」。</span><span data-lang="en">GINA covers only health insurance and employment, not life / disability / LTC. Many patients fear post-WGS coverage denial — the largest current legal gap. Practical advice: "buy first, test second."</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 一位 25 歲孕婦 NIPT 顯示 T21 陽性 (sens=99%, spec=99.5%)。其陽性預測值 (PPV) 最接近？" data-en="Q2. 25-yo woman, NIPT T21 positive (sens=99%, spec=99.5%). PPV is closest to?">Q2. 一位 25 歲孕婦 NIPT 顯示 T21 陽性 (sens=99%, spec=99.5%)。其陽性預測值 (PPV) 最接近？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>99%</span></div>
+<div class="quiz-opt"><span>B.</span><span>85%</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="~ 30–50% (因低風險族群 prior 低)" data-en="~30–50% (low prior in low-risk group)">~ 30–50%</span></div>
+<div class="quiz-opt"><span>D.</span><span>5%</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">25 歲時 T21 prior ~1/1250。Bayes: PPV = 0.99 × 1/1250 / (0.99 × 1/1250 + 0.005 × 1249/1250) ≈ 0.99/(0.99+6.245) ≈ 13.7%。但若以較高的 prior (考慮孕期 spontaneous loss 校正) ~1/500 則 PPV ~28%。整體屬低 PPV，須以 CVS/Amnio 確認——這是<strong>篩檢不是診斷</strong>的核心觀念。</span><span data-lang="en">At 25, T21 prior ~1/1250. Bayes: PPV = 0.99 × 1/1250 / (0.99 × 1/1250 + 0.005 × 1249/1250) ≈ 13.7%; with higher prior (~1/500 after correction) ~28%. Low PPV regardless — confirm with CVS/Amnio. <strong>NIPT is a screen, not a diagnostic.</strong></span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. ACMG SF v3.2 (2023) 相對於 v2.0 (2017) 的主要變化是？" data-en="Q3. Main change of ACMG SF v3.2 (2023) vs v2.0 (2017)?">Q3. ACMG SF v3.2 (2023) 相對於 v2.0 (2017) 的主要變化是？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="基因數量從 59 減為 39，移除心血管條件" data-en="Reduced from 59 to 39, removing CV genes">59 → 39，移除心血管</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="基因數量從 59 增至 78，新增 TTR、ACTA2、PCSK9、RPE65 等" data-en="Increased from 59 to 78, adding TTR, ACTA2, PCSK9, RPE65, etc.">59 → 78，新增 TTR、ACTA2、PCSK9、RPE65 等</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="改為「強制報告」，移除 opt-out 選項" data-en="Mandatory reporting, removed opt-out">強制報告</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="只報告兒科基因" data-en="Pediatric genes only">只報告兒科基因</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">v3.2 (Miller 2023 Genet Med) 擴展至 78 個基因，新增可治療 / 可預防條件 (TTR ATTR 因 Onpattro / Wainua、RPE65 因 Luxturna、ACTA2 因主動脈瘤預防性手術)。維持病人可選擇 opt-in / opt-out。</span><span data-lang="en">v3.2 (Miller 2023 Genet Med) expanded to 78 genes, adding treatable/preventable conditions (TTR with Onpattro/Wainua; RPE65 with Luxturna; ACTA2 prophylactic aortic surgery). Opt-in/opt-out retained.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="gene-editing-therapy.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.17 基因編輯與治療" data-en="Ch.17 Gene Editing &amp; Therapy">Ch.17 基因編輯與治療</span></a>
+<a href="references/index.html"><span class="nav-dir" data-zh="完成所有章節 →" data-en="All chapters complete →">← 完成所有章節，前往參考文獻 →</span><span class="nav-title" data-zh="參考文獻 (References)" data-en="References">參考文獻 (References)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.18 Genetic Counseling &amp; Ethics</footer>
+<script src="i18n.js"></script>
+<script>
+// NIPT PPV calculator
+(function(){
+  const ageIn=document.getElementById('ageIn');
+  const sensIn=document.getElementById('sensIn');
+  const specIn=document.getElementById('specIn');
+  const ageVal=document.getElementById('ageVal');
+  const sensVal=document.getElementById('sensVal');
+  const specVal=document.getElementById('specVal');
+  const priorOut=document.getElementById('priorOut');
+  const ppvOut=document.getElementById('ppvOut');
+  const fprOut=document.getElementById('fprOut');
+  let chart;
+  function t21Prior(age){
+    // Rough approximation matching published curves
+    if(age<20) return 1/1500;
+    if(age<=30) return 1/(1500 - (age-20)*50);
+    if(age<=40) return 1/Math.max(50, 1000 - (age-30)*90);
+    return 1/30;
+  }
+  function render(){
+    const age=+ageIn.value;
+    const sens=(+sensIn.value)/100;
+    const spec=(+specIn.value)/1000;
+    const prior=t21Prior(age);
+    const ppv = sens*prior/(sens*prior + (1-spec)*(1-prior));
+    const L=window.I18n?window.I18n.get():'en';
+    ageVal.textContent=age;
+    sensVal.textContent=(sens*100).toFixed(0)+'%';
+    specVal.textContent=(spec*100).toFixed(1)+'%';
+    priorOut.textContent=(L==='zh'?'先驗風險 1/':'Prior 1/')+(1/prior).toFixed(0);
+    ppvOut.textContent='PPV = '+(ppv*100).toFixed(1)+'%';
+    fprOut.textContent=(L==='zh'?'偽陽率 ':'FPR ')+((1-spec)*100).toFixed(2)+'%';
+    const ages=[20,25,30,32,35,38,40,42,45];
+    const ppvs=ages.map(a=>{ const p=t21Prior(a); return sens*p/(sens*p+(1-spec)*(1-p))*100; });
+    if(chart){ chart.data.labels=ages; chart.data.datasets[0].data=ppvs; chart.update(); return; }
+    const ctx=document.getElementById('ppvChart').getContext('2d');
+    chart=new Chart(ctx,{type:'line',data:{labels:ages,datasets:[{label:'PPV (%)',data:ppvs,borderColor:'#7c2d4a',backgroundColor:'rgba(124,45,74,0.15)',fill:true,tension:0.3}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,title:{display:true,text:'PPV (%)'}},x:{title:{display:true,text:L==='zh'?'孕婦年齡':'Maternal age'}}}}});
+  }
+  [ageIn,sensIn,specIn].forEach(el=>el.addEventListener('input',render));
+  document.addEventListener('langchange', render);
+  render();
+})();
+// Code-tab toggle
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t=b.dataset.tab, parent=b.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active', x===b));
+    parent.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active', x.dataset.tab===t));
+  });
+});
+// Quiz feedback
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',()=>{
+    const q=o.closest('.quiz-q'); if(q.dataset.done) return; q.dataset.done='1';
+    const right=o.dataset.correct==='1';
+    o.classList.add(right?'correct':'wrong');
+    if(!right) q.querySelector('.quiz-opt[data-correct="1"]').classList.add('correct');
+    const fb=q.querySelector('.quiz-feedback'); fb.classList.add('show', right?'correct-fb':'wrong-fb');
+  });
+});
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement; const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+</script>
+</body></html>

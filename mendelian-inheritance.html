@@ -1,0 +1,293 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.1 Mendelian Inheritance — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html" class="active">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.1 / 18 · BLOCK A</div>
+<h1 data-zh="孟德爾遺傳 (Mendelian Inheritance)" data-en="Mendelian Inheritance">孟德爾遺傳 (Mendelian Inheritance)</h1>
+<p class="subtitle" data-lang="zh">從 1866 年的豌豆雜交實驗，建立分離律、獨立分配律與離散性狀的機率規則——這是整個遺傳學的奠基石。</p>
+<p class="subtitle" data-lang="en">From the 1866 pea cross experiments — laws of segregation, independent assortment, and probability rules for discrete traits. The cornerstone of all genetics.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="為什麼孟德爾的工作如此關鍵？" data-en="Why is Mendel's work foundational?">為什麼孟德爾的工作如此關鍵？</h2>
+<div data-lang="zh">
+<p>在 1866 年的《植物雜交實驗》論文中，<strong>Gregor Mendel</strong> 透過 28,000 株豌豆 (<em>Pisum sativum</em>) 的雜交，提出兩項奠基性的定律：<strong>分離律 (Law of Segregation)</strong> 與 <strong>獨立分配律 (Law of Independent Assortment)</strong>。當時的學界普遍接受「<strong>融合遺傳 (blending inheritance)</strong>」——後代是父母性狀的平均混合——但這個模型無法解釋為何隱性性狀在 F<sub>1</sub> 消失後又能在 F<sub>2</sub> 重現。</p>
+<p>孟德爾的關鍵突破在於：性狀是由<strong>離散的遺傳因子 (Faktoren，後稱 gene)</strong> 攜帶，每個個體擁有兩個因子 (現稱 alleles)，配子形成時兩者分離。這個模型直到 1900 年才被 Hugo de Vries、Carl Correns、Erich von Tschermak 三人各自獨立重新發現。</p>
+</div>
+<div data-lang="en">
+<p>In his 1866 paper <em>Versuche über Pflanzen-Hybriden</em>, <strong>Gregor Mendel</strong> crossed ~28,000 pea plants (<em>Pisum sativum</em>) and articulated two foundational laws: the <strong>Law of Segregation</strong> and the <strong>Law of Independent Assortment</strong>. The prevailing model at the time was <strong>blending inheritance</strong> — offspring as an average mixture of parental traits — but this could not explain why recessive phenotypes disappear in F<sub>1</sub> yet reappear in F<sub>2</sub>.</p>
+<p>Mendel's breakthrough: traits are carried by <strong>discrete hereditary factors</strong> (<em>Faktoren</em>, later "genes"), with two factors (now "alleles") per individual that separate during gamete formation. His work was rediscovered independently in 1900 by Hugo de Vries, Carl Correns, and Erich von Tschermak.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>孟德爾選用豌豆絕非偶然——它具有 (1) 嚴格自花授粉產生純品系；(2) 多個離散的雙態性狀 (花色、種子形狀等)；(3) 後代數量大易做統計。其實驗設計嚴謹度可媲美現代隨機對照試驗。</span>
+<span data-lang="en"><strong>Key insight:</strong> Mendel's choice of peas was no accident — they offered (1) strict self-pollination yielding pure lines; (2) multiple discrete binary traits (flower color, seed shape, etc.); (3) large progeny numbers for statistics. The rigor rivals modern randomized trials.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心定律" data-en="CORE LAWS">核心定律</div>
+<h2 data-zh="一、兩大孟德爾定律" data-en="I. The Two Mendelian Laws">一、兩大孟德爾定律</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🧮</div><h4 data-zh="分離律 (Law of Segregation)" data-en="Law of Segregation">分離律 (Law of Segregation)</h4>
+<div data-lang="zh"><p>每個個體攜帶<strong>兩個</strong>等位基因 (例如 <em>Aa</em>)。在配子形成 (減數分裂) 時，這兩個等位基因<strong>等機率分離</strong>到不同的配子中，因此一個 <em>Aa</em> 個體會產生 50% 的 <em>A</em> 與 50% 的 <em>a</em> 配子。</p><p><strong>關鍵 ratio：</strong>單因子雜交 (<em>Aa × Aa</em>) → F<sub>2</sub> 表現型 3:1，基因型 1 AA : 2 Aa : 1 aa。</p></div>
+<div data-lang="en"><p>Each individual carries <strong>two</strong> alleles per locus (e.g., <em>Aa</em>). During gamete formation (meiosis), these two alleles <strong>segregate equally</strong> into different gametes, so an <em>Aa</em> individual produces 50% <em>A</em> and 50% <em>a</em> gametes.</p><p><strong>Key ratio:</strong> Monohybrid cross (<em>Aa × Aa</em>) → F<sub>2</sub> phenotype 3:1, genotype 1 AA : 2 Aa : 1 aa.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎲</div><h4 data-zh="獨立分配律 (Independent Assortment)" data-en="Independent Assortment">獨立分配律</h4>
+<div data-lang="zh"><p>不同基因座的等位基因在配子形成時<strong>彼此獨立</strong>分配。例如 <em>AaBb</em> 會以 1:1:1:1 的比例產生 <em>AB</em>、<em>Ab</em>、<em>aB</em>、<em>ab</em> 四種配子。</p><p><strong>關鍵 ratio：</strong>雙因子雜交 (<em>AaBb × AaBb</em>) → F<sub>2</sub> 表現型 <strong>9 : 3 : 3 : 1</strong>。</p><p><strong>限制：</strong>只在兩基因位於<strong>不同染色體</strong>或<strong>遠距離連鎖</strong>時成立——這正是第 4 章「連鎖」要解的問題。</p></div>
+<div data-lang="en"><p>Alleles at different loci assort <strong>independently</strong> into gametes. For <em>AaBb</em>, gametes form in 1:1:1:1 ratio: <em>AB</em>, <em>Ab</em>, <em>aB</em>, <em>ab</em>.</p><p><strong>Key ratio:</strong> Dihybrid cross (<em>AaBb × AaBb</em>) → F<sub>2</sub> phenotype <strong>9 : 3 : 3 : 1</strong>.</p><p><strong>Limitation:</strong> Holds only when loci are on <strong>different chromosomes</strong> or <strong>distant on the same chromosome</strong> — the topic of Ch.4 (Linkage).</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="Punnett 棋盤互動模擬" data-en="Interactive Punnett Square">Punnett 棋盤互動模擬</h2>
+<div data-lang="zh"><p>選擇親本基因型，自動繪製 Punnett 棋盤並計算 F<sub>1</sub> 表現型比例。預設假設完全顯性 (A &gt; a)。</p></div>
+<div data-lang="en"><p>Choose parental genotypes; the Punnett square and F<sub>1</sub> phenotype ratios update automatically. Assumes complete dominance (A &gt; a) by default.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="父：" data-en="Father:">父：</span></span>
+  <button class="toggle-btn toggle-btn-sm" data-p="dad" data-g="AA">AA</button>
+  <button class="toggle-btn toggle-btn-sm active" data-p="dad" data-g="Aa">Aa</button>
+  <button class="toggle-btn toggle-btn-sm" data-p="dad" data-g="aa">aa</button>
+</div>
+<div class="toggle-row">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="母：" data-en="Mother:">母：</span></span>
+  <button class="toggle-btn toggle-btn-sm" data-p="mom" data-g="AA">AA</button>
+  <button class="toggle-btn toggle-btn-sm active" data-p="mom" data-g="Aa">Aa</button>
+  <button class="toggle-btn toggle-btn-sm" data-p="mom" data-g="aa">aa</button>
+</div>
+<div class="punnett" id="punnettBox"></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statDom">—</span>
+  <span class="sim-stat fail" id="statRec">—</span>
+  <span class="sim-stat info" id="statGeno">—</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="二、孟德爾比例的判讀流程" data-en="II. How to read a Mendelian ratio">二、孟德爾比例的判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="F₂ 比例判讀流程" data-en="F₂ Ratio Diagnostic Flow">F₂ 比例判讀流程</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="觀察到 3:1？ → 單因子完全顯性，親代為 Aa × Aa。" data-en="Observed 3:1? → Monohybrid, complete dominance, parents Aa × Aa.">觀察到 3:1？ → 單因子完全顯性，親代為 Aa × Aa。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="觀察到 1:2:1？ → 不完全顯性 (Ch.2)，三種表現型可區分。" data-en="Observed 1:2:1? → Incomplete dominance (Ch.2), three distinguishable phenotypes.">觀察到 1:2:1？ → 不完全顯性 (Ch.2)，三種表現型可區分。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="觀察到 9:3:3:1？ → 雙因子獨立分配，AaBb × AaBb。" data-en="Observed 9:3:3:1? → Dihybrid independent assortment, AaBb × AaBb.">觀察到 9:3:3:1？ → 雙因子獨立分配，AaBb × AaBb。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="觀察到 9:7、9:3:4 或 12:3:1？ → 基因互動 (epistasis, Ch.2)。" data-en="Observed 9:7, 9:3:4, or 12:3:1? → Gene interaction (epistasis, Ch.2).">觀察到 9:7、9:3:4 或 12:3:1？ → 基因互動 (epistasis, Ch.2)。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="比例顯著偏離 9:3:3:1 (χ² test p&lt;0.05)？ → 連鎖 (Ch.4)；計算 RF。" data-en="Significantly deviates from 9:3:3:1 (χ², p&lt;0.05)? → Linkage (Ch.4); compute recombination frequency.">比例顯著偏離 9:3:3:1 (χ² test p&lt;0.05)？ → 連鎖 (Ch.4)；計算 RF。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="機率規則" data-en="PROBABILITY RULES">機率規則</div>
+<h2 data-zh="三、加法律、乘法律與條件機率" data-en="III. Sum rule, product rule, conditional probability">三、加法律、乘法律與條件機率</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="規則" data-en="Rule">規則</th><th data-zh="公式" data-en="Formula">公式</th><th data-zh="範例" data-en="Example">範例</th></tr></thead>
+<tbody>
+<tr><td data-zh="乘法律 (and)" data-en="Product Rule (and)">乘法律 (and)</td><td><code>P(A ∩ B) = P(A) × P(B)</code></td><td data-zh="兩獨立基因座皆顯性表現：3/4 × 3/4 = 9/16" data-en="Both independent loci dominant: 3/4 × 3/4 = 9/16">兩獨立基因座皆顯性表現：3/4 × 3/4 = 9/16</td></tr>
+<tr><td data-zh="加法律 (or)" data-en="Sum Rule (or)">加法律 (or)</td><td><code>P(A ∪ B) = P(A) + P(B)</code></td><td data-zh="Aa × Aa 子代為純合 (AA 或 aa)：1/4 + 1/4 = 1/2" data-en="Aa × Aa offspring homozygous (AA or aa): 1/4 + 1/4 = 1/2">Aa × Aa 子代為純合：1/4 + 1/4 = 1/2</td></tr>
+<tr><td data-zh="條件機率" data-en="Conditional">條件機率</td><td><code>P(A|B) = P(A ∩ B) / P(B)</code></td><td data-zh="子代為顯性表現 (A_)，是 Aa 的機率：(2/4)/(3/4) = 2/3" data-en="Given dominant phenotype A_, P(Aa) = (2/4)/(3/4) = 2/3">已知子代顯性，為 Aa 機率 = 2/3</td></tr>
+<tr><td data-zh="二項分布" data-en="Binomial">二項分布</td><td><code>P(k) = C(n,k) p^k (1-p)^(n-k)</code></td><td data-zh="6 個子代中恰好 4 個顯性 (p=3/4)" data-en="Exactly 4 of 6 offspring dominant (p=3/4)">6 個子代中恰好 4 個顯性 (p=3/4)</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>常見錯誤：</strong>已知第一胎是 Aa 患者，<em>不會</em>提高第二胎為 Aa 的機率。每次受孕都是獨立事件 (Aa × Aa → 1/2 機率為 Aa)。臨床上常見「我們家已經有一個生病的，下一個應該不會了吧？」的迷思——這就是<strong>賭徒謬誤</strong>應用在遺傳諮詢的版本。</span>
+<span data-lang="en"><strong>Common error:</strong> Knowing the first child is affected does <em>not</em> change the second child's risk. Each conception is independent (Aa × Aa → P(Aa)=1/2 each time). Clinically, families often say "we already have one affected child, so the next must be unaffected" — this is the <strong>gambler's fallacy</strong> applied to genetic counseling.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="四、用 R 與 Python 模擬孟德爾雜交" data-en="IV. Simulate Mendelian crosses in R &amp; Python">四、用 R 與 Python 模擬孟德爾雜交</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># Punnett 模擬：Aa × Aa</span>
+<span class="kw">set.seed</span>(42)
+parents &lt;- <span class="kw">list</span>(dad=<span class="kw">c</span>(<span class="str">"A"</span>,<span class="str">"a"</span>), mom=<span class="kw">c</span>(<span class="str">"A"</span>,<span class="str">"a"</span>))
+n &lt;- <span class="num">1000</span>
+offspring &lt;- <span class="kw">replicate</span>(n, {
+  <span class="kw">paste0</span>(<span class="kw">sample</span>(parents$dad,1), <span class="kw">sample</span>(parents$mom,1))
+})
+geno &lt;- <span class="kw">table</span>(<span class="kw">ifelse</span>(offspring %in% <span class="kw">c</span>(<span class="str">"AA"</span>), <span class="str">"AA"</span>,
+                <span class="kw">ifelse</span>(offspring %in% <span class="kw">c</span>(<span class="str">"aa"</span>), <span class="str">"aa"</span>, <span class="str">"Aa"</span>)))
+<span class="kw">print</span>(geno / n)         <span class="comment"># ~0.25 AA, 0.50 Aa, 0.25 aa</span>
+
+<span class="comment"># χ² 適合度檢定：是否符合 1:2:1</span>
+expected &lt;- <span class="kw">c</span>(<span class="num">0.25</span>, <span class="num">0.5</span>, <span class="num">0.25</span>) * n
+<span class="kw">chisq.test</span>(<span class="kw">as.numeric</span>(geno), p=expected/n)
+
+<span class="comment"># 二項分布：6 個子代中恰好 4 個顯性 (p=3/4)</span>
+<span class="kw">dbinom</span>(<span class="num">4</span>, size=<span class="num">6</span>, prob=<span class="num">3</span>/<span class="num">4</span>)   <span class="comment"># 0.2966</span>
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># Punnett simulation: Aa × Aa</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> binom, chisquare
+np.random.seed(<span class="num">42</span>)
+
+dad = [<span class="str">"A"</span>,<span class="str">"a"</span>]; mom = [<span class="str">"A"</span>,<span class="str">"a"</span>]
+n = <span class="num">1000</span>
+off = [<span class="str">""</span>.join(<span class="kw">sorted</span>([np.random.choice(dad), np.random.choice(mom)])) <span class="kw">for</span> _ <span class="kw">in</span> <span class="kw">range</span>(n)]
+<span class="kw">from</span> collections <span class="kw">import</span> Counter
+counts = Counter(off)
+<span class="func">print</span>({k: v/n <span class="kw">for</span> k,v <span class="kw">in</span> counts.items()})  <span class="comment"># {'AA':~0.25, 'Aa':~0.5, 'aa':~0.25}</span>
+
+<span class="comment"># χ² goodness-of-fit: 1:2:1</span>
+expected = np.array([n*<span class="num">0.25</span>, n*<span class="num">0.5</span>, n*<span class="num">0.25</span>])
+observed = np.array([counts[<span class="str">"AA"</span>], counts[<span class="str">"Aa"</span>], counts[<span class="str">"aa"</span>]])
+chi2, p = chisquare(observed, f_exp=expected)
+<span class="func">print</span>(<span class="str">f"χ²={chi2:.3f}, p={p:.3f}"</span>)
+
+<span class="comment"># Binomial: 4 dominant out of 6 (p=3/4)</span>
+<span class="func">print</span>(binom.pmf(<span class="num">4</span>, <span class="num">6</span>, <span class="num">3</span>/<span class="num">4</span>))   <span class="comment"># 0.2966</span>
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="五、孟德爾遺傳的常見誤解" data-en="V. Common misconceptions">五、孟德爾遺傳的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：「顯性 = 較常見」" data-en="Myth 1: Dominant = common">迷思 1：「顯性 = 較常見」</span></h4>
+<div data-lang="zh"><p>顯性與隱性只描述<strong>單一雜合子下哪個等位基因會被表現</strong>，與在族群中的<strong>頻率無關</strong>。例如 Huntington 病 (HD) 是體染色體<strong>顯性</strong>，但在族群中極為罕見 (~1/10,000)。</p></div>
+<div data-lang="en"><p>Dominance describes <strong>which allele is expressed in heterozygotes</strong>, not <strong>frequency in the population</strong>. Huntington's disease (HD) is autosomal <strong>dominant</strong> yet very rare (~1/10,000).</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：每個基因只有兩個等位基因" data-en="Myth 2: Two alleles per gene">迷思 2：每個基因只有兩個等位基因</span></h4>
+<div data-lang="zh"><p>「兩個」指的是<strong>一個個體</strong>所攜帶的等位基因數 (二倍體)。<strong>族群</strong>中同一基因座可有許多等位基因——例如 ABO 血型有 I<sup>A</sup>、I<sup>B</sup>、i 三個常見等位；HLA 有數千個。</p></div>
+<div data-lang="en"><p>"Two" refers to alleles per <strong>individual</strong> (diploid). At the <strong>population</strong> level, a locus may have many alleles — ABO has I<sup>A</sup>, I<sup>B</sup>, i (three common); HLA has thousands.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：所有性狀都符合孟德爾比例" data-en="Myth 3: All traits follow Mendelian ratios">迷思 3：所有性狀都符合孟德爾比例</span></h4>
+<div data-lang="zh"><p>多數人類性狀為<strong>多基因 (polygenic)</strong> + 環境影響——例如身高、智商、第二型糖尿病。它們呈連續分布，需用量化遺傳 (Ch.10) 與 GWAS (Ch.14) 來分析。</p></div>
+<div data-lang="en"><p>Most human traits are <strong>polygenic</strong> + environmental — height, IQ, type 2 diabetes. They form continuous distributions and need quantitative genetics (Ch.10) and GWAS (Ch.14).</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：F₁ 一定全部相同" data-en="Myth 4: F₁ is always uniform">迷思 4：F₁ 一定全部相同</span></h4>
+<div data-lang="zh"><p>僅當<strong>純合親本</strong>雜交時 (AA × aa) F<sub>1</sub> 全為 Aa。若親本本身為雜合，F<sub>1</sub> 會展現多型性。孟德爾論文之所以乾淨，是因為他<strong>先建立純品系</strong>再雜交。</p></div>
+<div data-lang="en"><p>Only when crossing <strong>true-breeding</strong> parents (AA × aa) is F<sub>1</sub> uniform. With heterozygous parents, F<sub>1</sub> is polymorphic. Mendel's results were clean because he <strong>established pure lines first</strong>.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. AaBb × AaBb 後代中，A_B_ 表現型 (兩基因座皆顯性) 的機率為何？" data-en="Q1. In AaBb × AaBb, what is the probability of A_B_ phenotype (dominant at both loci)?">Q1. AaBb × AaBb 後代中，A_B_ 表現型 (兩基因座皆顯性) 的機率為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>3/16</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span>9/16</span></div>
+<div class="quiz-opt"><span>C.</span><span>1/16</span></div>
+<div class="quiz-opt"><span>D.</span><span>3/4</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">乘法律：P(A_) × P(B_) = 3/4 × 3/4 = 9/16。記住 9:3:3:1 的「9」。</span><span data-lang="en">Product rule: P(A_) × P(B_) = 3/4 × 3/4 = 9/16. The "9" in 9:3:3:1.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 一對 Aa × Aa 夫婦已有 3 個 aa 子女，第 4 胎為 Aa 的機率為何？" data-en="Q2. An Aa × Aa couple already has 3 aa children. What is P(Aa) for the 4th child?">Q2. 一對 Aa × Aa 夫婦已有 3 個 aa 子女，第 4 胎為 Aa 的機率為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>0</span></div>
+<div class="quiz-opt"><span>B.</span><span>1/4</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span>1/2</span></div>
+<div class="quiz-opt"><span>D.</span><span>2/3</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">每次受孕獨立。Aa × Aa → P(Aa)=1/2，與過去結果無關 (避免賭徒謬誤)。</span><span data-lang="en">Each conception is independent. P(Aa) = 1/2 regardless of past outcomes (avoid the gambler's fallacy).</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 觀察到 F₂ 為 9:3:4，最可能的解釋為何？" data-en="Q3. F₂ ratio is 9:3:4. Most likely explanation?">Q3. 觀察到 F₂ 為 9:3:4，最可能的解釋為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="連鎖" data-en="Linkage">連鎖</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="隱性上位 (recessive epistasis)" data-en="Recessive epistasis">隱性上位 (recessive epistasis)</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="不完全顯性" data-en="Incomplete dominance">不完全顯性</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="符合 9:3:3:1，無偏離" data-en="Matches 9:3:3:1, no deviation">符合 9:3:3:1，無偏離</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">9:3:4 是「3+1=4」的合併——當一個基因座為隱性純合 (aa) 時遮蔽了另一基因的表現 (毛色 agouti 為經典案例)。詳見 Ch.2。</span><span data-lang="en">9:3:4 represents "3+1=4" merged — when aa at one locus masks the second gene's phenotype (classic agouti coat-color example). See Ch.2.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<div class="placeholder"></div>
+<a href="extensions-mendelism.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.2 孟德爾延伸" data-en="Ch.2 Extensions of Mendelism">Ch.2 孟德爾延伸</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.1 Mendelian Inheritance</footer>
+<script src="i18n.js"></script>
+<script>
+// Punnett square interactive
+(function(){
+  let dad='Aa', mom='Aa';
+  const box=document.getElementById('punnettBox');
+  const statDom=document.getElementById('statDom');
+  const statRec=document.getElementById('statRec');
+  const statGeno=document.getElementById('statGeno');
+  function alleles(g){ return [g[0], g[1]]; }
+  function render(){
+    const da=alleles(dad), ma=alleles(mom);
+    box.innerHTML='';
+    const hd0=document.createElement('div'); hd0.className='hd'; hd0.textContent='';
+    box.appendChild(hd0);
+    ma.forEach(a=>{ const d=document.createElement('div'); d.className='hd'; d.textContent=a; box.appendChild(d); });
+    da.forEach(a=>{
+      const lab=document.createElement('div'); lab.className='hd'; lab.textContent=a; box.appendChild(lab);
+      ma.forEach(b=>{
+        const c=document.createElement('div');
+        const g=[a,b].sort((x,y)=>x.toLowerCase()===y.toLowerCase()?x>y?1:-1:0).join('');
+        const sorted=g[0]==g[0].toUpperCase()?g:(g[1]==g[1].toUpperCase()?g[1]+g[0]:g);
+        c.className='cell '+(sorted.includes('A')?'dom':'rec');
+        c.textContent=sorted;
+        box.appendChild(c);
+      });
+    });
+    // Compute ratios
+    let total=0, dom=0, rec=0, geno={};
+    da.forEach(a=>ma.forEach(b=>{
+      total++;
+      const g=[a,b].sort().reverse().join('');
+      const fixed=g[0]>g[1]?g:g[1]+g[0];
+      geno[fixed]=(geno[fixed]||0)+1;
+      if(fixed.includes('A')) dom++; else rec++;
+    }));
+    const L=window.I18n?window.I18n.get():'en';
+    statDom.textContent=(L==='zh'?'顯性表現 ':'Dominant ')+`${dom}/${total} = ${(dom/total*100).toFixed(0)}%`;
+    statRec.textContent=(L==='zh'?'隱性表現 ':'Recessive ')+`${rec}/${total} = ${(rec/total*100).toFixed(0)}%`;
+    statGeno.textContent=Object.entries(geno).map(([k,v])=>`${k}:${v}`).join(' · ');
+  }
+  document.querySelectorAll('.toggle-btn[data-p]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const p=b.dataset.p, g=b.dataset.g;
+      document.querySelectorAll(`.toggle-btn[data-p="${p}"]`).forEach(x=>x.classList.toggle('active', x===b));
+      if(p==='dad') dad=g; else mom=g;
+      render();
+    });
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+</script>
+</body></html>

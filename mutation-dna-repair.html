@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.7 Mutation &amp; DNA Repair — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html" class="active">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.7 / 18 · BLOCK B</div>
+<h1 data-zh="突變與 DNA 修復 (Mutation &amp; DNA Repair)" data-en="Mutation &amp; DNA Repair">突變與 DNA 修復 (Mutation &amp; DNA Repair)</h1>
+<p class="subtitle" data-lang="zh">從點突變到 DNA 修復系統——SNV/indel/SV 分類、五大修復路徑、AlphaMissense 致病性預測、gnomAD v4。</p>
+<p class="subtitle" data-lang="en">From point mutations to repair systems — SNV/indel/SV classification, five repair pathways, AlphaMissense pathogenicity, gnomAD v4.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="突變是演化的原料，也是疾病的根源" data-en="Mutation: fuel of evolution, root of disease">突變是演化的原料，也是疾病的根源</h2>
+<div data-lang="zh">
+<p>每次細胞分裂約產生 ~10<sup>-9</sup> 個鹼基的錯誤；人類每代 <strong>70-100 個 <em>de novo</em> SNV</strong> 出現於生殖細胞 (Kong 2012 Nature)。這些變異有的中性、有的致病、有的成為演化變項。<strong>gnomAD v4 (Chen 2024 Nature)</strong> 累積 807,162 人的外顯子 + 全基因組資料，提供臨床變異判讀最大的對照族群。</p>
+<p>DNA 暴露於內源性 (replication error、自發 deamination、ROS) 與外源性 (UV、輻射、化學誘變劑) 損傷下，依賴<strong>五大修復路徑 + 損傷耐受 (translesion synthesis)</strong> 維持基因組穩定。修復缺陷對應的人類疾病組成「修復缺陷遺傳症候群家族」——XP、Lynch、Fanconi、HBOC 等。</p>
+</div>
+<div data-lang="en">
+<p>Each cell division introduces ~10<sup>-9</sup> errors per bp; humans accrue <strong>70-100 <em>de novo</em> SNVs per generation</strong> in the germline (Kong 2012 Nature). Many are neutral, some pathogenic, others evolutionary fuel. <strong>gnomAD v4 (Chen 2024 Nature)</strong> aggregates 807,162 exomes/genomes — the largest reference for clinical variant interpretation.</p>
+<p>DNA faces endogenous (replication error, spontaneous deamination, ROS) and exogenous (UV, radiation, mutagens) damage, countered by <strong>five major repair pathways plus damage tolerance (translesion synthesis)</strong>. Defects produce the family of human repair-deficiency syndromes — XP, Lynch, Fanconi, HBOC, and others.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>「修復路徑特異性」是診斷與治療的關鍵——UV 損傷由 NER 處理 (缺陷 → XP)、複製錯誤由 MMR 處理 (缺陷 → Lynch syndrome)、雙股斷裂依賴 HR (BRCA1/2)。<strong>合成致死 (synthetic lethality)</strong> 概念衍生出 BRCA 突變腫瘤對 PARP 抑制劑敏感的「精準藥物」新時代。</span>
+<span data-lang="en"><strong>Key insight:</strong> Pathway specificity drives diagnosis and therapy — UV by NER (defect → XP), replication errors by MMR (defect → Lynch), double-strand breaks by HR (BRCA1/2). <strong>Synthetic lethality</strong> birthed PARP-inhibitor precision oncology in BRCA-mutant tumors.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="突變分類" data-en="MUTATION CLASSES">突變分類</div>
+<h2 data-zh="一、突變的尺度與類型" data-en="I. Scale and class of mutations">一、突變的尺度與類型</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🔹</div><h4 data-zh="點突變 (SNV)" data-en="Single-nucleotide variants">點突變 (SNV)</h4>
+<div data-lang="zh"><p><strong>Transition (ts)</strong>：purine↔purine 或 pyrimidine↔pyrimidine (A↔G, C↔T) — 較常見；<strong>Transversion (tv)</strong>：purine↔pyrimidine — 較少。人類 ts/tv 比 ≈ 2.0-2.1，外顯子可達 3.0。功能類型：<strong>silent / missense / nonsense / splice-site</strong>。</p></div>
+<div data-lang="en"><p><strong>Transition (ts)</strong>: purine↔purine or pyrimidine↔pyrimidine (A↔G, C↔T) — more common; <strong>transversion (tv)</strong>: purine↔pyrimidine. Human ts/tv ≈ 2.0-2.1 (exonic ~3.0). Functional classes: <strong>silent, missense, nonsense, splice-site</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">➕</div><h4 data-zh="小插入缺失 (indel)" data-en="Small insertions/deletions">小插入缺失 (indel)</h4>
+<div data-lang="zh"><p>長度 1-50 bp；CDS 中若<strong>非 3 倍數</strong>會造成 <strong>frameshift</strong>，下游胺基酸全亂並常產生 PTC，觸發 NMD。在 microsatellite (STR) 區尤其常見，是 MMR 缺陷腫瘤的標誌 (MSI-high)。</p></div>
+<div data-lang="en"><p>1-50 bp; in coding regions, non-multiple-of-3 indels cause <strong>frameshifts</strong>, scrambling downstream amino acids and often introducing PTCs that trigger NMD. Common at microsatellites (STRs) — a hallmark of MMR-deficient tumors (MSI-high).</p></div>
+</div>
+<div class="card"><div class="card-icon">📏</div><h4 data-zh="結構變異 (SV)" data-en="Structural variants">結構變異 (SV)</h4>
+<div data-lang="zh"><p>≥50 bp 的<strong>缺失 (DEL)、重複 (DUP)、倒位 (INV)、易位 (TRA)、CNV、移動元件插入 (MEI)</strong>。長讀定序 (PacBio HiFi、ONT) + 泛基因組讓 SV 偵測敏感度從 30% 拉升到 90%+。gnomAD v4 含 ~1.4M 異質 SV。</p></div>
+<div data-lang="en"><p>≥50 bp <strong>deletions (DEL), duplications (DUP), inversions (INV), translocations (TRA), CNVs, mobile-element insertions (MEI)</strong>. Long reads (PacBio HiFi, ONT) + pangenome boost SV recall from 30% to 90%+. gnomAD v4 carries ~1.4M heterozygous SVs.</p></div>
+</div>
+<div class="card"><div class="card-icon">🌐</div><h4 data-zh="重複擴張 (Repeat Expansion)" data-en="Repeat expansion">重複擴張</h4>
+<div data-lang="zh"><p>STR (短串聯重複) 在生殖細胞 / 配子中可擴增——CAG 重複 → Huntington、CGG → Fragile X、GAA → Friedreich ataxia、CTG → DM1。臨床上常被短讀定序漏掉，需要 ExpansionHunter、Straglr 等專用工具。</p></div>
+<div data-lang="en"><p>Short tandem repeats can expand in germline/gametes — CAG → Huntington, CGG → Fragile X, GAA → Friedreich ataxia, CTG → DM1. Short reads miss many; specialized tools (ExpansionHunter, Straglr) are required.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="DNA 損傷" data-en="DNA DAMAGE">DNA 損傷</div>
+<h2 data-zh="二、損傷類型與成因" data-en="II. Damage types and causes">二、損傷類型與成因</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="損傷類型" data-en="Damage type">損傷類型</th><th data-zh="化學本質" data-en="Chemistry">化學本質</th><th data-zh="主要來源" data-en="Source">主要來源</th><th data-zh="修復路徑" data-en="Repair pathway">修復</th></tr></thead>
+<tbody>
+<tr><td>8-oxoG</td><td data-zh="鳥嘌呤被氧化" data-en="Guanine oxidation">鳥嘌呤氧化</td><td data-zh="ROS (氧化代謝)" data-en="ROS (oxidative metabolism)">ROS</td><td>BER (OGG1)</td></tr>
+<tr><td data-zh="尿嘧啶 (U) 於 DNA 中" data-en="Uracil in DNA">DNA 中尿嘧啶</td><td data-zh="C 自發 deamination → U" data-en="C deamination → U">C deamination → U</td><td data-zh="自發、酸性條件" data-en="Spontaneous, acidic">自發</td><td>BER (UNG)</td></tr>
+<tr><td>CPD / 6-4 PP</td><td data-zh="相鄰嘧啶共價交聯" data-en="Adjacent pyrimidine crosslink">相鄰嘧啶交聯</td><td>UV-B</td><td>NER (XPA-G)</td></tr>
+<tr><td data-zh="大型加合物 (bulky)" data-en="Bulky adduct">大型加合物</td><td>BPDE, aflatoxin, cisplatin</td><td data-zh="化學致癌物" data-en="Chemical mutagens">化學致癌物</td><td>NER</td></tr>
+<tr><td data-zh="鹼基錯配" data-en="Mismatch">鹼基錯配</td><td>G-T, A-C 等</td><td data-zh="複製錯誤" data-en="Replication error">複製錯誤</td><td>MMR (MLH1/MSH2)</td></tr>
+<tr><td data-zh="雙股斷裂 (DSB)" data-en="Double-strand break">雙股斷裂</td><td data-zh="兩股同位置斷裂" data-en="Both strands cut">兩股斷裂</td><td data-zh="IR、replication fork 崩塌" data-en="IR, fork collapse">輻射、複製叉崩塌</td><td>HR (S/G2) / NHEJ (all phases)</td></tr>
+<tr><td>ICL (interstrand crosslink)</td><td data-zh="雙股共價交聯" data-en="Both strands cross-linked">雙股交聯</td><td>cisplatin, mitomycin C</td><td>FA pathway (BRCA1/2, FANCD2)</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="五大修復路徑" data-en="FIVE PATHWAYS">五大修復路徑</div>
+<h2 data-zh="三、修復路徑深度比較" data-en="III. Repair pathway deep-dive">三、修復路徑深度比較</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🩹</div><h4>BER (Base Excision Repair)</h4>
+<div data-lang="zh"><p>處理<strong>小型、非變形性</strong>鹼基損傷 (8-oxoG、deaminated C、SSB)。流程：DNA glycosylase (OGG1, UNG) 切除損傷鹼基 → AP site → APE1 切糖磷酸骨架 → Pol β 填補 → Lig III/XRCC1 接合。短斑塊 (1 nt) 為主，可延伸為長斑塊 (2-10 nt) 用 Pol δ/ε + FEN1 + Lig I。</p></div>
+<div data-lang="en"><p>Fixes <strong>small, non-distorting</strong> base damage (8-oxoG, deaminated C, SSBs). DNA glycosylase (OGG1, UNG) excises base → AP site → APE1 cuts backbone → Pol β fills → Lig III/XRCC1 seals. Short patch (1 nt); long patch (2-10 nt) uses Pol δ/ε + FEN1 + Lig I.</p></div>
+</div>
+<div class="card"><div class="card-icon">✂️</div><h4>NER (Nucleotide Excision Repair)</h4>
+<div data-lang="zh"><p>處理<strong>大型、變形螺旋</strong>的損傷 (CPD、6-4 PP、bulky adducts)。GG-NER (XPC 感測) 與 TC-NER (CSA/CSB 偵測 stalled Pol II) 兩分支匯合至 TFIIH (XPB/D)，由 XPF-ERCC1 + XPG 切除 24-32 nt 含損傷片段，再以 Pol δ/ε 填補。<strong>缺陷 → Xeroderma pigmentosum (XP)、Cockayne syndrome</strong>。</p></div>
+<div data-lang="en"><p>Removes <strong>helix-distorting</strong> damage (CPD, 6-4 PP, bulky adducts). GG-NER (XPC sensor) and TC-NER (CSA/CSB on stalled Pol II) converge on TFIIH (XPB/D); XPF-ERCC1 + XPG excise a 24-32 nt patch; Pol δ/ε fill. <strong>Defects → Xeroderma pigmentosum (XP), Cockayne syndrome</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔍</div><h4>MMR (Mismatch Repair)</h4>
+<div data-lang="zh"><p>糾正<strong>複製滑移</strong>產生的鹼基錯配與 indel-loop。MSH2-MSH6 (MutSα) 偵測單鹼基錯配；MSH2-MSH3 (MutSβ) 偵測 loop。MLH1-PMS2 (MutLα) 切口、EXO1 切除、Pol δ 重新合成。<strong>缺陷 → Lynch syndrome (HNPCC)</strong>，腫瘤呈 <strong>MSI-high</strong>，對 PD-1 抑制劑特別敏感 (pembrolizumab tissue-agnostic 適應症)。</p></div>
+<div data-lang="en"><p>Corrects <strong>replication-slippage</strong> mismatches and indel loops. MSH2-MSH6 (MutSα) detects single-bp mismatches; MSH2-MSH3 (MutSβ) detects loops. MLH1-PMS2 (MutLα) nicks; EXO1 excises; Pol δ resynthesizes. <strong>Defects → Lynch syndrome (HNPCC)</strong>; tumors are <strong>MSI-high</strong> and exquisitely responsive to PD-1 blockade (pembrolizumab tissue-agnostic indication).</p></div>
+</div>
+<div class="card"><div class="card-icon">🧷</div><h4>HR (Homologous Recombination)</h4>
+<div data-lang="zh"><p>高保真修復 DSB，只在 <strong>S / G2 期</strong>啟動 (姐妹染色分體可作模板)。流程：MRN (MRE11-RAD50-NBS1) 偵測 → CtIP/BRCA1 啟動 5'→3' resection → RPA → BRCA2 把 RAD51 載入 ssDNA → 模板侵入 (D-loop) → Pol 延伸 → resolution (Holliday junction)。<strong>BRCA1/2 缺失 → 對 PARP 抑制劑合成致死</strong>。</p></div>
+<div data-lang="en"><p>High-fidelity DSB repair, restricted to <strong>S/G2</strong> (sister chromatid template). MRN (MRE11-RAD50-NBS1) senses → CtIP/BRCA1 starts 5'→3' resection → RPA → BRCA2 loads RAD51 → strand invasion (D-loop) → Pol extends → resolution (Holliday junction). <strong>BRCA1/2 loss → synthetic-lethal with PARP inhibitors</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔗</div><h4>NHEJ (Non-Homologous End Joining)</h4>
+<div data-lang="zh"><p>快速但易出錯的 DSB 修復路徑，<strong>全細胞週期皆可</strong>。Ku70/80 結合斷端 → DNA-PKcs 招募 → Artemis 修剪 → Pol μ/λ 填補 → XRCC4-Lig IV 接合。V(D)J 重組依賴 NHEJ；缺陷 → SCID。CRISPR-Cas9 KO 主要依賴 NHEJ 在斷裂處引入隨機 indel。</p></div>
+<div data-lang="en"><p>Fast but error-prone DSB repair, active <strong>throughout the cell cycle</strong>. Ku70/80 binds ends → DNA-PKcs → Artemis trims → Pol μ/λ fills → XRCC4-Lig IV ligates. V(D)J recombination relies on NHEJ; defects → SCID. CRISPR-Cas9 KO leverages NHEJ for random indel formation at the cut.</p></div>
+</div>
+<div class="card"><div class="card-icon">🚧</div><h4 data-zh="TLS (Translesion Synthesis)" data-en="TLS (Translesion Synthesis)">TLS (Translesion Synthesis)</h4>
+<div data-lang="zh"><p>非真正「修復」，而是<strong>容忍</strong>——當複製叉遇到無法繞過的損傷，PCNA Ub 化招募 Y-family pol (Pol η, ι, κ, Rev1)，以可能<strong>錯配</strong>的方式跨越。Pol η 缺陷 → XP-V (XP variant)。</p></div>
+<div data-lang="en"><p>Not true repair — <strong>tolerance</strong>: when forks meet impassable lesions, ubiquitinated PCNA recruits Y-family polymerases (Pol η, ι, κ, Rev1) to cross with possible <strong>errors</strong>. Pol η loss → XP-V (XP variant).</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、ACMG/AMP 2015 變異分類流程" data-en="IV. ACMG/AMP 2015 variant classification">四、ACMG/AMP 2015 變異分類流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="ACMG/AMP 五級分類 (P / LP / VUS / LB / B)" data-en="ACMG/AMP 5-tier classification">ACMG/AMP 五級分類 (P / LP / VUS / LB / B)</span></h4>
+<div class="dt-node"><span class="dt-q">PVS1</span><span class="dt-arrow">▸</span><span data-zh="非常強的致病證據：null variant (nonsense, frameshift, ±1/2 splice, large deletion) 於 loss-of-function 機制已知的基因。" data-en="Very strong: null variant (nonsense, frameshift, ±1/2 splice, large del) in a gene with known LoF mechanism.">PVS1：null variant 於 LoF 機制已知基因 (非常強)。</span></div>
+<div class="dt-node"><span class="dt-q">PS1-4</span><span class="dt-arrow">▸</span><span data-zh="強：相同胺基酸改變已知致病 / de novo 確認 / 功能研究 / 病例顯著富集。" data-en="Strong: same AA change known pathogenic / de novo / functional / case enrichment.">PS1-4：相同胺基酸改變致病 / de novo / 功能 / 病例富集 (強)。</span></div>
+<div class="dt-node"><span class="dt-q">PM1-6</span><span class="dt-arrow">▸</span><span data-zh="中等：mutational hotspot、gnomAD 罕見、protein-altering 等。" data-en="Moderate: mutational hotspot, gnomAD rare, protein-altering.">PM1-6：hotspot、gnomAD 罕見、protein-altering 等 (中)。</span></div>
+<div class="dt-node"><span class="dt-q">PP1-5</span><span class="dt-arrow">▸</span><span data-zh="支持：家族共分離、表型符合、多個演算法 (REVEL/AlphaMissense) 預測致病。" data-en="Supporting: family co-segregation, phenotype match, in-silico (REVEL/AlphaMissense) deleterious.">PP1-5：共分離、表型、in-silico 預測 (支持)。</span></div>
+<div class="dt-node"><span class="dt-q">BA1</span><span class="dt-arrow">▸</span><span data-zh="獨立 benign：gnomAD AF &gt; 5% 即排除致病。" data-en="Standalone benign: gnomAD AF &gt; 5%.">BA1：gnomAD AF &gt; 5% 即良性 (獨立)。</span></div>
+<div class="dt-node"><span class="dt-q">Σ</span><span class="dt-arrow">▸</span><span data-zh="組合規則：1 PVS1 + 1 PS = Pathogenic；2 PS = P；1 PVS1 + 1 PM = LP；無強證據 = VUS。" data-en="Combine: 1 PVS1 + 1 PS = P; 2 PS = P; 1 PVS1 + 1 PM = LP; no strong evidence = VUS.">組合規則：1 PVS1 + 1 PS = P；無強證據 = VUS。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="AlphaMissense" data-en="ALPHAMISSENSE">AlphaMissense</div>
+<h2 data-zh="五、AlphaMissense 與 gnomAD v4" data-en="V. AlphaMissense and gnomAD v4">五、AlphaMissense 與 gnomAD v4</h2>
+<div data-lang="zh">
+<p><strong>AlphaMissense (Cheng 2023 Science)</strong>：DeepMind 將 AlphaFold2 結構模組 + 蛋白語言模型 + ClinVar 監督訓練的迴歸目標結合，對 <strong>全人類 71M 種可能 missense 變異</strong>給出 0-1 致病性分數。在 ClinVar hold-out 上 ROC-AUC ≈ 0.94，分類比 PolyPhen-2 / SIFT / REVEL / EVE 都更準。實務上：</p>
+<ul>
+<li><strong>&lt; 0.34</strong>：likely benign；</li>
+<li><strong>0.34-0.564</strong>：ambiguous (VUS)；</li>
+<li><strong>&gt; 0.564</strong>：likely pathogenic。</li>
+</ul>
+<p>AlphaMissense 已被納入 <strong>Ensembl VEP 110+</strong>、<strong>UCSC Browser</strong>、ClinGen 的 ACMG PP3/BP4 規則更新——能直接給臨床決策提供 in-silico 支持證據。</p>
+<p><strong>gnomAD v4 (Chen 2024 Nature)</strong> 是目前最大的人類等位基因頻率資料庫：730,947 個 exome + 76,215 個 genome = <strong>807,162 個體</strong>，產生 786M SNV + 122M indel 與 ~1.4M heterozygous SV。v4 重要更新：</p>
+<ul>
+<li>所有資料重新對位到 <strong>GRCh38</strong>；</li>
+<li>含 4 個主要祖源群 (AFR、AMR、EAS、NFE、SAS、MID、ASJ)；</li>
+<li>分性別 (XY/XX) 頻率，避免 Y 染色體變異被稀釋；</li>
+<li>SV 整合 manta + cnvnator + Wham，由 GATK-SV 統一過濾。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>AlphaMissense (Cheng 2023 Science)</strong>: DeepMind combines AlphaFold2 structure modules, a protein-language model, and ClinVar-supervised regression to score all <strong>71M possible human missense variants</strong> from 0 to 1. ROC-AUC ≈ 0.94 on ClinVar hold-out — outperforming PolyPhen-2, SIFT, REVEL, and EVE. Operationally:</p>
+<ul>
+<li><strong>&lt; 0.34</strong>: likely benign;</li>
+<li><strong>0.34-0.564</strong>: ambiguous (VUS);</li>
+<li><strong>&gt; 0.564</strong>: likely pathogenic.</li>
+</ul>
+<p>AlphaMissense is now in <strong>Ensembl VEP 110+</strong>, <strong>UCSC Browser</strong>, and ClinGen's PP3/BP4 calibration — providing in-silico support directly for clinical interpretation.</p>
+<p><strong>gnomAD v4 (Chen 2024 Nature)</strong> is the largest allele-frequency reference: 730,947 exomes + 76,215 genomes = <strong>807,162 individuals</strong>, yielding 786M SNVs, 122M indels, and ~1.4M heterozygous SVs. Key v4 updates:</p>
+<ul>
+<li>everything re-aligned to <strong>GRCh38</strong>;</li>
+<li>ancestry groups: AFR, AMR, EAS, NFE, SAS, MID, ASJ;</li>
+<li>sex-stratified (XY/XX) frequencies (so Y-chromosome variants aren't diluted);</li>
+<li>SVs from manta + cnvnator + Wham, GATK-SV unified.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、VCF 變異註釋實作" data-en="VI. Annotating a VCF in R + Python">六、VCF 變異註釋實作</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># Annotate a VCF using VariantAnnotation + AnnotationHub</span>
+<span class="kw">library</span>(VariantAnnotation)
+<span class="kw">library</span>(TxDb.Hsapiens.UCSC.hg38.knownGene)
+<span class="kw">library</span>(BSgenome.Hsapiens.UCSC.hg38)
+<span class="kw">library</span>(SNPlocs.Hsapiens.dbSNP155.GRCh38)
+
+vcf &lt;- <span class="kw">readVcf</span>(<span class="str">"sample.vcf.gz"</span>, <span class="str">"hg38"</span>)
+<span class="kw">summary</span>(<span class="kw">isSNV</span>(vcf))   <span class="comment"># TRUE/FALSE per record</span>
+
+txdb &lt;- TxDb.Hsapiens.UCSC.hg38.knownGene
+loc  &lt;- <span class="kw">locateVariants</span>(vcf, txdb, <span class="kw">CodingVariants</span>())
+coding &lt;- <span class="kw">predictCoding</span>(vcf, txdb, seqSource=BSgenome.Hsapiens.UCSC.hg38)
+
+<span class="comment"># Filter by consequence + gnomAD AF (already in INFO from VEP)</span>
+af &lt;- <span class="kw">info</span>(vcf)$gnomAD_AF
+rare_missense &lt;- coding[coding$CONSEQUENCE == <span class="str">"nonsynonymous"</span> &amp;
+                       (<span class="kw">is.na</span>(af[coding$QUERYID]) | af[coding$QUERYID] &lt; <span class="num">0.001</span>)]
+
+<span class="comment"># ts/tv ratio</span>
+ref &lt;- <span class="kw">as.character</span>(<span class="kw">ref</span>(vcf)); alt &lt;- <span class="kw">unlist</span>(<span class="kw">alt</span>(vcf))
+is_ts &lt;- (ref==<span class="str">"A"</span>&amp;alt==<span class="str">"G"</span>)|(ref==<span class="str">"G"</span>&amp;alt==<span class="str">"A"</span>)|
+        (ref==<span class="str">"C"</span>&amp;alt==<span class="str">"T"</span>)|(ref==<span class="str">"T"</span>&amp;alt==<span class="str">"C"</span>)
+<span class="kw">cat</span>(<span class="str">"ts/tv ="</span>, <span class="kw">sum</span>(is_ts)/<span class="kw">sum</span>(!is_ts), <span class="str">"\n"</span>)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># pyvcf3 + pysam — compute ts/tv, filter rare missense</span>
+<span class="kw">import</span> vcfpy, pysam, collections
+
+reader = vcfpy.Reader.from_path(<span class="str">"sample.vcf.gz"</span>)
+ts, tv = <span class="num">0</span>, <span class="num">0</span>
+is_ts = {(<span class="str">"A"</span>,<span class="str">"G"</span>),(<span class="str">"G"</span>,<span class="str">"A"</span>),(<span class="str">"C"</span>,<span class="str">"T"</span>),(<span class="str">"T"</span>,<span class="str">"C"</span>)}
+csq_counts = collections.Counter()
+
+<span class="kw">for</span> rec <span class="kw">in</span> reader:
+    <span class="kw">if</span> <span class="kw">not</span> rec.is_snv(): <span class="kw">continue</span>
+    alt = rec.ALT[<span class="num">0</span>].value
+    <span class="kw">if</span> (rec.REF, alt) <span class="kw">in</span> is_ts: ts += <span class="num">1</span>
+    <span class="kw">else</span>: tv += <span class="num">1</span>
+    csq = rec.INFO.get(<span class="str">"CSQ"</span>, [<span class="str">""</span>])[<span class="num">0</span>].split(<span class="str">"|"</span>)[<span class="num">1</span>]
+    csq_counts[csq] += <span class="num">1</span>
+
+<span class="func">print</span>(<span class="str">f"ts/tv = {ts/tv:.2f}"</span>)
+<span class="func">print</span>(csq_counts.most_common(<span class="num">5</span>))
+
+<span class="comment"># Rare missense filter (AF&lt;0.001 in gnomAD, AlphaMissense&gt;0.564)</span>
+<span class="kw">def</span> rare_missense(rec):
+    csq = rec.INFO.get(<span class="str">"CSQ"</span>, [<span class="str">""</span>])[<span class="num">0</span>].split(<span class="str">"|"</span>)
+    af = <span class="kw">float</span>(csq[<span class="num">42</span>] <span class="kw">or</span> <span class="num">0</span>)          <span class="comment"># gnomAD_AF</span>
+    am = <span class="kw">float</span>(csq[<span class="num">50</span>] <span class="kw">or</span> <span class="num">0</span>)          <span class="comment"># AlphaMissense_score</span>
+    <span class="kw">return</span> csq[<span class="num">1</span>] == <span class="str">"missense_variant"</span> <span class="kw">and</span> af &lt; <span class="num">0.001</span> <span class="kw">and</span> am &gt; <span class="num">0.564</span>
+
+candidates = [r <span class="kw">for</span> r <span class="kw">in</span> reader <span class="kw">if</span> rare_missense(r)]
+<span class="func">print</span>(<span class="str">f"{len(candidates)} likely-pathogenic rare missense"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="七、常見誤解" data-en="VII. Common pitfalls">七、常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：silent 突變一定無效" data-en="Myth 1: Silent mutations are always neutral">迷思 1：silent 突變一定無效</span></h4>
+<div data-lang="zh"><p>同義突變可影響 <strong>codon usage / tRNA pool</strong>、<strong>mRNA 二級結構</strong>、<strong>剪接位點 (ESE 破壞)</strong>。例如 <em>MDR1</em> 的同義變異 c.3435C&gt;T 顯著改變 P-gp 蛋白構象與藥物外送活性。</p></div>
+<div data-lang="en"><p>Synonymous variants can perturb <strong>codon usage / tRNA pool</strong>, <strong>mRNA secondary structure</strong>, or <strong>splice elements (ESE)</strong>. The <em>MDR1</em> c.3435C&gt;T synonymous variant shifts P-gp conformation and drug efflux.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：VUS = 一定是 benign" data-en="Myth 2: VUS = benign">迷思 2：VUS = 良性</span></h4>
+<div data-lang="zh"><p>VUS (uncertain significance) <strong>不等於</strong>良性，只是證據不足以分類。臨床上仍應追蹤家族共分離、功能研究；隨著 AlphaMissense + 更大 gnomAD 上線，許多 VUS 被升級為 LP。</p></div>
+<div data-lang="en"><p>VUS does <strong>not</strong> mean benign — only insufficient evidence. Track family co-segregation and functional studies; with AlphaMissense and growing gnomAD, many VUSs migrate to LP.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：NHEJ 比 HR 高保真" data-en="Myth 3: NHEJ is more faithful than HR">迷思 3：NHEJ 比 HR 高保真</span></h4>
+<div data-lang="zh"><p>相反——HR 用姐妹染色分體當<strong>模板</strong>，幾乎無錯；NHEJ 直接接合斷端常引入 indel。CRISPR-Cas9 敲除依賴 NHEJ 的「易錯」特性產生 frameshift。</p></div>
+<div data-lang="en"><p>The opposite — HR uses the sister chromatid as a <strong>template</strong> and is near-error-free; NHEJ often introduces indels. CRISPR-Cas9 KO exploits NHEJ's error-prone joining to create frameshifts.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：突變率全基因組均勻" data-en="Myth 4: Mutation rate is uniform">迷思 4：突變率全基因組均勻</span></h4>
+<div data-lang="zh"><p>突變率受複製時序 (late-replicating 區較高)、轉錄 (TC-NER 保護)、染色質、序列上下文 (CpG 高 deamination) 強烈影響。COSMIC mutational signatures 即基於這類非均勻性辨識病因。</p></div>
+<div data-lang="en"><p>Mutation rate varies with replication timing (higher in late-replicating regions), transcription (TC-NER protects), chromatin, and sequence context (CpG hyper-deamination). COSMIC mutational signatures exploit this non-uniformity to infer aetiology.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. UV 造成的 CPD / 6-4 photoproduct 主要由哪條修復路徑處理？" data-en="Q1. UV-induced CPD / 6-4 photoproducts are mainly repaired by which pathway?">Q1. UV 造成的 CPD / 6-4 photoproduct 主要由哪條修復路徑處理？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>BER</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span>NER</span></div>
+<div class="quiz-opt"><span>C.</span><span>MMR</span></div>
+<div class="quiz-opt"><span>D.</span><span>HR</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">CPD/6-4 PP 為大型螺旋變形性損傷，由 NER (XPA-G + TFIIH + XPF-ERCC1) 處理。XP 患者 NER 缺陷，皮膚對 UV 極度敏感。</span><span data-lang="en">CPD/6-4 PP are bulky, helix-distorting and handled by NER (XPA-G + TFIIH + XPF-ERCC1). XP patients lack NER and burn severely from UV.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. BRCA1/2 突變的腫瘤對哪一類藥物特別敏感 (合成致死)？" data-en="Q2. BRCA1/2-mutant tumors are exquisitely sensitive to which drug class (synthetic lethality)?">Q2. BRCA1/2 突變的腫瘤對哪一類藥物特別敏感？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="alkylating agents" data-en="Alkylating agents">alkylating agents</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="taxanes" data-en="Taxanes">taxanes</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span>PARP inhibitors (olaparib, niraparib...)</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="aromatase inhibitors" data-en="Aromatase inhibitors">aromatase inhibitors</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">PARP1 處理 SSB；抑制後 SSB 在複製叉變成 DSB，依賴 HR (BRCA1/2) 修復。BRCA 缺失腫瘤無法修 → 細胞死亡 → 合成致死 (Lord &amp; Ashworth 2017)。olaparib 2014 FDA 批准。</span><span data-lang="en">PARP1 fixes SSBs; inhibition converts SSBs into DSBs at the fork, which require HR (BRCA1/2). Without HR, the tumor dies — synthetic lethality (Lord &amp; Ashworth 2017). Olaparib was FDA-approved in 2014.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. AlphaMissense (Cheng 2023) 的核心輸入是？" data-en="Q3. AlphaMissense (Cheng 2023) takes which inputs?">Q3. AlphaMissense (Cheng 2023) 的核心輸入是？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="僅 ClinVar 標籤" data-en="ClinVar labels only">僅 ClinVar 標籤</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="蛋白質量譜資料" data-en="Mass-spec proteomics">蛋白質量譜資料</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="AlphaFold 結構模組 + 蛋白語言模型 + ClinVar 弱監督" data-en="AlphaFold structure module + protein LM + ClinVar weak supervision">AlphaFold 結構 + 蛋白 LM + ClinVar 監督</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="僅 MSA 保守性" data-en="MSA conservation only">僅 MSA 保守性</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">AlphaMissense 為「結構 + 序列保守性 + ClinVar 弱監督」三合一：以 AlphaFold2 模組編碼結構脈絡，蛋白語言模型 ESM-style 編碼序列保守性，ClinVar P/B 標籤校準輸出至 0-1 致病性。</span><span data-lang="en">AlphaMissense fuses three signals: AlphaFold2 structure module for structural context, a protein language model (ESM-style) for evolutionary information, and weakly-supervised calibration to ClinVar P/B labels to yield a 0-1 pathogenicity score.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="gene-expression.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.6 基因表現" data-en="Ch.6 Gene Expression">Ch.6 基因表現</span></a>
+<a href="gene-regulation.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.8 基因調控" data-en="Ch.8 Gene Regulation">Ch.8 基因調控</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.7 Mutation &amp; DNA Repair</footer>
+<script src="i18n.js"></script>
+<script>
+(function(){const bar=document.getElementById('progressBar');if(!bar)return;window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(window.scrollY/h*100)+'%';});})();
+(function(){
+  document.querySelectorAll('.code-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=b.dataset.tab; const p=b.closest('.code-tabs');
+      p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+      p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+    });
+  });
+  document.querySelectorAll('.quiz-q').forEach(q=>{
+    const opts=q.querySelectorAll('.quiz-opt'); const fb=q.querySelector('.quiz-feedback');
+    opts.forEach(o=>{o.addEventListener('click',()=>{
+      opts.forEach(x=>x.classList.remove('correct','wrong'));
+      const c=o.dataset.correct==='1'; o.classList.add(c?'correct':'wrong');
+      if(fb){fb.classList.add('show',c?'correct-fb':'wrong-fb');}
+    });});
+  });
+})();
+</script>
+</body></html>

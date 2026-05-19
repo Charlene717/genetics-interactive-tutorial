@@ -1,0 +1,357 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.14 GWAS &amp; PRS — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html" class="active">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.14 / 18 · BLOCK D</div>
+<h1 data-zh="GWAS 與多基因風險分數 (GWAS &amp; PRS)" data-en="GWAS &amp; Polygenic Risk Scores">GWAS 與多基因風險分數 (GWAS &amp; PRS)</h1>
+<p class="subtitle" data-lang="zh">從 Manhattan plot 到多基因風險分數——LMM、imputation、PRS-CS、eMERGE 跨族群實施、UK Biobank、All of Us。</p>
+<p class="subtitle" data-lang="en">From Manhattan plots to polygenic risk scores — LMM, imputation, PRS-CS, eMERGE multi-ancestry implementation, UK Biobank, All of Us.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="什麼是 GWAS？" data-en="What is a GWAS?">什麼是 GWAS？</h2>
+<div data-lang="zh">
+<p><strong>全基因組關聯研究 (Genome-Wide Association Study, GWAS)</strong> 是 2005 年後興起的方法：在大樣本中對 <strong>數百萬 SNP</strong> 同時做病例 vs 對照 (或量化性狀) 的統計檢定，識別與疾病/性狀關聯的常見變異。第一個成功的 GWAS 是 Klein 等人 2005 年針對黃斑部退化發現 <em>CFH</em> Y402H 變異。</p>
+<p>截至 2025 年，<strong>GWAS Catalog</strong> (Sollis 2023, EMBL-EBI/NHGRI) 收錄超過 <strong>700,000 個顯著關聯</strong> 跨 6,000+ 性狀。常見變異雖然個別效應微小 (OR 1.05-1.3)，但<strong>整合起來</strong>就能建構臨床有用的 <strong>多基因風險分數 (Polygenic Risk Score, PRS)</strong>，這正是 2023-2026 精準預防醫學的核心工具之一。</p>
+</div>
+<div data-lang="en">
+<p><strong>Genome-Wide Association Studies (GWAS)</strong>, an approach that took off after 2005, simultaneously tests <strong>millions of SNPs</strong> for case-vs-control (or quantitative trait) association across large cohorts to identify common variants linked to disease/trait risk. The first successful GWAS was Klein et al. (2005) on age-related macular degeneration, identifying <em>CFH</em> Y402H.</p>
+<p>By 2025, the <strong>GWAS Catalog</strong> (Sollis 2023, EMBL-EBI/NHGRI) lists &gt;700,000 significant associations across 6,000+ traits. Although each common variant has small effect (OR 1.05-1.3), <strong>aggregated</strong> they enable clinically useful <strong>Polygenic Risk Scores (PRS)</strong>, now a cornerstone of 2023-2026 precision-prevention medicine.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>GWAS 不是設計來找致病因果變異，而是找<strong>連鎖不平衡 (LD)</strong> 中與真正功能變異關聯的 tag SNP。後續還需精細定位 (fine-mapping)、功能驗證 (eQTL, MPRA, CRISPR screen) 才能解出真正的致病分子機制 (Ch.6 Expression)。</span>
+<span data-lang="en"><strong>Key insight:</strong> GWAS does not directly find causal variants — it finds <strong>tag SNPs in LD</strong> with the true functional variant. Fine-mapping, functional validation (eQTL, MPRA, CRISPR screens) are needed to identify the underlying causal mechanism (Ch.6 Expression).</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="GWAS 流程" data-en="WORKFLOW">GWAS 流程</div>
+<h2 data-zh="一、GWAS QC 與統計檢定流程" data-en="I. GWAS QC and association testing">一、GWAS QC 與統計檢定流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="GWAS 標準流程 (PLINK 2.0)" data-en="Standard GWAS workflow (PLINK 2.0)">GWAS 標準流程 (PLINK 2.0)</span></h4>
+<div class="dt-node"><span class="dt-q">S1</span><span class="dt-arrow">▸</span><span data-zh="樣本 QC：call rate &gt;0.95、F-het |F|&lt;0.2、性別 vs 表型一致、kinship &lt;0.0884 (移除二度近親)。" data-en="Sample QC: call rate &gt;0.95, F-het |F|&lt;0.2, sex-phenotype concordance, kinship &lt;0.0884 (remove 2nd-degree relatives).">樣本 QC</span></div>
+<div class="dt-node"><span class="dt-q">S2</span><span class="dt-arrow">▸</span><span data-zh="變異 QC：MAF &gt;0.01、HWE p &gt;10⁻⁶ (對照組)、call rate &gt;0.95、移除 strand-ambiguous A/T G/C SNP。" data-en="Variant QC: MAF &gt;0.01, HWE p &gt;10⁻⁶ in controls, call rate &gt;0.95, remove strand-ambiguous A/T G/C SNPs.">變異 QC</span></div>
+<div class="dt-node"><span class="dt-q">S3</span><span class="dt-arrow">▸</span><span data-zh="族群結構：PCA + 1000G 參考，移除離群族群或將 PC1-10 作為共變數。" data-en="Population structure: PCA with 1000G reference; remove outliers or include PC1-10 as covariates.">族群結構 (PCA)</span></div>
+<div class="dt-node"><span class="dt-q">S4</span><span class="dt-arrow">▸</span><span data-zh="Imputation：對 TOPMed / HRC / 1000G 參考做基因型補插 (Minimac4, Beagle 5, IMPUTE5)。" data-en="Imputation: TOPMed / HRC / 1000G reference (Minimac4, Beagle 5, IMPUTE5).">Imputation</span></div>
+<div class="dt-node"><span class="dt-q">S5</span><span class="dt-arrow">▸</span><span data-zh="關聯檢定：logistic 回歸 (case/control) 或 linear (continuous)；大樣本 + 相關性 → LMM (BOLT-LMM / SAIGE)。" data-en="Association: logistic (case/control) or linear (continuous); large samples with relatedness → LMM (BOLT-LMM / SAIGE).">關聯檢定</span></div>
+<div class="dt-node"><span class="dt-q">S6</span><span class="dt-arrow">▸</span><span data-zh="顯著閾值：5×10⁻⁸ (Bonferroni for ~10⁶ 獨立檢定)；QQ plot 看 λ_GC；LDSC intercept 分離通膨來源。" data-en="Significance: 5×10⁻⁸ (Bonferroni for ~10⁶ independent tests); QQ plot for λ_GC; LDSC intercept to disentangle inflation.">顯著與通膨檢驗</span></div>
+</div>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>關鍵指標解讀：</strong>λ_GC ≈ 1.0 表示無通膨；λ_GC &gt; 1.05 可能來自 (a) 族群分層、(b) 樣本相關性、(c) 真實多基因訊號 (polygenicity)。<strong>LDSC intercept</strong> (Bulik-Sullivan 2015) ≈ 1 即代表通膨主要來自多基因訊號而非偏差，這也是 GWAS 大規模研究後出現「λ_GC 高但結果可信」的合理解釋。</span>
+<span data-lang="en"><strong>Interpreting metrics:</strong> λ_GC ≈ 1.0 indicates no inflation; λ_GC &gt; 1.05 can stem from (a) population stratification, (b) sample relatedness, or (c) true polygenic signal. <strong>LDSC intercept</strong> (Bulik-Sullivan 2015) ≈ 1 means inflation reflects polygenicity rather than bias — explaining why large GWAS can have high λ_GC and still be valid.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="Manhattan plot 模擬器" data-en="Manhattan plot simulator">Manhattan plot 模擬器</h2>
+<div data-lang="zh"><p>調整樣本數 N 與真實效應 SNP 數量，觀察 Manhattan plot 上達到 5×10⁻⁸ 顯著的位點數如何隨統計檢定力提升。</p></div>
+<div data-lang="en"><p>Tune sample size N and number of true-effect SNPs; observe how many loci reach 5×10⁻⁸ significance as power grows.</p></div>
+<div class="interactive-panel">
+<div class="slider-group">
+  <label><span data-zh="樣本數 N" data-en="Sample size N">樣本數 N</span><span id="nVal">50,000</span></label>
+  <input type="range" id="nSlider" min="5000" max="500000" step="5000" value="50000">
+</div>
+<div class="slider-group">
+  <label><span data-zh="真實效應 SNP 數" data-en="True-effect SNPs">真實效應 SNP 數</span><span id="kVal">30</span></label>
+  <input type="range" id="kSlider" min="0" max="100" step="1" value="30">
+</div>
+<div class="chart-container"><canvas id="manhattan"></canvas></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="sigCount">—</span>
+  <span class="sim-stat info" id="powerStat">—</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="多基因風險分數" data-en="PRS">多基因風險分數</div>
+<h2 data-zh="二、PRS 方法比較" data-en="II. Comparison of PRS methods">二、PRS 方法比較</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="方法" data-en="Method">方法</th><th data-zh="核心想法" data-en="Idea">核心想法</th><th data-zh="優點" data-en="Pros">優點</th><th data-zh="限制" data-en="Limitations">限制</th></tr></thead>
+<tbody>
+<tr><td>C+T <span data-zh="(Clumping+Thresholding)" data-en="(Clumping+Thresholding)">(分群+閾值)</span></td><td data-zh="LD 分群後依 p 閾值挑選 SNP，β 直接相加" data-en="LD-clump SNPs then sum effect sizes above p-threshold">分群後 β 直接加</td><td data-zh="簡單透明、PLINK 內建" data-en="Simple, transparent, PLINK-native">簡單透明</td><td data-zh="調整 p 閾值需驗證集、未利用多 SNP 資訊" data-en="Requires validation for threshold tuning; ignores multi-SNP info">需驗證集調 p</td></tr>
+<tr><td>LDpred2</td><td data-zh="貝氏混合模型納入 LD 矩陣，估計後驗效應大小" data-en="Bayesian mixture with LD matrix; posterior effect sizes">貝氏 + LD 矩陣</td><td data-zh="準確、可處理混合架構" data-en="More accurate; handles mixture architectures">較精確</td><td data-zh="需 LD reference、調參數" data-en="Requires LD reference; hyperparameter tuning">需 LD 參考</td></tr>
+<tr><td>PRS-CS</td><td data-zh="連續收縮先驗 (Strawberry Hill prior)、無調參" data-en="Continuous-shrinkage Strawberry-Hill prior; tuning-free">連續收縮、無需調參</td><td data-zh="準確、Auto 模式無需驗證集" data-en="High accuracy; auto mode needs no validation">不需驗證集</td><td data-zh="計算時間長" data-en="Slow on large reference">計算稍慢</td></tr>
+<tr><td>SBayesR</td><td data-zh="貝氏多元混合 + summary stats，BCT 框架" data-en="Bayesian multi-mixture + summary stats; BCT framework">貝氏多混合</td><td data-zh="解析效應與多基因性、可估遺傳率" data-en="Estimates effects + heritability">可估遺傳率</td><td data-zh="收斂需檢查、對 summary stats 品質敏感" data-en="Convergence diagnostics; sensitive to GWAS QC">需檢查收斂</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>跨族群挑戰：</strong>歐裔 GWAS 訓練的 PRS 在非洲、東亞、南亞族群表現顯著下降——AUC 與遺傳率可解釋比例下降 60-80% (Martin 2019 <em>Nat Genet</em>; Wang 2025 <em>Cell Genomics</em>)。主因：(a) 不同族群間因果 SNP 之 LD 結構不同；(b) 訓練集族群嚴重失衡；(c) 等位頻率差異。對策：多族群 meta-PRS (PRS-CSx, Ruan 2022)、Local-ancestry-aware PRS。</span>
+<span data-lang="en"><strong>Cross-ancestry challenge:</strong> PRS trained on European GWAS performs substantially worse in African, East Asian, South Asian populations — AUC and explained heritability drop 60-80% (Martin 2019 <em>Nat Genet</em>; Wang 2025 <em>Cell Genomics</em>). Causes: (a) LD differences around causal SNPs across populations; (b) severe ancestry imbalance in training; (c) allele-frequency differences. Solutions: multi-ancestry meta-PRS (PRS-CSx, Ruan 2022), local-ancestry-aware PRS.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="臨床實施" data-en="CLINICAL">臨床實施</div>
+<h2 data-zh="三、PRS 從研究走進臨床 (2024-2026)" data-en="III. PRS into the clinic (2024-2026)">三、PRS 從研究走進臨床 (2024-2026)</h2>
+<div data-lang="zh">
+<p>2024-2026 PRS 正式進入大規模臨床實施階段：</p>
+<ul>
+<li><strong>eMERGE-IV (Lennon 2024 <em>Nat Med</em>; Lewis 2024 <em>AJHG</em>)</strong>：美國 NHGRI 資助，10 個機構、<strong>25,000 名</strong>多族群參與者、10 種疾病 (冠心病、乳癌、糖尿病、心房顫動等) 整合 PRS + 罕見孟德爾變異報告，並回饋至 EHR 與初級照護醫師。</li>
+<li><strong>ESC 2025 心血管 PRS 共識聲明</strong>：歐洲心臟學會建議在 40-50 歲、無經典危險因子者考慮 CAD PRS 作為次線評估。</li>
+<li><strong>乳癌 PRS-313 (Mavaddat 2019, 2025 update)</strong>：313 個 SNP，AUC ~0.65；前 1% 風險者終生風險 32%，後 1% 終生風險 2.8%。</li>
+<li><strong>NHS England MyHeart Pilot (2025)</strong>：英格蘭基層醫療試點，使用 GenoMed CAD PRS 對 100,000 人分層。</li>
+</ul>
+<p><strong>大型生物資料庫 (2024-2025)：</strong></p>
+<ul>
+<li><strong>UK Biobank</strong>：490,000 人 WGS (2025 Halldorsson <em>Nature</em>)；500,000 人陣列 + 影像 + EHR；研究界事實標準。</li>
+<li><strong>All of Us</strong> (NIH)：245,000 人 WGS (2024)；目標 1,000,000 人，多族群代表性。</li>
+<li><strong>TOPMed BRAVO</strong>：&gt;180,000 人 WGS aggregate frequency；imputation 與罕見變異參考。</li>
+<li><strong>FinnGen</strong>：芬蘭 500,000 人，bottleneck 族群罕見變異挖掘。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p>2024-2026 marks the entry of PRS into large-scale clinical implementation:</p>
+<ul>
+<li><strong>eMERGE-IV (Lennon 2024 <em>Nat Med</em>; Lewis 2024 <em>AJHG</em>)</strong>: NHGRI-funded; 10 sites, <strong>25,000 multi-ancestry participants</strong>, 10 diseases (CAD, breast cancer, T2D, AF, etc.) integrating PRS + rare Mendelian findings into EHRs delivered to primary-care physicians.</li>
+<li><strong>ESC 2025 Cardiovascular PRS Consensus</strong>: European Society of Cardiology recommends CAD PRS as secondary risk assessment for 40-50-year-olds without classic factors.</li>
+<li><strong>Breast cancer PRS-313 (Mavaddat 2019, 2025 update)</strong>: 313 SNPs, AUC ~0.65; top 1% lifetime risk 32% vs bottom 1% 2.8%.</li>
+<li><strong>NHS England MyHeart Pilot (2025)</strong>: primary-care rollout in England using GenoMed CAD PRS to stratify 100,000 individuals.</li>
+</ul>
+<p><strong>Large biobanks (2024-2025):</strong></p>
+<ul>
+<li><strong>UK Biobank</strong>: 490K WGS (2025 Halldorsson <em>Nature</em>); 500K array + imaging + EHR — de facto standard.</li>
+<li><strong>All of Us</strong> (NIH): 245K WGS (2024); target 1M with ancestry diversity.</li>
+<li><strong>TOPMed BRAVO</strong>: &gt;180K WGS aggregate frequencies; imputation and rare-variant reference.</li>
+<li><strong>FinnGen</strong>: 500K Finns; bottleneck-population rare-variant discovery.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="四、用 R 與 Python 做 GWAS 與 PRS" data-en="IV. GWAS &amp; PRS in R and Python">四、用 R 與 Python 做 GWAS 與 PRS</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># qqman: Manhattan + QQ plot</span>
+<span class="kw">library</span>(qqman)
+gwas &lt;- <span class="kw">read.table</span>(<span class="str">"plink.assoc.logistic"</span>, header=<span class="kw">TRUE</span>)
+<span class="kw">manhattan</span>(gwas, chr=<span class="str">"CHR"</span>, bp=<span class="str">"BP"</span>, p=<span class="str">"P"</span>, snp=<span class="str">"SNP"</span>,
+          genomewideline=-<span class="kw">log10</span>(<span class="num">5e-8</span>),
+          suggestiveline=-<span class="kw">log10</span>(<span class="num">1e-5</span>))
+<span class="kw">qq</span>(gwas$P)
+
+<span class="comment"># λ_GC 計算</span>
+chisq &lt;- <span class="kw">qchisq</span>(<span class="num">1</span> - gwas$P, df=<span class="num">1</span>)
+lambda_gc &lt;- <span class="kw">median</span>(chisq) / <span class="num">0.4549</span>
+<span class="kw">cat</span>(<span class="str">"λ_GC ="</span>, <span class="kw">round</span>(lambda_gc, <span class="num">3</span>))
+
+<span class="comment"># PRS: C+T 在 R 中 (簡化版)</span>
+<span class="comment"># 取 p &lt; 1e-5 的 SNP，β × dosage 相加</span>
+sumstats &lt;- gwas[gwas$P &lt; <span class="num">1e-5</span>, <span class="kw">c</span>(<span class="str">"SNP"</span>,<span class="str">"A1"</span>,<span class="str">"OR"</span>)]
+sumstats$beta &lt;- <span class="kw">log</span>(sumstats$OR)
+<span class="comment"># test_geno: matrix [N x M] of dosages</span>
+prs &lt;- test_geno %*% sumstats$beta
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># pandas-plink: 讀 .bed/.bim/.fam</span>
+<span class="kw">from</span> pandas_plink <span class="kw">import</span> read_plink1_bin
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> statsmodels.api <span class="kw">as</span> sm
+
+G = read_plink1_bin(<span class="str">"chr22.bed"</span>, <span class="str">"chr22.bim"</span>, <span class="str">"chr22.fam"</span>, verbose=<span class="kw">False</span>)
+geno = G.values            <span class="comment"># N samples × M SNPs</span>
+y    = G.trait.values      <span class="comment"># phenotype (0/1)</span>
+covs = np.column_stack([np.ones(<span class="kw">len</span>(y)), G.age.values, G.sex.values])
+
+<span class="comment"># GWAS: logistic per SNP</span>
+pvals = []
+<span class="kw">for</span> j <span class="kw">in</span> <span class="kw">range</span>(geno.shape[<span class="num">1</span>]):
+    x = np.column_stack([covs, geno[:, j]])
+    m = sm.Logit(y, x, missing=<span class="str">"drop"</span>).fit(disp=<span class="num">0</span>)
+    pvals.append(m.pvalues[-<span class="num">1</span>])
+
+<span class="comment"># PRS-CS auto 模式 (CLI usage shown as comment)</span>
+<span class="comment"># python PRScs.py --ref_dir=ldblk_1kg_eur --bim_prefix=target \</span>
+<span class="comment">#                 --sst_file=gwas_sumstats.txt --n_gwas=300000 \</span>
+<span class="comment">#                 --out_dir=prs_out</span>
+
+<span class="comment"># λ_GC</span>
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> chi2
+chi = chi2.isf(np.array(pvals), df=<span class="num">1</span>)
+lambda_gc = np.median(chi) / <span class="num">0.4549</span>
+<span class="func">print</span>(<span class="str">f"λ_GC = {lambda_gc:.3f}"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. GWAS 顯著閾值 5×10⁻⁸ 是怎麼來的？" data-en="Q1. Where does the GWAS significance threshold 5×10⁻⁸ come from?">Q1. GWAS 顯著閾值 5×10⁻⁸ 是怎麼來的？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="任意設定" data-en="Arbitrary convention">任意設定</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="~10⁶ 獨立 SNP 的 Bonferroni 校正 (0.05 / 10⁶)" data-en="Bonferroni for ~10⁶ independent tests (0.05/10⁶)">~10⁶ 獨立 SNP 的 Bonferroni 校正</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="從 FDR 0.05 推得" data-en="Derived from FDR 0.05">由 FDR 0.05 推得</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="僅適用於歐裔" data-en="Only applies to Europeans">僅適用於歐裔</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">歐裔基因組中獨立的 LD block 約 10⁶ 個 (Pe'er 2008)，Bonferroni 校正 0.05/10⁶ = 5×10⁻⁸。其他族群 (如非洲人) LD block 更短、獨立檢定更多，理論上閾值應該更嚴格 (~10⁻⁸)。</span><span data-lang="en">European genomes contain ~10⁶ independent LD blocks (Pe'er 2008), giving Bonferroni 0.05/10⁶ = 5×10⁻⁸. Other populations (e.g., African) have shorter LD blocks and thus more independent tests, theoretically requiring an even stricter threshold (~10⁻⁸).</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 為什麼以歐裔資料訓練的 PRS 在非裔族群表現大幅下降？" data-en="Q2. Why does a PRS trained on European data underperform in African populations?">Q2. 為什麼以歐裔資料訓練的 PRS 在非裔族群表現大幅下降？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="非裔基因組演化較快" data-en="African genomes evolve faster">非裔基因組演化較快</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="訓練集族群偏差 + LD 結構不同 + 等位頻率差異" data-en="Training-set ancestry bias + different LD + allele-frequency differences">訓練集偏差 + LD 結構差異 + 等位頻率差異</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="非裔致病基因完全不同" data-en="Entirely different causal genes">致病基因完全不同</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="PRS 在所有族群表現相同" data-en="PRS performs equally in all populations">PRS 在所有族群表現相同</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Martin (2019 Nat Genet) 與 Wang (2025) 指出 3 主因：(1) 全球 GWAS 樣本 &gt;80% 為歐裔造成訓練偏差；(2) tag SNP 與因果 SNP 的 LD 結構跨族群不同；(3) MAF 差異使部分 SNP 在新族群罕見或不存在。對策：多族群 meta-PRS (PRS-CSx) 與 local ancestry 法。</span><span data-lang="en">Martin (2019 Nat Genet) and Wang (2025) identify three drivers: (1) &gt;80% of GWAS samples are European, biasing training; (2) LD between tag and causal SNPs differs across populations; (3) MAF differences make some SNPs rare/absent in target populations. Solutions: multi-ancestry meta-PRS (PRS-CSx) and local-ancestry methods.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 一個 GWAS 結果 λ_GC = 1.05 但 LDSC intercept = 1.00，這意味什麼？" data-en="Q3. A GWAS has λ_GC = 1.05 but LDSC intercept = 1.00. What does this mean?">Q3. 一個 GWAS 結果 λ_GC = 1.05 但 LDSC intercept = 1.00，這意味什麼？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="嚴重族群分層、應廢棄結果" data-en="Severe stratification, discard results">嚴重族群分層</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="樣本相關性過高" data-en="Excessive sample relatedness">樣本相關性過高</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="通膨來自真實多基因訊號 (polygenicity)，非偏差" data-en="Inflation reflects true polygenic signal, not bias">通膨來自真實多基因訊號</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="QC 流程錯誤" data-en="QC pipeline error">QC 流程錯誤</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">LDSC (Bulik-Sullivan 2015) 區分通膨來源——intercept ≈ 1 表示通膨並非來自偏差 (族群分層、相關性、技術) 而是 polygenic 訊號；λ_GC 高即是預期。這也是現代大規模 GWAS 廣泛接受高 λ_GC 的依據。</span><span data-lang="en">LDSC (Bulik-Sullivan 2015) separates inflation sources — intercept ≈ 1 means inflation arises from polygenicity rather than bias (stratification, relatedness, technical). High λ_GC is expected and acceptable in large polygenic GWAS.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="genetic-disorders.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.13 遺傳疾病" data-en="Ch.13 Genetic Disorders">Ch.13 遺傳疾病</span></a>
+<a href="cytogenetics-structural.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.15 細胞遺傳" data-en="Ch.15 Cytogenetics">Ch.15 細胞遺傳</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.14 GWAS &amp; PRS</footer>
+<script src="i18n.js"></script>
+<script>
+// Manhattan simulator
+(function(){
+  const nSlider=document.getElementById('nSlider');
+  const kSlider=document.getElementById('kSlider');
+  const nVal=document.getElementById('nVal');
+  const kVal=document.getElementById('kVal');
+  const sigCount=document.getElementById('sigCount');
+  const powerStat=document.getElementById('powerStat');
+  let chart=null;
+  function fmt(n){return n.toLocaleString();}
+  function simulate(){
+    const N = +nSlider.value;
+    const K = +kSlider.value;
+    nVal.textContent=fmt(N);
+    kVal.textContent=K;
+    const M=1000;            // 模擬 1000 SNP for plot
+    const chrs=22;
+    const points=[];
+    const colors=[];
+    let sig=0;
+    // power approx for OR=1.1, MAF=0.2
+    const beta=Math.log(1.1);
+    const maf=0.2;
+    const se=1/Math.sqrt(2*N*maf*(1-maf));
+    const z = beta/se;
+    const power = 1 - 0.5*(1+erf((1.96 - z)/Math.SQRT2));
+    for(let i=0;i<M;i++){
+      const isTrue = i<K;
+      // null: -log10(p) ~ -log10(uniform); causal: shift up by power
+      let logp;
+      if(isTrue){
+        // simulate from non-central chi-sq using power
+        const draw = Math.random();
+        logp = draw<power ? 8 + Math.random()*6 : 1 + Math.random()*5;
+      } else {
+        const u = Math.random();
+        logp = -Math.log10(u);
+      }
+      if(logp>7.30103) sig++;
+      const chr = Math.floor(i/(M/chrs))+1;
+      points.push({x: i, y: logp});
+      colors.push(chr%2 ? '#7c2d4a' : '#d97706');
+    }
+    sigCount.textContent = (window.I18n&&window.I18n.get()==='zh'?'顯著位點 ':'Significant loci ')+sig;
+    powerStat.textContent= (window.I18n&&window.I18n.get()==='zh'?'單 SNP 檢定力 ':'Per-SNP power ')+(power*100).toFixed(1)+'%';
+    const ctx=document.getElementById('manhattan').getContext('2d');
+    if(chart) chart.destroy();
+    chart=new Chart(ctx,{
+      type:'scatter',
+      data:{datasets:[{
+        data:points, backgroundColor:colors, pointRadius:2
+      }]},
+      options:{
+        responsive:true, maintainAspectRatio:false,
+        plugins:{legend:{display:false}},
+        scales:{
+          x:{title:{display:true,text:'SNP index (22 chr)'}, ticks:{display:false}},
+          y:{title:{display:true,text:'-log10(p)'}, min:0, max:15,
+             grid:{color:(c)=>c.tick.value===7.30103?'#c0392b':'#ecdee4'}}
+        }
+      }
+    });
+  }
+  function erf(x){
+    // approximation
+    const a1=0.254829592,a2=-0.284496736,a3=1.421413741,a4=-1.453152027,a5=1.061405429,p=0.3275911;
+    const sign=x<0?-1:1; x=Math.abs(x);
+    const t=1/(1+p*x);
+    const y=1-(((((a5*t+a4)*t)+a3)*t+a2)*t+a1)*t*Math.exp(-x*x);
+    return sign*y;
+  }
+  nSlider.addEventListener('input', simulate);
+  kSlider.addEventListener('input', simulate);
+  document.addEventListener('langchange', simulate);
+  simulate();
+})();
+// quiz
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',function(){
+    const q = this.closest('.quiz-q');
+    q.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('correct','wrong'));
+    const fb = q.querySelector('.quiz-feedback');
+    if(this.dataset.correct){
+      this.classList.add('correct');
+      fb.classList.add('show','correct-fb');
+      fb.classList.remove('wrong-fb');
+    } else {
+      this.classList.add('wrong');
+      q.querySelector('.quiz-opt[data-correct]').classList.add('correct');
+      fb.classList.add('show','wrong-fb');
+      fb.classList.remove('correct-fb');
+    }
+  });
+});
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const tabs=b.closest('.code-tabs');
+    tabs.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+    tabs.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));
+  });
+});
+</script>
+</body></html>

@@ -1,0 +1,426 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.8 Gene Regulation — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html" class="active">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.8 / 18 · BLOCK B</div>
+<h1 data-zh="基因調控 (Gene Regulation)" data-en="Gene Regulation">基因調控 (Gene Regulation)</h1>
+<p class="subtitle" data-lang="zh">何時、何處、表現多少——operon、TF、enhancer、chromatin、iPSC 重編程、3D 染色質。</p>
+<p class="subtitle" data-lang="en">When, where, how much — operons, TFs, enhancers, chromatin, iPSC reprogramming, 3D chromatin.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="同一基因組，千百種細胞" data-en="One genome, many cell types">同一基因組，千百種細胞</h2>
+<div data-lang="zh">
+<p>人類所有體細胞攜帶<strong>相同的 ~3 Gbp 基因組</strong>，卻能在發育中分化成 400+ 種型態與功能各異的細胞。差異不在 DNA 序列，而在<strong>基因表現的時空模式</strong>——這就是基因調控的核心問題：在哪個時間、哪個細胞、表現哪個基因、表現多少。</p>
+<p>原核細胞透過<strong>operon</strong> 快速回應營養變化 (Jacob &amp; Monod 1961, Nobel 1965)；真核細胞額外擁有<strong>遠距 enhancer、染色質構象、組蛋白修飾、DNA 甲基化、3D TAD/loop、非編碼 RNA</strong> 等多層次機制。Yamanaka 2006 用 <strong>4 個轉錄因子</strong>把成纖維細胞重新編程為 iPSC，戲劇性地驗證了「分化只是調控狀態」的觀念。</p>
+</div>
+<div data-lang="en">
+<p>Every human somatic cell carries the same ~3 Gbp genome, yet differentiates into 400+ cell types. The difference lies not in DNA sequence but in the <strong>spatiotemporal pattern of gene expression</strong> — the core question of gene regulation: which gene, in which cell, at which time, at what level.</p>
+<p>Prokaryotes respond to nutrient shifts via <strong>operons</strong> (Jacob &amp; Monod 1961, Nobel 1965). Eukaryotes add <strong>long-range enhancers, chromatin conformation, histone modifications, DNA methylation, 3D TADs/loops, and non-coding RNAs</strong>. Yamanaka 2006 reprogrammed fibroblasts to iPSCs with only <strong>four transcription factors</strong> — dramatic proof that differentiation is a <em>regulatory state</em>.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>調控發生在多個層次——DNA accessibility (ATAC-seq) → TF binding (ChIP-seq) → 3D contact (Hi-C) → RNA polymerase activity (PRO-seq) → mRNA stability → 翻譯效率 (Ribo-seq)。同一基因可以「promoter 開、enhancer 閉、mRNA 不穩」，最後表現量仍低。整合多體學分析正是現代功能基因組學的主軸。</span>
+<span data-lang="en"><strong>Key insight:</strong> Regulation operates at many layers — DNA accessibility (ATAC-seq) → TF binding (ChIP-seq) → 3D contact (Hi-C) → polymerase activity (PRO-seq) → mRNA stability → translation efficiency (Ribo-seq). A gene can be "promoter-open, enhancer-closed, mRNA-unstable" with low net expression. Integrative multi-omics is the modern functional-genomics workhorse.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="原核 operon" data-en="PROKARYOTIC OPERONS">原核 operon</div>
+<h2 data-zh="一、lac operon 與 trp operon" data-en="I. lac and trp operons">一、lac operon 與 trp operon</h2>
+<div data-lang="zh">
+<p><strong>lac operon (Jacob &amp; Monod 1961)</strong>：<em>E. coli</em> 在乳糖存在時表達 β-galactosidase (lacZ)、permease (lacY)、transacetylase (lacA)。雙重控制：</p>
+<ul>
+<li><strong>負調控 (negative)</strong>：<em>lacI</em> 編碼 repressor，未與 lactose 結合時與 operator (lacO) 結合，阻礙 RNA Pol 通過。加入 <strong>allolactose</strong> (代謝中間物，實際 inducer，IPTG 為類似物) 後與 repressor 結合 → 構象改變 → 釋出 operator。</li>
+<li><strong>正調控 (positive)</strong>：葡萄糖耗盡時 cAMP 升高 → cAMP 與 <strong>CAP (CRP)</strong> 結合 → CAP-cAMP 在 promoter 上游招募 RNA Pol。</li>
+</ul>
+<p>四種營養條件下的表現邏輯：</p>
+<ul>
+<li>+ glucose, + lactose：低 cAMP、repressor 釋出 → 弱表達 (葡萄糖優先)；</li>
+<li>+ glucose, − lactose：repressor 結合 → 關閉；</li>
+<li>− glucose, + lactose：高 cAMP、repressor 釋出 → <strong>強表達</strong> ✓；</li>
+<li>− glucose, − lactose：repressor 結合 → 關閉。</li>
+</ul>
+<p><strong>trp operon</strong>：色胺酸生合成路徑，採<strong>衰減 (attenuation)</strong> 機制——trp 充足時，先導肽 (leader peptide) 翻譯快、產生終止子髮夾，提前終止；trp 不足時，核糖體停滯使 RNA 折出反終止子髮夾，繼續轉錄。</p>
+</div>
+<div data-lang="en">
+<p><strong>lac operon (Jacob &amp; Monod 1961)</strong>: <em>E. coli</em> expresses β-galactosidase (lacZ), permease (lacY), and transacetylase (lacA) when lactose is present. Two layers of control:</p>
+<ul>
+<li><strong>Negative</strong>: <em>lacI</em> encodes a repressor; without lactose, it binds operator (lacO) and blocks Pol. <strong>Allolactose</strong> (true inducer; IPTG is the analog) binds repressor, releasing operator.</li>
+<li><strong>Positive</strong>: glucose-limited → cAMP rises → cAMP binds <strong>CAP (CRP)</strong> → CAP-cAMP at upstream promoter recruits Pol.</li>
+</ul>
+<p>The four nutrient states:</p>
+<ul>
+<li>+ glucose, + lactose: low cAMP, repressor off → weak (glucose preferred);</li>
+<li>+ glucose, − lactose: repressor bound → OFF;</li>
+<li>− glucose, + lactose: high cAMP, repressor off → <strong>STRONG ✓</strong>;</li>
+<li>− glucose, − lactose: repressor bound → OFF.</li>
+</ul>
+<p><strong>trp operon</strong>: tryptophan biosynthesis, regulated by <strong>attenuation</strong> — when Trp is plentiful, the leader peptide translates fast and a terminator hairpin forms; when Trp is scarce, ribosomes stall, the RNA folds into an anti-terminator hairpin, and transcription continues.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="二、lac operon 切換器" data-en="II. lac operon toggle">二、lac operon 切換器</h2>
+<div data-lang="zh"><p>切換葡萄糖與乳糖的有無，模擬 lac operon 表達狀態：</p></div>
+<div data-lang="en"><p>Toggle glucose and lactose to see lac operon output:</p></div>
+<div class="interactive-panel">
+<div class="toggle-row">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="葡萄糖：" data-en="Glucose:">葡萄糖：</span></span>
+  <button class="toggle-btn toggle-btn-sm active" data-cond="glu" data-v="1"><span data-zh="有 (+)" data-en="Present (+)">有 (+)</span></button>
+  <button class="toggle-btn toggle-btn-sm" data-cond="glu" data-v="0"><span data-zh="無 (−)" data-en="Absent (−)">無 (−)</span></button>
+</div>
+<div class="toggle-row" style="margin-top:8px">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="乳糖：" data-en="Lactose:">乳糖：</span></span>
+  <button class="toggle-btn toggle-btn-sm" data-cond="lac" data-v="1"><span data-zh="有 (+)" data-en="Present (+)">有 (+)</span></button>
+  <button class="toggle-btn toggle-btn-sm active" data-cond="lac" data-v="0"><span data-zh="無 (−)" data-en="Absent (−)">無 (−)</span></button>
+</div>
+<div style="margin-top:18px;padding:16px;background:var(--c-surface-alt);border-radius:8px;font-family:var(--font-mono);font-size:.9rem">
+  <div><span data-zh="cAMP 濃度: " data-en="cAMP: ">cAMP 濃度: </span><span id="outCamp" style="color:var(--c-accent-dark);font-weight:600">—</span></div>
+  <div><span data-zh="LacI repressor: " data-en="LacI repressor: ">LacI repressor: </span><span id="outRep" style="color:var(--c-highlight)">—</span></div>
+  <div><span data-zh="CAP-cAMP @ promoter: " data-en="CAP-cAMP @ promoter: ">CAP-cAMP @ promoter: </span><span id="outCap" style="color:#0c8a5e">—</span></div>
+  <div style="margin-top:10px;font-size:1.05rem"><span data-zh="lacZ mRNA 表現: " data-en="lacZ mRNA expression: ">lacZ mRNA 表現: </span><span id="outExp" style="font-weight:700">—</span></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="真核 TF" data-en="EUKARYOTIC TF">真核 TF</div>
+<h2 data-zh="三、真核轉錄因子家族與結合域" data-en="III. Eukaryotic TFs and DNA-binding domains">三、真核轉錄因子家族與結合域</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🔲</div><h4 data-zh="Homeodomain (HD)" data-en="Homeodomain (HD)">Homeodomain (HD)</h4>
+<div data-lang="zh"><p>60 aa 三螺旋 helix-turn-helix；HOX 基因家族決定<strong>身體軸向發育</strong>，HOX cluster 在染色體上的<strong>5'→3' 順序</strong>對應身體前後位置 (collinearity)。</p></div>
+<div data-lang="en"><p>60-aa three-helix HTH; HOX-family TFs specify <strong>anterior-posterior axis</strong>; the chromosomal 5'→3' order of the HOX cluster matches body position (collinearity).</p></div>
+</div>
+<div class="card"><div class="card-icon">🪡</div><h4 data-zh="Zinc Finger (ZF)" data-en="Zinc Finger (ZF)">Zinc Finger (ZF)</h4>
+<div data-lang="zh"><p>C<sub>2</sub>H<sub>2</sub> ZF 為人類最大 TF 家族 (~750 個)；每個 ZF 認 3 bp，模組化串聯可工程化專一序列 (ZFN 編輯前驅)。代表：SP1、GATA、Krüppel、CTCF (11 ZF) 為染色質絕緣子。</p></div>
+<div data-lang="en"><p>C<sub>2</sub>H<sub>2</sub> ZFs form the largest human TF family (~750); each finger reads ~3 bp, modular tandem arrays target specific sequences (the basis of ZFNs). Examples: SP1, GATA, Krüppel, CTCF (11 ZFs) — the chromatin insulator.</p></div>
+</div>
+<div class="card"><div class="card-icon">🪢</div><h4 data-zh="bHLH" data-en="bHLH">bHLH</h4>
+<div data-lang="zh"><p>basic Helix-Loop-Helix；二聚體形式結合 E-box (CANNTG)。MyoD (肌肉)、bHLH MYC、bHLH-PAS HIF-1α (缺氧)。bHLH heterodimer (E2A + MyoD) 提供組合多樣性。</p></div>
+<div data-lang="en"><p>basic Helix-Loop-Helix; dimers bind E-box (CANNTG). MyoD (muscle), MYC, HIF-1α (hypoxia). Heterodimers (e.g., E2A + MyoD) yield combinatorial specificity.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧱</div><h4 data-zh="bZIP / Leucine Zipper" data-en="bZIP / Leucine Zipper">bZIP / Leucine Zipper</h4>
+<div data-lang="zh"><p>basic region + leucine zipper coiled-coil；二聚體結合 AP-1 site (TGAC/GTCA)。Fos-Jun (AP-1)、CREB (cAMP response)、C/EBP。</p></div>
+<div data-lang="en"><p>Basic region + leucine zipper coiled coil; dimers bind AP-1 site (TGAC/GTCA). Fos-Jun (AP-1), CREB (cAMP response), C/EBP.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="染色質" data-en="CHROMATIN">染色質</div>
+<h2 data-zh="四、組蛋白修飾與 3D 染色質" data-en="IV. Histone marks and 3D chromatin">四、組蛋白修飾與 3D 染色質</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="標記" data-en="Mark">標記</th><th data-zh="位置" data-en="Location">位置</th><th data-zh="意義" data-en="Meaning">意義</th><th data-zh="酵素 (writer/eraser)" data-en="Writer / Eraser">酵素</th></tr></thead>
+<tbody>
+<tr><td>H3K4me3</td><td data-zh="活性 promoter" data-en="Active promoter">活性 promoter</td><td data-zh="轉錄起始" data-en="Transcription initiation">轉錄起始</td><td>MLL/SET1 / KDM5</td></tr>
+<tr><td>H3K4me1</td><td>enhancer (primed)</td><td data-zh="預備或啟動的 enhancer" data-en="Primed/active enhancer">預備或啟動 enhancer</td><td>MLL3/4</td></tr>
+<tr><td>H3K27ac</td><td data-zh="活性 enhancer / promoter" data-en="Active enhancer / promoter">活性 enhancer/promoter</td><td data-zh="活躍" data-en="Active">活躍</td><td>p300/CBP / HDAC</td></tr>
+<tr><td>H3K27me3</td><td data-zh="發育基因 (polycomb)" data-en="Polycomb-repressed developmental">發育基因 (polycomb)</td><td data-zh="可逆抑制" data-en="Reversible repression">可逆抑制</td><td>PRC2 (EZH2) / KDM6 (UTX)</td></tr>
+<tr><td>H3K9me3</td><td data-zh="異染色質、轉位子" data-en="Heterochromatin, TEs">異染色質、轉位子</td><td data-zh="永久關閉" data-en="Constitutive silencing">永久關閉</td><td>SUV39H1 / KDM4</td></tr>
+<tr><td>H3K36me3</td><td data-zh="活性 gene body" data-en="Active gene body">活性 gene body</td><td data-zh="轉錄延伸 + DNA repair" data-en="Elongation + DNA repair">轉錄延伸</td><td>SETD2</td></tr>
+<tr><td>H2AK119ub</td><td>polycomb</td><td data-zh="抑制 (PRC1)" data-en="PRC1 repression">抑制</td><td>PRC1 (RING1A/B)</td></tr>
+</tbody></table>
+<div data-lang="zh">
+<p><strong>3D 染色質結構</strong>：Hi-C 揭示染色體分層組織——</p>
+<ul>
+<li><strong>A/B compartments</strong> (5-10 Mb)：A 為活性、B 為異染色質；</li>
+<li><strong>TAD (topologically associating domain)</strong> (~1 Mb)：Dixon &amp; Ren 2012；同 TAD 內 enhancer-promoter 互動高，跨 TAD 受限制；TAD 邊界由 CTCF + cohesin 形成；</li>
+<li><strong>Loop extrusion 模型</strong> (Sanborn 2015、Fudenberg-Mirny 2016)：cohesin 環擠出 DNA 直到撞上反向 CTCF。</li>
+</ul>
+<p>TAD 邊界破壞 → enhancer 與錯誤的 promoter 連接，是先天畸形與癌症的成因 (Lupiáñez 2015 Cell — 肢體畸形)。</p>
+</div>
+<div data-lang="en">
+<p><strong>3D chromatin organization</strong>: Hi-C reveals hierarchical layers —</p>
+<ul>
+<li><strong>A/B compartments</strong> (5-10 Mb): A active, B heterochromatic;</li>
+<li><strong>TADs</strong> (~1 Mb): Dixon &amp; Ren 2012; within-TAD enhancer-promoter contacts are high, cross-TAD restricted; boundaries are CTCF + cohesin;</li>
+<li><strong>Loop extrusion</strong> (Sanborn 2015; Fudenberg-Mirny 2016): cohesin extrudes DNA until it hits a convergent CTCF.</li>
+</ul>
+<p>TAD-boundary disruption rewires enhancers to wrong promoters, driving congenital limb malformations and cancer (Lupiáñez 2015 Cell).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="五、cis-regulatory 變異功能性判讀流程" data-en="V. Interpreting cis-regulatory variants">五、cis-regulatory 變異功能性判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="非編碼變異功能性判讀" data-en="Non-coding variant function flow">非編碼變異功能性判讀</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="變異位於 ENCODE cCRE 上 (PLS / pELS / dELS)？ → 是 → 繼續評估 TF motif。" data-en="Variant in an ENCODE cCRE (PLS / pELS / dELS)? → yes → check TF motifs.">變異位於 ENCODE cCRE 上 (PLS / pELS / dELS)？ → 評估 TF motif。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="破壞或產生 TF motif (JASPAR PWM)？ → 是 → 預測為 expression-altering。" data-en="Disrupts or creates a TF motif (JASPAR PWM)? → yes → predict expression-altering.">破壞 / 產生 TF motif (JASPAR PWM)？ → expression-altering。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="該 cCRE 在相關組織 ATAC-seq / H3K27ac 訊號強？ → 強支持。" data-en="cCRE has strong ATAC / H3K27ac in the relevant tissue? → strong support.">該 cCRE 在相關組織 ATAC / H3K27ac 強？ → 強支持。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="位於 GTEx eQTL fine-mapped credible set？ → 直接量化基因表現效應。" data-en="In a GTEx eQTL fine-mapped credible set? → directly quantifies expression effect.">位於 GTEx eQTL fine-mapped credible set？ → 量化效應。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="位於 CTCF site / TAD boundary？ → 可能影響 3D 接觸 (Hi-C 評估)。" data-en="At a CTCF site / TAD boundary? → may affect 3D contacts (assess by Hi-C).">位於 CTCF site / TAD boundary？ → 可能影響 3D 接觸。</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="實驗驗證：MPRA、STARR-seq、CRISPRi screening。" data-en="Experimental: MPRA, STARR-seq, CRISPRi screen.">實驗驗證：MPRA、STARR-seq、CRISPRi screen。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="iPSC &amp; cis-grammar" data-en="iPSC &amp; CIS-GRAMMAR">iPSC &amp; cis-grammar</div>
+<h2 data-zh="六、Yamanaka 重編程與 cis-regulatory grammar" data-en="VI. Yamanaka reprogramming and cis-regulatory grammar">六、Yamanaka 重編程與 cis-regulatory grammar</h2>
+<div data-lang="zh">
+<p><strong>iPSC reprogramming (Takahashi &amp; Yamanaka 2006 Cell)</strong>：將 4 個轉錄因子<strong>OCT4 (POU5F1)、SOX2、KLF4、c-MYC (OSKM)</strong> 以反轉錄病毒導入小鼠成纖維細胞，~0.01% 細胞重編程為類似胚胎幹細胞的 iPSC。2007 年人類細胞成功，2012 Nobel 醫學獎。</p>
+<p>四個因子的角色：</p>
+<ul>
+<li><strong>OCT4 + SOX2</strong>：開啟 pluripotency network (核心)；</li>
+<li><strong>KLF4</strong>：抑制分化基因、合作 OCT4-SOX2；</li>
+<li><strong>c-MYC</strong>：開啟代謝重編程 (加速)；本身是<strong>致癌基因</strong>，後續用 L-MYC 或小分子取代以降低風險。</li>
+</ul>
+<p><strong>cis-regulatory grammar (Andersson &amp; Sandelin 2020 Nature Rev Genet)</strong>：enhancer 並非「TF motif 的隨機聚集」，而是有<strong>語法</strong>：</p>
+<ul>
+<li><strong>Motif spacing</strong>：TF 之間距離決定能否協同；</li>
+<li><strong>Orientation / order</strong>：偶有強制方向 (例如 enhancer 內 SOX2-OCT4 複合 motif)；</li>
+<li><strong>Affinity tuning</strong>：低親和性 motif 通常具備發育精度，被選擇性保留；</li>
+<li><strong>Cooperative binding</strong>：pioneer TF (FOXA1、PU.1) 先開啟 chromatin，再讓 settler TF 入場。</li>
+</ul>
+<p><strong>ENCODE 3 cCRE 分類</strong> (Moore 2020)：<strong>PLS</strong> (promoter-like, H3K4me3 高)、<strong>pELS</strong> (proximal enhancer-like &lt;2kb)、<strong>dELS</strong> (distal &gt;2kb)、<strong>CTCF-only</strong> (絕緣子)、<strong>DNase-H3K4me3 / DNase-only</strong>。</p>
+</div>
+<div data-lang="en">
+<p><strong>iPSC reprogramming (Takahashi &amp; Yamanaka 2006 Cell)</strong>: four TFs — <strong>OCT4 (POU5F1), SOX2, KLF4, c-MYC (OSKM)</strong> — delivered by retrovirus to mouse fibroblasts converted ~0.01% to pluripotent iPSCs. Human iPSCs followed in 2007; 2012 Nobel Prize.</p>
+<p>Roles of the four factors:</p>
+<ul>
+<li><strong>OCT4 + SOX2</strong>: core pluripotency network;</li>
+<li><strong>KLF4</strong>: suppresses differentiation, cooperates with OCT4-SOX2;</li>
+<li><strong>c-MYC</strong>: metabolic accelerator; itself an <strong>oncogene</strong>; later replaced by L-MYC or small molecules to lower tumor risk.</li>
+</ul>
+<p><strong>Cis-regulatory grammar (Andersson &amp; Sandelin 2020)</strong>: enhancers are not random TF-motif clusters; they exhibit <strong>syntax</strong> —</p>
+<ul>
+<li><strong>Motif spacing</strong>: distance determines cooperativity;</li>
+<li><strong>Orientation / order</strong>: occasionally enforced (e.g., the composite SOX2-OCT4 motif);</li>
+<li><strong>Affinity tuning</strong>: low-affinity motifs often encode developmental precision and are conserved;</li>
+<li><strong>Cooperative binding</strong>: pioneer TFs (FOXA1, PU.1) first open chromatin, settlers follow.</li>
+</ul>
+<p><strong>ENCODE 3 cCRE classes</strong>: <strong>PLS, pELS, dELS, CTCF-only, DNase-H3K4me3 / DNase-only</strong>.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="七、原核 vs 真核基因調控" data-en="VII. Pro- vs Eukaryotic regulation">七、原核 vs 真核基因調控</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="特徵" data-en="Feature">特徵</th><th data-zh="原核 (E. coli)" data-en="Prokaryote">原核 (E. coli)</th><th data-zh="真核 (人類)" data-en="Eukaryote">真核 (人類)</th></tr></thead>
+<tbody>
+<tr><td data-zh="基因組織" data-en="Gene organization">基因組織</td><td>operon (polycistronic)</td><td>monocistronic, scattered</td></tr>
+<tr><td data-zh="調控元件距離" data-en="Regulatory element distance">調控元件距離</td><td><span data-zh="緊鄰 (operator -10 ~ +1)" data-en="Adjacent (operator -10 to +1)">緊鄰 (operator)</span></td><td><span data-zh="可遠達 1 Mb (enhancer)" data-en="Up to 1 Mb (enhancer)">最遠達 1 Mb (enhancer)</span></td></tr>
+<tr><td data-zh="染色質" data-en="Chromatin">染色質</td><td><span data-zh="無核小體 (nucleoid)" data-en="No nucleosomes (nucleoid)">無核小體</span></td><td><span data-zh="核小體 + 組蛋白修飾" data-en="Nucleosomes + histone marks">核小體 + 修飾</span></td></tr>
+<tr><td data-zh="DNA 甲基化" data-en="DNA methylation">DNA 甲基化</td><td>N6-methyladenine (regulatory)</td><td>5mC (CpG, mostly repressive)</td></tr>
+<tr><td data-zh="TF 數量" data-en="# of TFs">TF 數量</td><td>~200-300</td><td>~1,600 (Lambert 2018)</td></tr>
+<tr><td data-zh="3D 染色質" data-en="3D chromatin">3D 染色質</td><td><span data-zh="少 (環狀)" data-en="Minimal (circular)">少 (環狀)</span></td><td>TAD, A/B compartment, loop</td></tr>
+<tr><td data-zh="非編碼 RNA 調控" data-en="ncRNA regulation">非編碼 RNA 調控</td><td>sRNA (Hfq)</td><td>miRNA, lncRNA, eRNA, circRNA</td></tr>
+<tr><td data-zh="可逆性" data-en="Reversibility">可逆性</td><td><span data-zh="秒到分鐘" data-en="Seconds to minutes">秒到分鐘</span></td><td><span data-zh="分鐘到代代 (epigenetic)" data-en="Minutes to generations (epigenetic)">分鐘到代代</span></td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="八、ChIP-seq / ATAC-seq / Hi-C 處理" data-en="VIII. ChIP-seq / ATAC-seq / Hi-C">八、ChIP-seq / ATAC-seq / Hi-C 處理</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># Annotate enhancer / ATAC peaks with ChIPseeker</span>
+<span class="kw">library</span>(ChIPseeker)
+<span class="kw">library</span>(TxDb.Hsapiens.UCSC.hg38.knownGene)
+<span class="kw">library</span>(org.Hs.eg.db)
+<span class="kw">library</span>(GenomicRanges)
+
+peaks &lt;- <span class="kw">readPeakFile</span>(<span class="str">"K562_H3K27ac_peaks.narrowPeak"</span>)
+txdb &lt;- TxDb.Hsapiens.UCSC.hg38.knownGene
+
+ann &lt;- <span class="kw">annotatePeak</span>(peaks, TxDb=txdb,
+                   tssRegion=<span class="kw">c</span>(-<span class="num">2000</span>, <span class="num">500</span>),
+                   level=<span class="str">"gene"</span>, annoDb=<span class="str">"org.Hs.eg.db"</span>)
+<span class="kw">plotAnnoPie</span>(ann)                <span class="comment"># promoter / intron / distal</span>
+
+<span class="comment"># Overlap with ENCODE cCRE (BED loaded as GRanges)</span>
+ccre &lt;- <span class="kw">import.bed</span>(<span class="str">"ENCODE_cCRE_hg38.bed"</span>)
+hits &lt;- <span class="kw">findOverlaps</span>(peaks, ccre)
+peaks$cCRE &lt;- <span class="kw">NA</span>; peaks$cCRE[<span class="kw">queryHits</span>(hits)] &lt;- ccre$name[<span class="kw">subjectHits</span>(hits)]
+<span class="kw">table</span>(peaks$cCRE)
+
+<span class="comment"># Motif enrichment (JASPAR + monaLisa)</span>
+<span class="kw">library</span>(monaLisa); <span class="kw">library</span>(JASPAR2024)
+pwms &lt;- <span class="kw">getMatrixSet</span>(JASPAR2024(), <span class="kw">list</span>(species=<span class="str">"Homo sapiens"</span>, collection=<span class="str">"CORE"</span>))
+mlse &lt;- <span class="kw">calcBinnedMotifEnrR</span>(seqs=peaks, pwmL=pwms)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># pyranges + cooler — peak overlap and Hi-C TAD insulation</span>
+<span class="kw">import</span> pyranges <span class="kw">as</span> pr
+<span class="kw">import</span> cooler, numpy <span class="kw">as</span> np
+
+<span class="comment"># Load ATAC peaks and enhancer set, intersect</span>
+atac = pr.read_bed(<span class="str">"K562_ATAC_peaks.bed"</span>)
+enh  = pr.read_bed(<span class="str">"ENCODE_dELS_hg38.bed"</span>)
+shared = atac.intersect(enh)
+<span class="func">print</span>(<span class="str">f"ATAC peaks overlapping distal enhancers: {len(shared)}"</span>)
+
+<span class="comment"># Hi-C contact matrix from .mcool</span>
+c = cooler.Cooler(<span class="str">"K562.mcool::resolutions/25000"</span>)
+mat = c.matrix(balance=<span class="kw">True</span>).fetch(<span class="str">"chr1:50,000,000-55,000,000"</span>)
+<span class="func">print</span>(<span class="str">"contact map shape:"</span>, mat.shape)
+
+<span class="comment"># Insulation score (rolling diamond around the diagonal)</span>
+<span class="kw">def</span> insulation(mat, w=<span class="num">10</span>):
+    n = mat.shape[<span class="num">0</span>]
+    out = np.full(n, np.nan)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(w, n-w):
+        out[i] = np.nanmean(mat[i-w:i, i:i+w])
+    <span class="kw">return</span> np.log2(out / np.nanmedian(out))
+
+ins = insulation(mat)
+boundaries = np.where(ins &lt; -<span class="num">0.5</span>)[<span class="num">0</span>]
+<span class="func">print</span>(<span class="str">f"{len(boundaries)} candidate TAD boundaries"</span>)
+
+<span class="comment"># Motif scan with FIMO/MOODS (pwmtools or genomepy)</span>
+<span class="kw">from</span> moods <span class="kw">import</span> tools <span class="kw">as</span> mt
+<span class="comment"># scan peaks for SOX2 and OCT4 composite motif</span>
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="九、常見誤解" data-en="IX. Common pitfalls">九、常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：enhancer = promoter，只是名字不同" data-en="Myth 1: Enhancer = promoter, just renamed">迷思 1：enhancer 等於 promoter</span></h4>
+<div data-lang="zh"><p>兩者染色質印記不同 (promoter H3K4me3↑、enhancer H3K4me1↑)。enhancer 可遠端、雙向轉錄 eRNA，且需透過 3D 接觸到 promoter。Andersson &amp; Sandelin 2020 提出兩者實為「一條連續譜」而非絕對二分。</p></div>
+<div data-lang="en"><p>They have distinct histone marks (promoter H3K4me3↑, enhancer H3K4me1↑). Enhancers are distal, bidirectionally transcribe eRNAs, and must loop to the promoter via 3D contact. Andersson &amp; Sandelin (2020) argue they form a <em>continuum</em>, not a strict dichotomy.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：DNA 甲基化永遠抑制" data-en="Myth 2: DNA methylation is always repressive">迷思 2：DNA 甲基化永遠抑制</span></h4>
+<div data-lang="zh"><p>大方向是 promoter CpG island 甲基化 → 抑制；但 <strong>gene body</strong> 高甲基化反而與<strong>活性表現</strong>相關 (有助 splicing fidelity)。詳見 Ch.16。</p></div>
+<div data-lang="en"><p>Promoter CpG-island methylation represses, but <strong>gene-body</strong> methylation correlates with <strong>active</strong> expression (promotes splicing fidelity). Detailed in Ch.16.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：TAD 邊界永遠不動" data-en="Myth 3: TAD boundaries are static">迷思 3：TAD 邊界永遠不動</span></h4>
+<div data-lang="zh"><p>TAD 在不同細胞型態間大致保守 (~75%)，但 enhancer-promoter 環在發育過程中動態重組。CTCF site 突變、cohesin (NIPBL) 缺失皆可重塑 3D。</p></div>
+<div data-lang="en"><p>~75% of TAD boundaries are conserved across cell types, but enhancer-promoter loops are highly dynamic during development. CTCF-site mutations or cohesin (NIPBL) loss reshape 3D organization.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：ChIP-seq peak = 功能性結合" data-en="Myth 4: ChIP-seq peak = functional binding">迷思 4：ChIP-seq peak = 功能性</span></h4>
+<div data-lang="zh"><p>peak 僅表示「TF 物理結合」，不代表該結合<strong>調控基因</strong>。功能性需 MPRA / CRISPRi 驗證。ChIP-seq peak 中往往多數為「passive」結合，特別是 hyper-ChIPable regions。</p></div>
+<div data-lang="en"><p>A peak only means "TF physically bound" — not that it <strong>regulates the gene</strong>. Functional impact needs MPRA / CRISPRi validation. Many ChIP-seq peaks are passive (hyper-ChIPable regions).</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 在 lactose+ 與 glucose+ 同時存在時，lac operon 表達狀況為？" data-en="Q1. With lactose+ and glucose+, the lac operon is?">Q1. lactose+ 與 glucose+ 同時存在時，lac operon 表達狀況為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="完全關閉，因 repressor 強結合" data-en="Fully OFF — repressor still bound">完全關閉，因 repressor 結合</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="低度表達，因 cAMP 低、CAP 無法活化" data-en="Low expression — cAMP low, CAP cannot activate">低度表達，因 cAMP 低</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="與 lactose+ glucose− 相同強表達" data-en="Same strong expression as lactose+ glucose−">強表達</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="完全無 mRNA" data-en="No mRNA at all">完全無 mRNA</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">lactose 透過 allolactose 解除 LacI 抑制 (允許轉錄)，但 glucose 抑制 cAMP 合成 → CAP-cAMP 不能活化 promoter → 基礎弱表達 (catabolite repression)。葡萄糖耗盡後 cAMP 上升才能達到強表達。</span><span data-lang="en">Lactose (via allolactose) lifts LacI repression, but glucose suppresses cAMP — CAP-cAMP cannot activate the promoter, yielding only basal expression (catabolite repression). Only after glucose is exhausted does cAMP rise and full induction occur.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. H3K27me3 標記由哪個複合體沉積？" data-en="Q2. H3K27me3 is deposited by which complex?">Q2. H3K27me3 標記由哪個複合體沉積？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>MLL/SET1</span></div>
+<div class="quiz-opt"><span>B.</span><span>p300/CBP</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span>PRC2 (EZH2)</span></div>
+<div class="quiz-opt"><span>D.</span><span>SUV39H1</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">PRC2 (含催化次單元 EZH2) 沉積 H3K27me3，標記發育基因為「可逆抑制」狀態，可被 PRC1 (RING1) 進一步穩定 (H2AK119ub)。EZH2 突變與淋巴瘤、藥物 tazemetostat 相關。</span><span data-lang="en">PRC2 (catalytic EZH2) writes H3K27me3, marking developmental genes for reversible repression; PRC1 (RING1) stabilizes via H2AK119ub. EZH2 mutations drive lymphomas — tazemetostat targets it.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. Yamanaka 四因子中，哪一個本身是致癌基因？" data-en="Q3. Which Yamanaka factor is itself an oncogene?">Q3. Yamanaka 四因子中，哪一個本身是致癌基因？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>OCT4</span></div>
+<div class="quiz-opt"><span>B.</span><span>SOX2</span></div>
+<div class="quiz-opt"><span>C.</span><span>KLF4</span></div>
+<div class="quiz-opt" data-correct="1"><span>D.</span><span>c-MYC</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">c-MYC 為 bHLH-LZ 轉錄因子，控制細胞增殖與代謝；過度表現是 Burkitt lymphoma、神經母細胞瘤等的驅動者。臨床 iPSC 改用 L-MYC 或小分子 (Valproic acid、Forskolin) 取代以降低致癌風險。</span><span data-lang="en">c-MYC is a bHLH-LZ TF driving proliferation and metabolism; overexpression drives Burkitt lymphoma and neuroblastoma. Clinical iPSC protocols replace it with L-MYC or small molecules (valproic acid, forskolin) to reduce tumor risk.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="mutation-dna-repair.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.7 突變與 DNA 修復" data-en="Ch.7 Mutation &amp; DNA Repair">Ch.7 突變與 DNA 修復</span></a>
+<a href="population-genetics.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.9 族群遺傳學 (BLOCK C)" data-en="Ch.9 Population Genetics (BLOCK C)">Ch.9 族群遺傳學 (BLOCK C)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.8 Gene Regulation</footer>
+<script src="i18n.js"></script>
+<script>
+(function(){const bar=document.getElementById('progressBar');if(!bar)return;window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(window.scrollY/h*100)+'%';});})();
+// lac operon interactive
+(function(){
+  let glu=1, lac=0;
+  const oCamp=document.getElementById('outCamp');
+  const oRep=document.getElementById('outRep');
+  const oCap=document.getElementById('outCap');
+  const oExp=document.getElementById('outExp');
+  function render(){
+    const L=window.I18n?window.I18n.get():'en';
+    const camp = glu? 'LOW' : 'HIGH';
+    const rep  = lac? (L==='zh'?'釋出 (released)':'released') : (L==='zh'?'結合 (bound)':'bound');
+    const cap  = glu? (L==='zh'?'未結合':'not bound') : (L==='zh'?'結合活化':'bound, active');
+    let exp,color;
+    if(lac && !glu){exp=(L==='zh'?'★★★ 強表達':'★★★ STRONG'); color='#0c8a5e';}
+    else if(lac && glu){exp=(L==='zh'?'★ 弱表達 (catabolite repression)':'★ low (catabolite repression)'); color='var(--c-highlight)';}
+    else {exp=(L==='zh'?'— 關閉':'— OFF'); color='var(--c-danger)';}
+    oCamp.textContent=camp;
+    oRep.textContent=rep;
+    oCap.textContent=cap;
+    oExp.textContent=exp;
+    oExp.style.color=color;
+  }
+  document.querySelectorAll('.toggle-btn[data-cond]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const c=b.dataset.cond; const v=+b.dataset.v;
+      document.querySelectorAll(`.toggle-btn[data-cond="${c}"]`).forEach(x=>x.classList.toggle('active', x===b));
+      if(c==='glu') glu=v; else lac=v;
+      render();
+    });
+  });
+  document.addEventListener('langchange',render);
+  render();
+})();
+(function(){
+  document.querySelectorAll('.code-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=b.dataset.tab; const p=b.closest('.code-tabs');
+      p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+      p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+    });
+  });
+  document.querySelectorAll('.quiz-q').forEach(q=>{
+    const opts=q.querySelectorAll('.quiz-opt'); const fb=q.querySelector('.quiz-feedback');
+    opts.forEach(o=>{o.addEventListener('click',()=>{
+      opts.forEach(x=>x.classList.remove('correct','wrong'));
+      const c=o.dataset.correct==='1'; o.classList.add(c?'correct':'wrong');
+      if(fb){fb.classList.add('show',c?'correct-fb':'wrong-fb');}
+    });});
+  });
+})();
+</script>
+</body></html>

@@ -1,0 +1,301 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.15 Cytogenetics &amp; Structural Variation — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html" class="active">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.15 / 18 · BLOCK D</div>
+<h1 data-zh="細胞遺傳與結構變異 (Cytogenetics &amp; Structural Variation)" data-en="Cytogenetics &amp; Structural Variation">細胞遺傳與結構變異 (Cytogenetics &amp; Structural Variation)</h1>
+<p class="subtitle" data-lang="zh">從 G-banding 核型到 long-read SV 與 HPRC pangenome——chromosomal microarray、CNV、translocation、inversion。</p>
+<p class="subtitle" data-lang="en">From G-banded karyotypes to long-read SV and HPRC pangenome — chromosomal microarray, CNV, translocations, inversions.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從顯微鏡到長讀長——半世紀的解析度躍進" data-en="From microscope to long reads — half a century of resolution gains">從顯微鏡到長讀長——半世紀的解析度躍進</h2>
+<div data-lang="zh">
+<p><strong>細胞遺傳學 (cytogenetics)</strong> 起源於 1956 年 Tjio &amp; Levan 確認人類染色體數為 46 (而非過去認為的 48)。1960-70 年代 G-banding、Q-banding 等帶型技術讓臨床能識別 5-10 Mb 等級的染色體異常 (Caspersson 1970)。2010 年 Miller 等人 (<em>AJHG</em>) 將染色體微陣列 (CMA) 訂為發育遲緩/先天異常的<strong>第一線檢測</strong>，解析度提升至 ~100 kb。</p>
+<p>進入 NGS 時代，<strong>結構變異 (Structural Variation, SV)</strong>——包括缺失、重複、倒位、易位、CNV——成為基因組研究的最大「黑暗物質」。短讀長 NGS 在 50 bp-10 kb 的 SV 偵測上有先天限制；2022-2025 長讀長 (PacBio HiFi, ONT) + <strong>HPRC pangenome</strong> (Liao 2023 <em>Nature</em>) 與 <strong>T2T-CHM13</strong> (Nurk 2022 <em>Science</em>) 終於打破這個瓶頸。</p>
+</div>
+<div data-lang="en">
+<p><strong>Cytogenetics</strong> began in 1956 with Tjio &amp; Levan's confirmation that humans have 46 chromosomes (not 48). The 1960s-70s introduction of G-/Q-banding enabled clinical recognition of 5-10 Mb chromosomal abnormalities (Caspersson 1970). In 2010, Miller et al. (<em>AJHG</em>) established chromosomal microarray (CMA) as the <strong>first-line test</strong> for developmental delay and congenital anomalies, with ~100 kb resolution.</p>
+<p>In the NGS era, <strong>Structural Variation (SV)</strong> — deletions, duplications, inversions, translocations, CNV — became genome science's "dark matter." Short-read NGS struggles in the 50 bp-10 kb range. 2022-2025 long-read sequencing (PacBio HiFi, ONT) plus the <strong>HPRC pangenome</strong> (Liao 2023 <em>Nature</em>) and <strong>T2T-CHM13</strong> (Nurk 2022 <em>Science</em>) finally crack this bottleneck.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>沒有任何一種測序方法能完美偵測所有大小的變異。短讀長 (Illumina) 強於 SNV/小 indel；長讀長 (PacBio/ONT) 強於 50 bp-100 kb SV；光學圖譜 (Bionano) 強於 100 kb-Mb 級結構；CMA 仍為 Mb 級 CNV 經濟解法。臨床上常需<strong>多模態整合</strong>。</span>
+<span data-lang="en"><strong>Key insight:</strong> No single platform optimally detects all variant sizes. Short reads excel at SNVs/small indels; long reads at 50 bp-100 kb SVs; optical mapping (Bionano) at 100 kb-Mb structures; CMA remains an economical Mb-level CNV solution. Clinical practice frequently uses <strong>multi-modal integration</strong>.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="古典技術" data-en="CLASSIC METHODS">古典技術</div>
+<h2 data-zh="一、G-banding、FISH 與 ISCN 命名" data-en="I. G-banding, FISH and ISCN nomenclature">一、G-banding、FISH 與 ISCN 命名</h2>
+<div data-lang="zh">
+<p><strong>G-banding (Giemsa)</strong>：胰蛋白酶處理後 Giemsa 染色，AT-rich 區深染、GC-rich 區淺染——產生每條染色體獨特的條紋圖案，~5 Mb 解析度。其他帶型：Q-banding (奎諾克林螢光)、R-banding (反向)、C-banding (中心粒異染色質)。</p>
+<p><strong>FISH (Fluorescence In Situ Hybridization)</strong>：螢光標記的 DNA 探針雜交到中期或間期染色體，三類用途：(1) <strong>中心粒探針 (centromeric)</strong> 計算染色體拷貝；(2) <strong>位點特異 (locus-specific)</strong> 偵測微缺失 (如 22q11.2 DiGeorge)；(3) <strong>全染色體塗色 (chromosome paint)</strong> 偵測複雜易位。</p>
+<p><strong>ISCN 標準命名 (2024 update)</strong>：</p>
+<ul>
+<li><code>46,XY</code> = 正常男性；<code>47,XX,+21</code> = 唐氏症女性。</li>
+<li><code>46,XY,t(9;22)(q34;q11.2)</code> = 男性，第 9 與 22 號染色體於 9q34 與 22q11.2 處易位 (BCR-ABL，慢性骨髓性白血病)。</li>
+<li><code>46,XX,del(5)(p15.2)</code> = 5p 短臂缺失 (Cri-du-chat 症候群)。</li>
+<li><code>arr[GRCh38] 22q11.21(18636749_21800471)x1</code> = CMA 報告 22q11.2 ~3 Mb 缺失。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>G-banding (Giemsa)</strong>: trypsin pretreatment + Giemsa stain; AT-rich regions dark, GC-rich light — yielding chromosome-specific patterns at ~5 Mb resolution. Variants: Q-banding (quinacrine fluorescence), R-banding (reverse), C-banding (centromeric heterochromatin).</p>
+<p><strong>FISH</strong>: fluorescently labeled DNA probes hybridized to metaphase/interphase chromosomes — used for (1) <strong>centromeric probes</strong> to count copies, (2) <strong>locus-specific</strong> microdeletions (e.g., 22q11.2 DiGeorge), (3) <strong>chromosome painting</strong> for complex translocations.</p>
+<p><strong>ISCN nomenclature (2024 update)</strong>:</p>
+<ul>
+<li><code>46,XY</code> = normal male; <code>47,XX,+21</code> = female with Down syndrome.</li>
+<li><code>46,XY,t(9;22)(q34;q11.2)</code> = male with translocation between 9q34 and 22q11.2 (BCR-ABL, CML).</li>
+<li><code>46,XX,del(5)(p15.2)</code> = 5p deletion (Cri-du-chat).</li>
+<li><code>arr[GRCh38] 22q11.21(18636749_21800471)x1</code> = CMA reporting a 22q11.2 ~3 Mb deletion.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="SV 類型" data-en="SV TYPES">SV 類型</div>
+<h2 data-zh="二、結構變異 (SV) 的五大類型" data-en="II. Five major SV types">二、結構變異 (SV) 的五大類型</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">➖</div><h4 data-zh="缺失 (Deletion)" data-en="Deletion">缺失 (Deletion)</h4>
+<div data-lang="zh"><p>染色體區段遺失，可大可小。例：1p36 deletion syndrome、22q11.2 deletion (DiGeorge/VCFS)、5p- (Cri-du-chat)、15q11-13 (Prader-Willi 父系)。常導致<strong>單倍劑量不足 (haploinsufficiency)</strong>。</p></div>
+<div data-lang="en"><p>Loss of chromosomal segment, varying size. Examples: 1p36 deletion, 22q11.2 deletion (DiGeorge/VCFS), 5p- (Cri-du-chat), 15q11-13 (paternal Prader-Willi). Often causes <strong>haploinsufficiency</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">➕</div><h4 data-zh="重複 (Duplication / CNV gain)" data-en="Duplication / CNV gain">重複 (Duplication / CNV gain)</h4>
+<div data-lang="zh"><p>區段拷貝增加。例：CMT1A (PMP22 串聯重複導致 Charcot-Marie-Tooth 1A)、17q21.31 dup、染色體三倍體 (trisomy 21, 18, 13)。CNV 可由 NAHR (非等位同源重組) 在低拷貝重複 LCR 區產生。</p></div>
+<div data-lang="en"><p>Gain of segment copies. Examples: CMT1A (PMP22 duplication causing Charcot-Marie-Tooth 1A), 17q21.31 dup, whole-chromosome trisomies (21, 18, 13). CNVs often arise via NAHR at low-copy repeats (LCRs).</p></div>
+</div>
+<div class="card"><div class="card-icon">🔄</div><h4 data-zh="倒位 (Inversion)" data-en="Inversion">倒位 (Inversion)</h4>
+<div data-lang="zh"><p>區段方向逆轉。<strong>Paracentric</strong> (不含中心粒) vs <strong>pericentric</strong> (含中心粒)。本人通常無症狀，但配子常因減數分裂橋斷裂而流產或致畸。<strong>8p23、17q21.31 H1/H2 倒位</strong>是已知高頻多態。</p></div>
+<div data-lang="en"><p>Reversed orientation. <strong>Paracentric</strong> (excludes centromere) vs <strong>pericentric</strong> (includes centromere). Carriers usually asymptomatic but produce unbalanced gametes via meiotic bridge — leading to miscarriage or anomalies. <strong>8p23 and 17q21.31 H1/H2 inversions</strong> are common polymorphisms.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔀</div><h4 data-zh="易位 (Translocation)" data-en="Translocation">易位 (Translocation)</h4>
+<div data-lang="zh"><p><strong>相互易位 (reciprocal)</strong>：兩條非同源染色體交換片段 [t(9;22) Philadelphia 染色體]。<strong>Robertsonian</strong>：兩近端著絲粒染色體 (13, 14, 15, 21, 22) 於短臂融合成一條，最常見為 rob(13;14) 與 rob(14;21)——後者是少數 (約 5%) 唐氏症的家族性原因。</p></div>
+<div data-lang="en"><p><strong>Reciprocal</strong>: exchange between two non-homologous chromosomes [t(9;22) Philadelphia chromosome]. <strong>Robertsonian</strong>: fusion of two acrocentric chromosomes (13, 14, 15, 21, 22) at short arms — rob(13;14) and rob(14;21) most common; the latter underlies the ~5% of Down syndrome cases that are inherited.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="經典核型異常" data-en="CLASSIC ANEUPLOIDY">經典核型異常</div>
+<h2 data-zh="三、6 個臨床經典染色體異常" data-en="III. Six classic clinical chromosomal disorders">三、6 個臨床經典染色體異常</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="疾病" data-en="Disease">疾病</th><th data-zh="核型" data-en="Karyotype">核型</th><th data-zh="盛行率" data-en="Prevalence">盛行率</th><th data-zh="關鍵特徵" data-en="Hallmark">關鍵特徵</th></tr></thead>
+<tbody>
+<tr><td>Down <span data-zh="唐氏症" data-en="Down syndrome">唐氏症</span></td><td>47,XX/XY,+21</td><td>1/700</td><td data-zh="智能障礙、心臟缺損、面部特徵；母齡風險" data-en="Intellectual disability, CHD, facial features; maternal-age risk">智障、心臟缺損</td></tr>
+<tr><td>Edwards</td><td>47,+18</td><td>1/5,000</td><td data-zh="多器官畸形，多數 &lt; 1 歲" data-en="Multi-organ malformations, mostly &lt; 1 year">多器官畸形</td></tr>
+<tr><td>Patau</td><td>47,+13</td><td>1/16,000</td><td data-zh="唇顎裂、心臟缺損、多指" data-en="Cleft lip/palate, CHD, polydactyly">唇顎裂、多指</td></tr>
+<tr><td>Turner</td><td>45,X (or mosaic)</td><td data-zh="1/2,500 女嬰" data-en="1/2,500 live female births">1/2,500 女嬰</td><td data-zh="身材矮小、卵巢功能不全、頸蹼" data-en="Short stature, ovarian insufficiency, webbed neck">矮小、卵巢不全</td></tr>
+<tr><td>Klinefelter</td><td>47,XXY</td><td data-zh="1/650 男嬰" data-en="1/650 live male births">1/650 男嬰</td><td data-zh="身高高、男性乳房、不孕" data-en="Tall stature, gynecomastia, infertility">高個、不孕</td></tr>
+<tr><td>BCR-ABL CML</td><td>t(9;22)(q34;q11.2) <span data-zh="體細胞" data-en="somatic">體細胞</span></td><td data-zh="慢性骨髓性白血病" data-en="CML">CML</td><td data-zh="融合 kinase；Imatinib (STI571) 標靶治療" data-en="Fusion kinase; targeted Imatinib (STI571)">融合激酶；標靶 Imatinib</td></tr>
+<tr><td>DiGeorge / VCFS</td><td>46,XY, del(22)(q11.2)</td><td>1/4,000</td><td data-zh="先天心臟缺損、胸腺/副甲狀腺發育不全、特殊面容" data-en="CHD, thymic/parathyroid hypoplasia, facial features">心臟缺損、胸腺發育不全</td></tr>
+<tr><td>Williams</td><td>46,XX, del(7)(q11.23)</td><td>1/7,500</td><td data-zh="主動脈瓣狹窄、「精靈面容」、社交開朗" data-en="Supravalvular aortic stenosis, 'elfin' face, hypersocial">主動脈狹窄、精靈面容</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、SV 偵測工具選擇流程" data-en="IV. SV detection tool selection">四、SV 偵測工具選擇流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="依資料類型 + SV 大小選工具" data-en="Tool choice by data type + SV size">依資料類型 + SV 大小選工具</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="短讀長 Illumina + 大缺失/重複 (&gt;1 kb)？→ Manta、DELLY、LUMPY、GRIDSS (整合 split-read + paired-end + assembly)。" data-en="Short-read Illumina + larger del/dup (&gt;1 kb)? → Manta, DELLY, LUMPY, GRIDSS (split-read + paired-end + assembly).">短讀長 + &gt;1 kb SV → Manta / DELLY / GRIDSS</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="短讀長 + CNV (read depth-based)？→ CNVkit、cn.MOPS、XHMM；可由 WES 推 CNV。" data-en="Short-read + CNV (depth-based)? → CNVkit, cn.MOPS, XHMM (works on WES too).">短讀長 + CNV → CNVkit / cn.MOPS</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="長讀長 PacBio HiFi？→ PBSV、Sniffles2、cuteSV；50 bp-100 kb SV 最敏感。" data-en="Long-read PacBio HiFi? → PBSV, Sniffles2, cuteSV — most sensitive at 50 bp-100 kb.">長讀長 HiFi → PBSV / Sniffles2 / cuteSV</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="長讀長 ONT (R10)？→ Sniffles2、cuteSV、SVDSS；ONT 在大 SV 與 repeat 區尤其有優勢。" data-en="Long-read ONT (R10)? → Sniffles2, cuteSV, SVDSS — ONT shines in large SVs and repeats.">長讀長 ONT → Sniffles2 / cuteSV</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="Mb 級 CNV、染色體層級易位？→ CMA / karyotype / optical mapping (Bionano)。" data-en="Mb-scale CNV, chromosomal translocations? → CMA / karyotype / optical mapping (Bionano).">Mb 級 → CMA / karyotype / Bionano</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="基準/比較？→ Truvari (Goss 2022) 比對 SV VCF；GIAB SV benchmark v1.0 (Wagner 2022) 作真值。" data-en="Benchmark/comparison? → Truvari (Goss 2022) for SV VCF comparison; GIAB SV benchmark v1.0 (Wagner 2022) as truth set.">SV 評估 → Truvari + GIAB benchmark</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="平台比較" data-en="PLATFORM COMPARISON">平台比較</div>
+<h2 data-zh="五、平台解析度與適用 SV 範圍" data-en="V. Platform resolution and SV ranges">五、平台解析度與適用 SV 範圍</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="平台" data-en="Platform">平台</th><th data-zh="解析度" data-en="Resolution">解析度</th><th data-zh="最佳 SV 範圍" data-en="Best SV range">最佳 SV 範圍</th><th data-zh="成本/樣本" data-en="Cost/sample">成本/樣本</th><th data-zh="盲區" data-en="Blind spots">盲區</th></tr></thead>
+<tbody>
+<tr><td>G-banding</td><td>~5-10 Mb</td><td data-zh="非整倍體、Mb 易位/缺失" data-en="Aneuploidy, Mb translocations/deletions">非整倍體、Mb 易位</td><td>~$100</td><td data-zh="次 Mb 變異" data-en="Sub-Mb variants">次 Mb 變異</td></tr>
+<tr><td>FISH</td><td>~100-200 kb</td><td data-zh="已知微缺失/特定融合 (BCR-ABL)" data-en="Known microdel / specific fusions">特定微缺失/融合</td><td>~$200-500</td><td data-zh="未知位置變異" data-en="Variants at unknown loci">未知位置</td></tr>
+<tr><td>CMA (SNP array)</td><td>~100 kb</td><td>CNV gain/loss; ROH</td><td>~$300-500</td><td data-zh="平衡易位/倒位" data-en="Balanced translocations/inversions">平衡易位/倒位</td></tr>
+<tr><td data-zh="短讀長 WGS" data-en="Short-read WGS">短讀長 WGS</td><td>1 bp (SNV)</td><td>SNV/indel &lt; 50 bp; 部分大 SV</td><td>$400-800</td><td data-zh="50 bp-1 kb SV、重複區" data-en="50 bp-1 kb SVs, repeat regions">50 bp-1 kb、重複區</td></tr>
+<tr><td data-zh="長讀長 WGS (HiFi/ONT)" data-en="Long-read WGS (HiFi/ONT)">長讀長 WGS</td><td>1 bp + structure</td><td>50 bp - 100 kb SV、phasing</td><td>$1,000-2,000</td><td data-zh="cost ↑、需高 GC% 區小心" data-en="Cost ↑; GC-rich regions need care">成本較高</td></tr>
+<tr><td data-zh="光學圖譜 (Bionano)" data-en="Optical mapping (Bionano)">光學圖譜</td><td>~500 bp</td><td>100 kb - Mb SV、平衡易位</td><td>~$1,500</td><td data-zh="無法定序、低於 ~1 kb 不敏感" data-en="No sequence; insensitive below ~1 kb">無序列、&lt;1 kb 不敏感</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="參考基因組躍進" data-en="REFERENCE LEAP">參考基因組躍進</div>
+<h2 data-zh="六、T2T-CHM13 與 HPRC pangenome (2022-2025)" data-en="VI. T2T-CHM13 and HPRC pangenome (2022-2025)">六、T2T-CHM13 與 HPRC pangenome (2022-2025)</h2>
+<div data-lang="zh">
+<p><strong>T2T-CHM13 (Nurk 2022 <em>Science</em>)</strong>：第一個真正「端到端」(telomere-to-telomere) 的人類參考基因組，補上 GRCh38 缺失的 ~200 Mb，新增 ~2,000 個基因——尤其在中心粒、rDNA、Y 染色體區域。許多過去「mappability 為零」的區域 (e.g., 染色體 5q 衛星 DNA、Y 異染色質) 終於可以做變異呼叫。</p>
+<p><strong>HPRC pangenome (Liao 2023 <em>Nature</em>)</strong>：Human Pangenome Reference Consortium 發布的 47 個體 (94 雙倍型) 多元組裝，建構成圖形化參考 (graph genome)。相比 GRCh38 額外納入 ~119 Mb 真染色質序列與 ~1,115 個基因重複；對非歐裔族群尤其重要——HPRC 涵蓋 5 大族群祖源。HGSVC (Logsdon 2020 <em>Nat Rev Genet</em>)、1019 人 ONT/HiFi 計畫進一步擴大覆蓋。</p>
+<p><strong>實務意義：</strong>(1) SV calling 從「以線性 GRCh38 為唯一真值」轉為「在 graph 上做 alignment 與 calling」；工具 vg、PanGenie、Giraffe (Sirén 2021) 是新標準。(2) 跨族群偏差減少：歐裔變異呼叫率提升 ~10%，非洲族群提升 30%+。</p>
+</div>
+<div data-lang="en">
+<p><strong>T2T-CHM13 (Nurk 2022 <em>Science</em>)</strong>: the first truly telomere-to-telomere human reference, adding ~200 Mb missing from GRCh38 and ~2,000 new genes — especially in centromeres, rDNA, and the Y chromosome. Many previously zero-mappability regions (e.g., chromosome 5q satellite, Y heterochromatin) are now callable.</p>
+<p><strong>HPRC pangenome (Liao 2023 <em>Nature</em>)</strong>: the Human Pangenome Reference Consortium released 47 individuals (94 haplotypes) assembled into a graph genome. Relative to GRCh38, it adds ~119 Mb of euchromatic sequence and ~1,115 gene duplications. Critical for non-European populations — HPRC spans 5 ancestries. HGSVC (Logsdon 2020 <em>Nat Rev Genet</em>) and the 1019-sample ONT/HiFi project extend coverage further.</p>
+<p><strong>Practical impact:</strong> (1) SV calling shifts from "linear GRCh38 as sole truth" to "graph alignment + calling" — vg, PanGenie, Giraffe (Sirén 2021) are the new standards. (2) Cross-ancestry bias decreases: European variant-calling rates improve ~10%, African populations +30% or more.</p>
+</div>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>常見錯誤：</strong>不要以為換到 T2T 或 HPRC 就「免費」改善——舊有 GWAS Catalog 與 ClinVar 變異坐標仍以 GRCh37/38 為主，需用 LiftOver / CrossMap 跨座標。生產級 pipelines (GATK, DeepVariant) 至 2025 仍以 GRCh38 + decoy 為預設，HPRC 圖譜工作流仍在快速演進。</span>
+<span data-lang="en"><strong>Common error:</strong> Migrating to T2T or HPRC is not free — existing GWAS Catalog and ClinVar coordinates remain on GRCh37/38; use LiftOver/CrossMap to translate. As of 2025, production pipelines (GATK, DeepVariant) still default to GRCh38 + decoys; pangenome graph workflows are evolving rapidly.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="七、用 R 與 Python 視覺化 CNV / 處理 SV VCF" data-en="VII. CNV visualization &amp; SV VCF in R/Python">七、用 R 與 Python 視覺化 CNV / 處理 SV VCF</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># karyoploteR: 在核型背景上繪製 CNV</span>
+<span class="kw">library</span>(karyoploteR)
+<span class="kw">library</span>(GenomicRanges)
+cnv &lt;- <span class="kw">GRanges</span>(seqnames=<span class="kw">c</span>(<span class="str">"chr22"</span>,<span class="str">"chr7"</span>),
+               ranges=<span class="kw">IRanges</span>(start=<span class="kw">c</span>(<span class="num">18636749</span>, <span class="num">73000000</span>),
+                              end  =<span class="kw">c</span>(<span class="num">21800471</span>, <span class="num">75000000</span>)),
+               type=<span class="kw">c</span>(<span class="str">"del"</span>, <span class="str">"del"</span>),
+               disease=<span class="kw">c</span>(<span class="str">"DiGeorge"</span>, <span class="str">"Williams"</span>))
+kp &lt;- <span class="kw">plotKaryotype</span>(genome=<span class="str">"hg38"</span>, chromosomes=<span class="kw">c</span>(<span class="str">"chr7"</span>,<span class="str">"chr22"</span>))
+<span class="kw">kpPlotRegions</span>(kp, data=cnv, col=<span class="str">"#7c2d4a"</span>)
+<span class="kw">kpAddLabels</span>(kp, labels=cnv$disease, data.panel=<span class="num">1</span>)
+
+<span class="comment"># ChIPpeakAnno: 註解 SV 附近基因</span>
+<span class="kw">library</span>(ChIPpeakAnno)
+<span class="kw">library</span>(TxDb.Hsapiens.UCSC.hg38.knownGene)
+txdb &lt;- TxDb.Hsapiens.UCSC.hg38.knownGene
+anno &lt;- <span class="kw">annotatePeakInBatch</span>(cnv, AnnotationData=<span class="kw">genes</span>(txdb))
+<span class="kw">head</span>(<span class="kw">as.data.frame</span>(anno))
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># pysam + cyvcf2: 讀 SV VCF (Sniffles2 / PBSV 輸出)</span>
+<span class="kw">from</span> cyvcf2 <span class="kw">import</span> VCF
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+records = []
+<span class="kw">for</span> v <span class="kw">in</span> VCF(<span class="str">"sniffles.sv.vcf.gz"</span>):
+    records.append({
+        <span class="str">"chrom"</span>: v.CHROM, <span class="str">"start"</span>: v.start, <span class="str">"end"</span>: v.INFO.get(<span class="str">"END"</span>, v.start),
+        <span class="str">"svtype"</span>: v.INFO.get(<span class="str">"SVTYPE"</span>),
+        <span class="str">"svlen"</span>: v.INFO.get(<span class="str">"SVLEN"</span>),
+        <span class="str">"support"</span>: v.INFO.get(<span class="str">"SUPPORT"</span>)
+    })
+df = pd.DataFrame(records)
+<span class="func">print</span>(df[<span class="str">"svtype"</span>].value_counts())
+
+<span class="comment"># 與 GIAB SV truth-set 比較 (Truvari CLI)</span>
+<span class="comment"># truvari bench -b giab_sv_v1.0.vcf.gz -c sniffles.sv.vcf.gz \</span>
+<span class="comment">#               -f GRCh38.fa -o truvari_out --pctsim 0 --refdist 500</span>
+
+<span class="comment"># 簡單 CNV depth-based caller (CNVkit 風格)</span>
+<span class="kw">import</span> pysam, numpy <span class="kw">as</span> np
+bam = pysam.AlignmentFile(<span class="str">"sample.bam"</span>, <span class="str">"rb"</span>)
+window = <span class="num">10000</span>
+depths = []
+<span class="kw">for</span> pileup <span class="kw">in</span> bam.pileup(<span class="str">"chr22"</span>, <span class="num">18000000</span>, <span class="num">22000000</span>, truncate=<span class="kw">True</span>, step=window):
+    depths.append(pileup.nsegments)
+depths = np.array(depths) / np.median(depths)
+<span class="comment"># depths &lt; 0.5 → likely deletion; &gt; 1.5 → duplication</span>
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. Robertsonian 易位最常涉及哪些染色體？" data-en="Q1. Robertsonian translocations most commonly involve which chromosomes?">Q1. Robertsonian 易位最常涉及哪些染色體？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="所有染色體機率相同" data-en="All chromosomes equally">所有染色體機率相同</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="近端著絲粒 (acrocentric) 13, 14, 15, 21, 22" data-en="Acrocentric chromosomes 13, 14, 15, 21, 22">近端著絲粒 13, 14, 15, 21, 22</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="性染色體 X, Y" data-en="Sex chromosomes X, Y">性染色體 X, Y</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="第 1 號染色體最大者" data-en="The largest chromosome 1">第 1 號 (最大)</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Robertsonian 易位需要兩條近端著絲粒染色體於短臂融合——人類僅有 5 條 acrocentric (13, 14, 15, 21, 22)。rob(13;14) 最常見 (1/1300)，rob(14;21) 是少數家族性唐氏症的原因。</span><span data-lang="en">Robertsonian translocations require fusion of two acrocentric chromosomes' short arms — humans have just 5 acrocentrics (13, 14, 15, 21, 22). rob(13;14) is most common (1/1,300); rob(14;21) causes the small fraction of familial Down syndrome.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. HPRC 2023 pangenome 相對於 GRCh38 帶來什麼主要進展？" data-en="Q2. What does the HPRC 2023 pangenome bring over GRCh38?">Q2. HPRC 2023 pangenome 相對於 GRCh38 帶來什麼主要進展？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="僅修正 SNP 錯誤" data-en="Just corrects SNP errors">僅修正 SNP 錯誤</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="多元族群 47 雙倍型 + 新增 ~119 Mb 真染色質序列" data-en="Multi-ancestry 47 diploids + ~119 Mb additional euchromatin">47 雙倍型 + 新增 ~119 Mb euchromatin</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="刪除所有舊版資料" data-en="Discards all old data">刪除舊版資料</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="只涵蓋歐裔" data-en="European-only">只涵蓋歐裔</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Liao 2023 Nature: HPRC v1 涵蓋 47 個體 (94 雙倍型) 跨 5 大族群，graph 形式新增 ~119 Mb 真染色質序列、~1,115 個基因重複。對非歐裔變異呼叫率提升 30%+。GRCh38 仍是大多生產 pipelines 預設參考。</span><span data-lang="en">Liao 2023 Nature: HPRC v1 covers 47 individuals (94 haplotypes) across 5 major ancestries; the graph adds ~119 Mb of euchromatin and ~1,115 gene duplications. Non-European variant call rates improve 30%+. GRCh38 remains the default in most production pipelines.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 偵測 50 bp - 1 kb 大小的 indel/SV 最敏感的方法是？" data-en="Q3. The most sensitive method for 50 bp - 1 kb indels/SVs is?">Q3. 偵測 50 bp - 1 kb 大小的 indel/SV 最敏感的方法是？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="G-banding 核型" data-en="G-banded karyotype">G-banding</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="FISH" data-en="FISH">FISH</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="CMA / SNP array" data-en="CMA / SNP array">CMA / SNP array</span></div>
+<div class="quiz-opt" data-correct="1"><span>D.</span><span data-zh="長讀長定序 + Sniffles2 或 PBSV" data-en="Long-read sequencing + Sniffles2 or PBSV">長讀長 + Sniffles2 或 PBSV</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">50 bp - 1 kb 區間是短讀長 Illumina (read length ~150 bp) 的「死亡之谷」——split read 與 paired-end 訊號不足。長讀長 (PacBio HiFi 15-20 kb, ONT 10-100 kb) 可單分子跨越 SV，配合 Sniffles2/PBSV/cuteSV 在此區間靈敏度 &gt; 95%。</span><span data-lang="en">The 50 bp - 1 kb range is short-read Illumina's "death valley" — split-read and paired-end signals are insufficient at ~150 bp read length. Long reads (PacBio HiFi 15-20 kb, ONT 10-100 kb) span SVs in a single molecule, and Sniffles2/PBSV/cuteSV achieve &gt;95% sensitivity in this range.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="gwas-prs.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.14 GWAS / PRS" data-en="Ch.14 GWAS / PRS">Ch.14 GWAS / PRS</span></a>
+<a href="epigenetics-inheritance.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.16 表觀遺傳" data-en="Ch.16 Epigenetics">Ch.16 表觀遺傳</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.15 Cytogenetics &amp; Structural Variation</footer>
+<script src="i18n.js"></script>
+<script>
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',function(){
+    const q = this.closest('.quiz-q');
+    q.querySelectorAll('.quiz-opt').forEach(x=>x.classList.remove('correct','wrong'));
+    const fb = q.querySelector('.quiz-feedback');
+    if(this.dataset.correct){
+      this.classList.add('correct');
+      fb.classList.add('show','correct-fb');
+      fb.classList.remove('wrong-fb');
+    } else {
+      this.classList.add('wrong');
+      q.querySelector('.quiz-opt[data-correct]').classList.add('correct');
+      fb.classList.add('show','wrong-fb');
+      fb.classList.remove('correct-fb');
+    }
+  });
+});
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement;
+  const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const tabs=b.closest('.code-tabs');
+    tabs.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+    tabs.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===b.dataset.tab));
+  });
+});
+</script>
+</body></html>

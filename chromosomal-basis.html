@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.3 Chromosomal Basis — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html" class="active">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.3 / 18 · BLOCK A</div>
+<h1 data-zh="染色體基礎 (Chromosomal Basis)" data-en="Chromosomal Basis of Inheritance">染色體基礎 (Chromosomal Basis)</h1>
+<p class="subtitle" data-lang="zh">連結孟德爾因子與物理染色體——有絲分裂、減數分裂、Boveri-Sutton 染色體理論、性別決定機制。</p>
+<p class="subtitle" data-lang="en">Linking Mendel's factors to physical chromosomes — mitosis, meiosis, Boveri-Sutton theory, sex determination mechanisms.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從「因子」到「染色體」的歷史橋樑" data-en="From 'factors' to 'chromosomes' — the historical bridge">從「因子」到「染色體」的歷史橋樑</h2>
+<div data-lang="zh">
+<p>孟德爾在 1866 年提出「遺傳因子」時，並不知道這些因子<strong>住在哪裡</strong>。直到 1902–1903 年，<strong>Theodor Boveri</strong> (海膽胚胎異常染色體研究) 與 <strong>Walter Sutton</strong> (蝗蟲精母細胞減數分裂觀察) 各自獨立指出：染色體在配子形成時的<strong>分離與重組</strong>行為，正好對應孟德爾的兩大定律——這就是<strong>染色體遺傳理論 (Boveri-Sutton chromosome theory)</strong>。</p>
+<p>1956 年 Tjio &amp; Levan 確認人類體細胞染色體數為 <strong>46 (23 對)</strong>，而非長期以為的 48。同年 Ford &amp; Hamerton 確認性染色體為 XX (女) / XY (男)。1959 年發現 Down 症為 21 三體 (Lejeune)、Klinefelter 為 47,XXY、Turner 為 45,X——細胞遺傳學從此成為臨床診斷的核心工具。</p>
+</div>
+<div data-lang="en">
+<p>When Mendel proposed hereditary "factors" in 1866, he had no idea <strong>where</strong> they lived. In 1902–1903, <strong>Theodor Boveri</strong> (sea-urchin embryos with abnormal chromosomes) and <strong>Walter Sutton</strong> (grasshopper spermatocyte meiosis) independently realized that chromosome <strong>segregation and reassortment</strong> in gametogenesis precisely mirror Mendel's two laws — the <strong>Boveri-Sutton chromosome theory of inheritance</strong>.</p>
+<p>In 1956, Tjio &amp; Levan confirmed the human somatic chromosome count as <strong>46 (23 pairs)</strong> — not 48 as had long been assumed. Ford &amp; Hamerton confirmed XX/XY the same year. By 1959, Lejeune identified Down syndrome as trisomy 21; Klinefelter as 47,XXY; Turner as 45,X. Cytogenetics has been a clinical mainstay ever since.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>孟德爾的「分離律」對應減數分裂 I 同源染色體分離；「獨立分配律」對應不同對染色體在 metaphase I 隨機排列。物理機制與機率模型完美對齊——這是 20 世紀生物學最美的整合之一。</span>
+<span data-lang="en"><strong>Key insight:</strong> Mendel's segregation law corresponds to homolog separation in meiosis I; independent assortment to random metaphase-I alignment of non-homologous pairs. The physical mechanism and probability model fit perfectly — one of 20th-century biology's most elegant integrations.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心概念" data-en="CORE CONCEPTS">核心概念</div>
+<h2 data-zh="一、染色體的結構與分類" data-en="I. Chromosome structure and classification">一、染色體的結構與分類</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🔬</div><h4 data-zh="基本構造" data-en="Basic anatomy">基本構造</h4>
+<div data-lang="zh"><p><strong>著絲點 (centromere)</strong>：紡錘絲附著處，分長臂 (q) 與短臂 (p)。<strong>端粒 (telomere)</strong>：保護兩端 (TTAGGG 重複)。<strong>banding pattern</strong>：Giemsa 染色出深淺帶，用於識別 (G-banding 解析度 ~5 Mb)。</p></div>
+<div data-lang="en"><p><strong>Centromere</strong>: spindle attachment, dividing the chromosome into long (q) and short (p) arms. <strong>Telomere</strong>: protects ends (TTAGGG repeat). <strong>Banding</strong>: Giemsa staining produces light/dark bands for identification (G-banding resolution ~5 Mb).</p></div>
+</div>
+<div class="card"><div class="card-icon">📏</div><h4 data-zh="形態分類" data-en="Morphology types">依著絲點位置分類</h4>
+<div data-lang="zh"><p><strong>Metacentric</strong> (中位)：p ≈ q (Chr 1, 3)。<strong>Submetacentric</strong> (亞中位)：p &lt; q (大多數)。<strong>Acrocentric</strong> (近端位)：短臂極小、含 rRNA 基因 (Chr 13, 14, 15, 21, 22 — Robertsonian translocation 高風險)。<strong>Telocentric</strong>：人類無，小鼠有。</p></div>
+<div data-lang="en"><p><strong>Metacentric</strong>: p ≈ q (Chr 1, 3). <strong>Submetacentric</strong>: p &lt; q (most). <strong>Acrocentric</strong>: tiny p containing rRNA genes (Chr 13, 14, 15, 21, 22 — high Robertsonian translocation risk). <strong>Telocentric</strong>: absent in humans, present in mouse.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧑‍🤝‍🧑</div><h4 data-zh="人類核型" data-en="Human karyotype">人類核型</h4>
+<div data-lang="zh"><p>體細胞 <strong>46 條 = 22 對體染色體 + XX/XY 性染色體</strong>。表記為 46,XX (女) 或 46,XY (男)。配子 <strong>23 條 (n)</strong>。Tjio &amp; Levan (1956) 才確認此數——前 30 年文獻誤認為 48。</p></div>
+<div data-lang="en"><p>Somatic cells have <strong>46 chromosomes = 22 autosome pairs + XX/XY</strong>. Notation: 46,XX (female) or 46,XY (male). Gametes are <strong>23 (n)</strong>. Tjio &amp; Levan (1956) finally established the correct number — prior literature said 48 for 30 years.</p></div>
+</div>
+<div class="card"><div class="card-icon">📐</div><h4 data-zh="座標表記法" data-en="Locus notation">基因座標表記</h4>
+<div data-lang="zh"><p>例如 SRY 位於 <strong>Yp11.2</strong>：Y 染色體、短臂 (p)、區段 1、帶 1、次帶 2。距離 centromere 越遠數字越大。BRCA1: 17q21.31；CFTR: 7q31.2。</p></div>
+<div data-lang="en"><p>e.g., SRY at <strong>Yp11.2</strong>: Y chromosome, p (short) arm, region 1, band 1, sub-band 2. Numbers increase away from the centromere. BRCA1: 17q21.31; CFTR: 7q31.2.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="細胞分裂" data-en="CELL DIVISION">細胞分裂</div>
+<h2 data-zh="二、有絲分裂 vs 減數分裂" data-en="II. Mitosis vs Meiosis">二、有絲分裂 vs 減數分裂</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="特徵" data-en="Feature">特徵</th><th data-zh="有絲分裂 (Mitosis)" data-en="Mitosis">有絲分裂</th><th data-zh="減數分裂 (Meiosis)" data-en="Meiosis">減數分裂</th></tr></thead>
+<tbody>
+<tr><td data-zh="目的" data-en="Purpose">目的</td><td data-zh="生長、修復 (體細胞)" data-en="Growth, repair (somatic)">生長、修復</td><td data-zh="配子產生 (生殖細胞)" data-en="Gamete production (germline)">配子產生</td></tr>
+<tr><td data-zh="細胞數" data-en="Divisions">分裂次數</td><td>1</td><td>2 (I + II)</td></tr>
+<tr><td data-zh="染色體變化" data-en="Chromosome change">染色體變化</td><td>2n → 2n</td><td>2n → n (haploid)</td></tr>
+<tr><td data-zh="子細胞數" data-en="Daughter cells">子細胞數</td><td>2</td><td>4</td></tr>
+<tr><td data-zh="遺傳變異" data-en="Genetic variation">遺傳變異</td><td data-zh="無 (除非突變)" data-en="None (barring mutation)">無</td><td data-zh="高 (重組 + 獨立分配)" data-en="High (recombination + independent assortment)">高</td></tr>
+<tr><td data-zh="同源染色體配對" data-en="Homolog pairing">同源染色體配對</td><td data-zh="否" data-en="No">否</td><td data-zh="是 (prophase I, synapsis)" data-en="Yes (prophase I, synapsis)">是 (prophase I)</td></tr>
+<tr><td data-zh="重組 (crossing over)" data-en="Crossing over">crossing over</td><td data-zh="否 (姊妹染色分體交換除外)" data-en="No (sister-chromatid exchange aside)">否</td><td data-zh="是 (pachytene)" data-en="Yes (pachytene)">是 (pachytene)</td></tr>
+<tr><td data-zh="anaphase I 分離" data-en="Anaphase I">anaphase I 分離</td><td>—</td><td data-zh="同源染色體分離" data-en="Homologs separate">同源染色體分離</td></tr>
+<tr><td data-zh="anaphase II 分離" data-en="Anaphase II">anaphase II 分離</td><td data-zh="姊妹染色分體" data-en="Sister chromatids">姊妹染色分體</td><td data-zh="姊妹染色分體" data-en="Sister chromatids">姊妹染色分體</td></tr>
+</tbody></table>
+
+<h3 data-zh="2-1 有絲分裂五期 + interphase" data-en="2-1 Mitosis five phases + interphase">2-1 有絲分裂五期</h3>
+<div class="card-grid cols-3">
+<div class="card"><h4>Interphase</h4><div data-lang="zh"><p><strong>G1</strong> (生長) → <strong>S</strong> (DNA 複製，2n→2n 但每染色體變 2 條 chromatid) → <strong>G2</strong> (檢核準備)。</p></div><div data-lang="en"><p><strong>G1</strong> (growth) → <strong>S</strong> (DNA replication; each chromosome now 2 sister chromatids) → <strong>G2</strong> (checkpoint).</p></div></div>
+<div class="card"><h4>Prophase</h4><div data-lang="zh"><p>染色體濃縮、核膜解體、紡錘絲形成、中心體分至兩極。</p></div><div data-lang="en"><p>Chromosomes condense, nuclear envelope breaks down, spindle forms, centrosomes migrate to poles.</p></div></div>
+<div class="card"><h4>Metaphase</h4><div data-lang="zh"><p>染色體排於赤道板，紡錘絲附著於 kinetochore (動粒)。SAC (spindle assembly checkpoint) 把關。</p></div><div data-lang="en"><p>Chromosomes align at the metaphase plate; spindle fibers attach at kinetochores. SAC (spindle assembly checkpoint) gatekeeps.</p></div></div>
+<div class="card"><h4>Anaphase</h4><div data-lang="zh"><p>Separase 切斷 cohesin → 姊妹染色分體分離至兩極。</p></div><div data-lang="en"><p>Separase cleaves cohesin → sister chromatids separate to opposite poles.</p></div></div>
+<div class="card"><h4>Telophase</h4><div data-lang="zh"><p>核膜重組、染色體鬆散、紡錘絲解體。</p></div><div data-lang="en"><p>Nuclear envelopes re-form, chromosomes decondense, spindle disassembles.</p></div></div>
+<div class="card"><h4>Cytokinesis</h4><div data-lang="zh"><p>細胞質分裂 (動物：actin 收縮環；植物：cell plate)。產生 2 個 2n 子細胞。</p></div><div data-lang="en"><p>Cytoplasm splits (animal: actin contractile ring; plant: cell plate). Yields two 2n daughter cells.</p></div></div>
+</div>
+
+<h3 data-zh="2-2 減數分裂 I (還原分裂)" data-en="2-2 Meiosis I (reductional)">2-2 減數分裂 I (還原分裂)</h3>
+<div data-lang="zh"><p><strong>Prophase I</strong> 含 5 個次階段：<em>leptotene</em> (染色體出現) → <em>zygotene</em> (synapsis 開始) → <em>pachytene</em> (synaptonemal complex 完成，<strong>crossing over 發生</strong>) → <em>diplotene</em> (chiasmata 可見) → <em>diakinesis</em>。Metaphase I 同源染色體成對排於赤道；Anaphase I 同源染色體<strong>分離</strong> (但姊妹分體仍相連)；產生 2 個 n 細胞 (每染色體仍含 2 chromatid)。</p></div>
+<div data-lang="en"><p><strong>Prophase I</strong> has five sub-stages: <em>leptotene</em> (chromosomes appear) → <em>zygotene</em> (synapsis begins) → <em>pachytene</em> (synaptonemal complex complete, <strong>crossing over occurs</strong>) → <em>diplotene</em> (chiasmata visible) → <em>diakinesis</em>. Metaphase I aligns paired homologs; Anaphase I <strong>separates homologs</strong> (sisters still attached); yields two n cells with two chromatids each.</p></div>
+
+<h3 data-zh="2-3 減數分裂 II (等位分裂)" data-en="2-3 Meiosis II (equational)">2-3 減數分裂 II</h3>
+<div data-lang="zh"><p>類似有絲分裂：anaphase II <strong>姊妹染色分體分離</strong>。產生 <strong>4 個 n 配子</strong>，每個染色體變回單 chromatid。雄性 → 4 個精子；雌性 → 1 個卵子 + 3 個極體 (極體丟失大部分細胞質)。</p></div>
+<div data-lang="en"><p>Similar to mitosis: anaphase II <strong>separates sister chromatids</strong>. Yields <strong>4 haploid gametes</strong>. In males → 4 sperm; in females → 1 egg + 3 polar bodies (which discard most cytoplasm).</p></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="三、減數分裂配子模擬 (2n = 4)" data-en="III. Meiosis gamete simulator (2n = 4)">三、減數分裂配子模擬 (2n = 4)</h2>
+<div data-lang="zh"><p>假設一個生物 2n = 4 (兩對同源染色體 A/a 與 B/b)。獨立分配律預測 4 種配子 (AB, Ab, aB, ab) 各佔 25%。點按鈕重複模擬 100 次配子形成，看看 χ² 是否偏離期望。</p></div>
+<div data-lang="en"><p>Assume an organism with 2n = 4 (two homolog pairs A/a, B/b). Independent assortment predicts 4 gamete types at 25% each. Click to simulate 100 gametes and check the χ² deviation from expectation.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row">
+  <button class="toggle-btn active" id="meioGo"><span data-zh="模擬 100 配子" data-en="Simulate 100 gametes">模擬 100 配子</span></button>
+  <button class="toggle-btn" id="meioReset"><span data-zh="重設" data-en="Reset">重設</span></button>
+</div>
+<div style="max-width:560px;margin:1rem auto;"><canvas id="meioChart" height="220"></canvas></div>
+<div class="sim-stats">
+  <span class="sim-stat info" id="meioChi">—</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="性別決定" data-en="SEX DETERMINATION">性別決定</div>
+<h2 data-zh="四、性別決定系統" data-en="IV. Sex determination systems">四、性別決定系統</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="系統" data-en="System">系統</th><th data-zh="異配性別" data-en="Heterogametic">異配性別</th><th data-zh="同配性別" data-en="Homogametic">同配性別</th><th data-zh="關鍵基因 / 機制" data-en="Key gene / mechanism">關鍵基因 / 機制</th><th data-zh="代表物種" data-en="Examples">代表物種</th></tr></thead>
+<tbody>
+<tr><td>XY</td><td data-zh="♂ (XY)" data-en="♂ (XY)">♂ (XY)</td><td data-zh="♀ (XX)" data-en="♀ (XX)">♀ (XX)</td><td><strong>SRY</strong> (Yp11.2, 1990)</td><td data-zh="哺乳類、果蠅 (機制不同)" data-en="Mammals, Drosophila (different mechanism)">哺乳類、果蠅</td></tr>
+<tr><td>ZW</td><td data-zh="♀ (ZW)" data-en="♀ (ZW)">♀ (ZW)</td><td data-zh="♂ (ZZ)" data-en="♂ (ZZ)">♂ (ZZ)</td><td>DMRT1 (Z dosage)</td><td data-zh="鳥類、蛇、蝴蝶" data-en="Birds, snakes, butterflies">鳥類、蛇、蝴蝶</td></tr>
+<tr><td>X0</td><td data-zh="♂ (X0)" data-en="♂ (X0)">♂ (X0)</td><td data-zh="♀ (XX)" data-en="♀ (XX)">♀ (XX)</td><td data-zh="X 染色體數 / 體染色體比" data-en="X:A ratio">X:A ratio</td><td data-zh="蝗蟲、線蟲" data-en="Grasshoppers, C. elegans">蝗蟲、線蟲</td></tr>
+<tr><td data-zh="溫度決定 (TSD)" data-en="TSD">溫度決定</td><td>—</td><td>—</td><td data-zh="孵蛋溫度 (CYP19A1 等)" data-en="Incubation temp (CYP19A1, etc.)">孵蛋溫度</td><td data-zh="多數爬蟲、部分魚" data-en="Many reptiles, some fish">爬蟲、部分魚</td></tr>
+<tr><td data-zh="單倍二倍 (haplodiploidy)" data-en="Haplodiploidy">單倍二倍</td><td>—</td><td>—</td><td data-zh="♂ = n (未受精)、♀ = 2n" data-en="♂ = n (unfertilized), ♀ = 2n">♂ = n、♀ = 2n</td><td data-zh="蜜蜂、螞蟻" data-en="Honeybees, ants">蜜蜂、螞蟻</td></tr>
+</tbody></table>
+<div class="callout note"><span class="callout-icon">📌</span><div>
+<span data-lang="zh"><strong>SRY 故事：</strong>1990 年 Sinclair 等人從一名 XX 男性的 X 染色體上找到一段來自 Y 的 35 kb 區域，鎖定到 <em>SRY</em>。它編碼 testis-determining factor，下游啟動 SOX9 → 睪丸發育。SRY 缺失或突變 → XY 女性 (Swyer syndrome)；SRY 易位到 X → XX 男性 (de la Chapelle syndrome)。詳見 Ch.16 X 染色體失活。</span>
+<span data-lang="en"><strong>The SRY story:</strong> In 1990, Sinclair et al. found a 35-kb Y-derived region on the X chromosome of an XX male and pinpointed <em>SRY</em>. It encodes the testis-determining factor, which activates SOX9 downstream → testis development. SRY loss/mutation → XY female (Swyer syndrome); SRY translocation onto X → XX male (de la Chapelle syndrome). See Ch.16 for X-inactivation.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="五、染色體數異常診斷流程" data-en="V. Aneuploidy diagnostic flow">五、染色體數異常診斷流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="Nondisjunction → 哪一型 aneuploidy？" data-en="Nondisjunction → which aneuploidy?">Nondisjunction → 哪一型 aneuploidy？</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="47, 三體於染色體 21 → Down syndrome (智能、心臟缺陷)。母方減 I 不分離 ~85%。" data-en="47, trisomy 21 → Down syndrome (intellectual disability, heart defects). Maternal meiosis I nondisjunction ~85%.">47,XX/XY,+21 → Down syndrome (母方減 I 不分離 ~85%)。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="47, 三體於 18 → Edwards (多數胎死腹中或 1 歲內死亡)。" data-en="47, trisomy 18 → Edwards syndrome (most fatal in utero or before 1 yr).">47,+18 → Edwards syndrome。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="47, 三體於 13 → Patau (multiple severe anomalies)。" data-en="47, trisomy 13 → Patau syndrome (multiple severe anomalies).">47,+13 → Patau syndrome。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="45,X (Turner) → 女性、矮小、性腺發育不全；唯一可存活的單體。" data-en="45,X (Turner) → female, short stature, gonadal dysgenesis; the only viable monosomy.">45,X → Turner syndrome (唯一可存活單體)。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="47,XXY → Klinefelter (高大、青春期不足、不孕)。" data-en="47,XXY → Klinefelter (tall, hypogonadism, infertility).">47,XXY → Klinefelter syndrome。</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="體染色體單體 (除 X 外) → 幾乎全胚胎致死，無法存活至出生。" data-en="Autosomal monosomy (other than X) → almost all embryonic lethal.">體染色體單體 (X 外) → 胚胎致死。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、用 R 與 Python 繪製核型 ideogram" data-en="VI. Karyotype ideogram in R &amp; Python">六、用 R 與 Python 繪製核型 ideogram</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># 方法一：karyoploteR (Bioconductor) 繪製人類核型</span>
+<span class="kw">if</span> (!<span class="kw">requireNamespace</span>(<span class="str">"BiocManager"</span>, quietly=<span class="kw">TRUE</span>)) <span class="kw">install.packages</span>(<span class="str">"BiocManager"</span>)
+BiocManager::<span class="kw">install</span>(<span class="kw">c</span>(<span class="str">"karyoploteR"</span>, <span class="str">"BSgenome.Hsapiens.UCSC.hg38"</span>))
+
+<span class="kw">library</span>(karyoploteR)
+kp &lt;- <span class="kw">plotKaryotype</span>(genome=<span class="str">"hg38"</span>)
+<span class="comment"># 標記 BRCA1 (17q21.31), CFTR (7q31.2), SRY (Yp11.2)</span>
+genes &lt;- GenomicRanges::<span class="kw">GRanges</span>(
+  seqnames=<span class="kw">c</span>(<span class="str">"chr17"</span>,<span class="str">"chr7"</span>,<span class="str">"chrY"</span>),
+  ranges=IRanges::<span class="kw">IRanges</span>(start=<span class="kw">c</span>(<span class="num">43044295</span>, <span class="num">117480025</span>, <span class="num">2786855</span>),
+                          end=<span class="kw">c</span>(<span class="num">43125483</span>, <span class="num">117668665</span>, <span class="num">2787699</span>)))
+<span class="kw">kpPlotMarkers</span>(kp, data=genes, labels=<span class="kw">c</span>(<span class="str">"BRCA1"</span>, <span class="str">"CFTR"</span>, <span class="str">"SRY"</span>),
+              text.orientation=<span class="str">"horizontal"</span>, label.color=<span class="str">"#7c2d4a"</span>)
+
+<span class="comment"># 方法二：chromoMap (簡易互動)</span>
+<span class="kw">library</span>(chromoMap)
+chr_file &lt;- <span class="kw">data.frame</span>(chr=<span class="kw">paste0</span>(<span class="str">"chr"</span>, <span class="num">1</span>:<span class="num">22</span>),
+                       start=<span class="num">1</span>, end=<span class="kw">c</span>(<span class="num">248956422</span>, <span class="num">242193529</span>, <span class="num">198295559</span>) <span class="comment"># truncated</span>)
+<span class="kw">chromoMap</span>(<span class="kw">list</span>(chr_file), <span class="kw">list</span>(<span class="kw">data.frame</span>()))
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># 用 matplotlib + UCSC cytoBandIdeo 繪製人類核型</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> matplotlib.pyplot <span class="kw">as</span> plt
+<span class="kw">import</span> matplotlib.patches <span class="kw">as</span> mpatches
+
+<span class="comment"># 下載 (或載入) hg38 cytoBandIdeo.txt</span>
+url = <span class="str">"https://hgdownload.soe.ucsc.edu/goldenPath/hg38/database/cytoBandIdeo.txt.gz"</span>
+bands = pd.read_csv(url, sep=<span class="str">"\t"</span>, header=<span class="kw">None</span>,
+                    names=[<span class="str">"chr"</span>,<span class="str">"start"</span>,<span class="str">"end"</span>,<span class="str">"band"</span>,<span class="str">"stain"</span>])
+stain_color = {<span class="str">"gneg"</span>:<span class="str">"#ffffff"</span>, <span class="str">"gpos25"</span>:<span class="str">"#dddddd"</span>, <span class="str">"gpos50"</span>:<span class="str">"#888888"</span>,
+               <span class="str">"gpos75"</span>:<span class="str">"#444444"</span>, <span class="str">"gpos100"</span>:<span class="str">"#000000"</span>,
+               <span class="str">"acen"</span>:<span class="str">"#7c2d4a"</span>, <span class="str">"gvar"</span>:<span class="str">"#aaaaaa"</span>, <span class="str">"stalk"</span>:<span class="str">"#bbbbbb"</span>}
+
+chroms = [<span class="str">f"chr{i}"</span> <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">list</span>(<span class="kw">range</span>(<span class="num">1</span>,<span class="num">23</span>))+[<span class="str">"X"</span>,<span class="str">"Y"</span>]]
+fig, ax = plt.subplots(figsize=(<span class="num">12</span>, <span class="num">8</span>))
+<span class="kw">for</span> i, c <span class="kw">in</span> <span class="kw">enumerate</span>(chroms):
+    sub = bands[bands[<span class="str">"chr"</span>] == c]
+    <span class="kw">for</span> _, b <span class="kw">in</span> sub.iterrows():
+        ax.add_patch(mpatches.Rectangle((b[<span class="str">"start"</span>], i), b[<span class="str">"end"</span>]-b[<span class="str">"start"</span>], <span class="num">0.8</span>,
+                                        facecolor=stain_color.get(b[<span class="str">"stain"</span>], <span class="str">"white"</span>),
+                                        edgecolor=<span class="str">"black"</span>, linewidth=<span class="num">0.3</span>))
+ax.set_yticks(<span class="kw">range</span>(<span class="kw">len</span>(chroms))); ax.set_yticklabels(chroms)
+ax.set_xlim(<span class="num">0</span>, <span class="num">2.5e8</span>); ax.invert_yaxis()
+ax.set_xlabel(<span class="str">"Position (bp)"</span>); ax.set_title(<span class="str">"Human Karyotype (hg38)"</span>)
+plt.tight_layout(); plt.show()
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="七、染色體基礎的常見誤解" data-en="VII. Common misconceptions">七、染色體基礎的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：減數分裂 I 後是 haploid" data-en="Myth 1: After meiosis I = haploid">迷思 1：減數分裂 I 後是 haploid</span></h4>
+<div data-lang="zh"><p>減數分裂 I 後染色體<strong>數</strong>為 n (haploid)，但<strong>DNA 含量仍為 2C</strong>，因為每染色體有 2 條 chromatid。直到減數分裂 II 才變為真正 n / 1C。</p></div>
+<div data-lang="en"><p>After meiosis I, chromosome <strong>number</strong> is n (haploid), but <strong>DNA content is still 2C</strong> because each chromosome has two chromatids. Only after meiosis II does the cell become truly n / 1C.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：XY = 男性的單一原因" data-en="Myth 2: XY alone makes male">迷思 2：XY = 男性的單一原因</span></h4>
+<div data-lang="zh"><p>關鍵是 <strong>SRY 基因</strong>，不是 Y 染色體本身。SRY 突變的 XY 可能發育為女性 (Swyer)；SRY 易位的 XX 可能發育為男性 (de la Chapelle)。Y 染色體上其餘大部分是異染色質與精子相關基因。</p></div>
+<div data-lang="en"><p>The key is the <strong>SRY gene</strong>, not the Y chromosome itself. SRY-mutant XY can develop as female (Swyer); SRY-translocated XX can develop as male (de la Chapelle). Most of the Y is heterochromatin and sperm-related genes.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：Down syndrome 多由「老父」造成" data-en="Myth 3: Down syndrome from old fathers">迷思 3：Down syndrome 多由「老父」造成</span></h4>
+<div data-lang="zh"><p>約 <strong>85% 的 21 三體源於母方減數分裂 I 不分離</strong>。母親 35 歲後機率快速升高，因卵母細胞自出生即停在 prophase I，年紀越大 cohesin 越鬆。父方來源 &lt; 10%。</p></div>
+<div data-lang="en"><p>About <strong>85% of trisomy 21 originates in maternal meiosis I nondisjunction</strong>. Risk rises sharply after age 35 because oocytes have been arrested at prophase I since birth, and cohesin weakens over time. Paternal origin is &lt; 10%.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：所有 monosomy 都會死" data-en="Myth 4: All monosomies are lethal">迷思 4：所有 monosomy 都會死</span></h4>
+<div data-lang="zh"><p>體染色體單體 (autosomal monosomy) 確實幾乎全胚胎致死。但 <strong>45,X (Turner)</strong> 可存活——因為 X 染色體本就有失活機制 (Lyonization, Ch.16)，少一條 X 比少一條體染色體耐受得多。</p></div>
+<div data-lang="en"><p>Autosomal monosomy is almost always embryonic lethal. But <strong>45,X (Turner)</strong> is viable — because X-inactivation (Lyonization, Ch.16) means cells already tolerate effectively one active X. Losing one X is far more tolerable than losing an autosome.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 減數分裂 I 結束時，子細胞的染色體狀態為？" data-en="Q1. At the end of meiosis I, daughter cell chromosome status is?">Q1. 減數分裂 I 結束時，子細胞的染色體狀態為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="2n，每染色體 1 條 chromatid" data-en="2n, 1 chromatid each">2n, 1 chromatid</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="n，每染色體 2 條 chromatid (DNA 為 2C)" data-en="n, 2 chromatids each (DNA = 2C)">n, 2 chromatids (DNA = 2C)</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="n，每染色體 1 條 chromatid" data-en="n, 1 chromatid each">n, 1 chromatid</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="2n，每染色體 2 條 chromatid" data-en="2n, 2 chromatids each">2n, 2 chromatids</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">減 I 分離<strong>同源染色體</strong>，染色體數從 2n → n；但姊妹分體仍相連，所以 DNA 量仍 2C。減 II 才分離姊妹分體 → n / 1C。</span><span data-lang="en">Meiosis I separates <strong>homologs</strong>, reducing chromosome number 2n → n, but sister chromatids remain joined, so DNA content stays 2C. Meiosis II then separates sisters → n / 1C.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. SRY 基因位於染色體何處？" data-en="Q2. Where is the SRY gene located?">Q2. SRY 基因位於染色體何處？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>Xp22.33</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span>Yp11.2</span></div>
+<div class="quiz-opt"><span>C.</span><span>Yq11.2</span></div>
+<div class="quiz-opt"><span>D.</span><span>17q21.31</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">SRY 位於 <strong>Y 短臂 Yp11.2</strong>，由 Sinclair 等於 1990 年確認。SRY 缺失 → XY 女性 (Swyer)；SRY 易位至 X → XX 男性。</span><span data-lang="en">SRY is on the <strong>Y short arm at Yp11.2</strong>, identified by Sinclair et al. in 1990. Loss → XY female (Swyer); translocation onto X → XX male.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. Down syndrome (47,+21) 最常見的細胞來源為？" data-en="Q3. Most common cellular origin of Down syndrome (47,+21)?">Q3. Down syndrome (47,+21) 最常見的細胞來源為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="父方減數分裂 II 不分離" data-en="Paternal meiosis II nondisjunction">父方減數分裂 II 不分離</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="母方減數分裂 I 不分離" data-en="Maternal meiosis I nondisjunction">母方減數分裂 I 不分離</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="父方減數分裂 I 不分離" data-en="Paternal meiosis I nondisjunction">父方減數分裂 I 不分離</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="受精後體細胞鑲嵌" data-en="Post-zygotic mitotic mosaicism">受精後體細胞鑲嵌</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">約 <strong>85% 為母方減 I 不分離</strong>。卵母細胞自胎兒期即停在 prophase I 數十年，年齡越長 cohesin 越鬆 → 高齡產婦 21 三體機率上升。</span><span data-lang="en">~<strong>85% from maternal meiosis I</strong>. Oocytes have been arrested at prophase I since fetal life; cohesin degrades over decades → rising trisomy 21 risk with maternal age.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="extensions-mendelism.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.2 孟德爾延伸" data-en="Ch.2 Extensions of Mendelism">Ch.2 孟德爾延伸</span></a>
+<a href="linkage-recombination.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.4 連鎖與重組" data-en="Ch.4 Linkage and Recombination">Ch.4 連鎖與重組</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.3 Chromosomal Basis</footer>
+<script src="i18n.js"></script>
+<script>
+// Meiosis gamete simulator
+(function(){
+  const ctx=document.getElementById('meioChart').getContext('2d');
+  const chiEl=document.getElementById('meioChi');
+  let chart;
+  const labels=['AB','Ab','aB','ab'];
+  function simulate(n){
+    const counts=[0,0,0,0];
+    for(let i=0;i<n;i++){
+      const a=Math.random()<0.5?'A':'a';
+      const b=Math.random()<0.5?'B':'b';
+      const idx=(a==='A'?0:2)+(b==='B'?0:1);
+      counts[idx]++;
+    }
+    return counts;
+  }
+  function chi2(obs,n){
+    const exp=n/4;
+    return obs.reduce((s,o)=>s+(o-exp)*(o-exp)/exp,0);
+  }
+  function render(counts,n){
+    if(chart) chart.destroy();
+    chart=new Chart(ctx,{type:'bar',data:{labels,datasets:[{label:'Gametes',data:counts,
+      backgroundColor:['#7c2d4a','#a85577','#c97a96','#e6b8c6'],borderWidth:0}]},
+      options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,suggestedMax:Math.max(...counts,n/3)}}}});
+    const chi=chi2(counts,n);
+    const L=window.I18n?window.I18n.get():'en';
+    chiEl.textContent=(L==='zh'?`觀察:${counts.join('/')}  χ²=${chi.toFixed(2)} (df=3, 期望各 ${n/4})`:`Observed:${counts.join('/')}  χ²=${chi.toFixed(2)} (df=3, expected ${n/4} each)`);
+  }
+  document.getElementById('meioGo').addEventListener('click',()=>{
+    const c=simulate(100); render(c,100);
+  });
+  document.getElementById('meioReset').addEventListener('click',()=>render([25,25,25,25],100));
+  document.addEventListener('langchange',()=>{
+    if(chart) render(chart.data.datasets[0].data,chart.data.datasets[0].data.reduce((a,b)=>a+b,0));
+  });
+  render([25,25,25,25],100);
+})();
+</script>
+</body></html>

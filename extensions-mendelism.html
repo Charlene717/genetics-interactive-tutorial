@@ -1,0 +1,312 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.2 Extensions of Mendelism — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html" class="active">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.2 / 18 · BLOCK A</div>
+<h1 data-zh="孟德爾延伸 (Extensions of Mendelism)" data-en="Extensions of Mendelism">孟德爾延伸 (Extensions of Mendelism)</h1>
+<p class="subtitle" data-lang="zh">當顯隱性不再單純——不完全顯性、共顯性、複等位、性聯遺傳、表現度與外顯率、印記、多效性、epistasis。</p>
+<p class="subtitle" data-lang="en">When dominance gets complicated — incomplete/co-dominance, multiple alleles, sex-linkage, penetrance &amp; expressivity, imprinting, pleiotropy, epistasis.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="為什麼孟德爾比例常常「失準」？" data-en="Why do Mendelian ratios often go astray?">為什麼孟德爾比例常常「失準」？</h2>
+<div data-lang="zh">
+<p>孟德爾的 3:1 與 9:3:3:1 是<strong>理想化</strong>的雜交結果，預設三項假設：(1) 完全顯隱性、(2) 兩個等位基因、(3) 基因彼此獨立且不受性別、年齡、環境影響。然而真實生物世界中，幾乎每一項假設都會被打破。本章整理出 <strong>9 大類「延伸現象」</strong>，並對應到實際的人類與模式生物案例。</p>
+<p>這些現象不是「孟德爾錯了」，而是<strong>孟德爾架構的擴展</strong>：把離散因子的概念，套用到顯性層級、等位數量、性別差異與基因互動上。掌握這 9 類，你就能解釋 95% 以上的「非典型」雜交比例。</p>
+</div>
+<div data-lang="en">
+<p>Mendel's 3:1 and 9:3:3:1 are <strong>idealized</strong> outcomes resting on three assumptions: (1) complete dominance, (2) two alleles per locus, (3) loci segregate independently and are unaffected by sex, age, or environment. In real biology, almost every assumption is violated. This chapter surveys <strong>nine major "extensions"</strong> with concrete human and model-organism examples.</p>
+<p>None of this overturns Mendel — these are <strong>extensions</strong> of his framework: the discrete-factor concept generalized to dominance levels, allele counts, sex differences, and gene interactions. Master these nine, and you can explain &gt;95% of "non-Mendelian" ratios you'll encounter.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>「顯性」是描述<strong>表現型層級</strong>的詞，不是分子層級。同一對等位基因 (例如 ABO 的 I<sup>A</sup>/I<sup>B</sup>) 在血型表現是共顯性，但若改看 mRNA 量則可能是相加。<strong>顯性類型取決於你怎麼定義表現型</strong>。</span>
+<span data-lang="en"><strong>Key insight:</strong> "Dominance" describes the <strong>phenotype level</strong>, not the molecular level. The same allele pair (e.g., I<sup>A</sup>/I<sup>B</sup>) is codominant at the blood-type level but additive in mRNA quantity. <strong>Dominance class depends on how you define the phenotype.</strong></span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心概念" data-en="CORE CONCEPTS">核心概念</div>
+<h2 data-zh="一、九大類延伸現象" data-en="I. Nine extension classes">一、九大類延伸現象</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🌸</div><h4 data-zh="不完全顯性 (Incomplete Dominance)" data-en="Incomplete Dominance">不完全顯性</h4>
+<div data-lang="zh"><p>雜合子 (Rr) 呈<strong>中間表現型</strong>。經典案例：金魚草 (snapdragon, <em>Antirrhinum</em>) 花色，RR 紅 × rr 白 → Rr 粉。F<sub>2</sub> 表現型 = 基因型 = <strong>1 紅 : 2 粉 : 1 白</strong>。</p></div>
+<div data-lang="en"><p>Heterozygotes show an <strong>intermediate phenotype</strong>. Classic case: snapdragon (<em>Antirrhinum</em>) flower color, RR red × rr white → Rr pink. F<sub>2</sub> phenotype = genotype = <strong>1 red : 2 pink : 1 white</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">🩸</div><h4 data-zh="共顯性 (Codominance)" data-en="Codominance">共顯性</h4>
+<div data-lang="zh"><p>雜合子<strong>同時表現</strong>兩個等位基因——不是混合。經典：ABO 血型，I<sup>A</sup>I<sup>B</sup> 個體紅血球同時帶 A 與 B 醣鏈。MN 血型亦同。</p></div>
+<div data-lang="en"><p>Heterozygotes express <strong>both alleles simultaneously</strong> — not blended. Classic: ABO, I<sup>A</sup>I<sup>B</sup> red cells display both A and B sugars. Same with MN blood group.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧪</div><h4 data-zh="複等位基因 (Multiple Alleles)" data-en="Multiple Alleles">複等位基因</h4>
+<div data-lang="zh"><p>族群層級<strong>同一基因座有 ≥ 3 種等位</strong>。ABO 有 I<sup>A</sup>、I<sup>B</sup>、i 三型；兔毛色 C 系列為 C &gt; c<sup>ch</sup> &gt; c<sup>h</sup> &gt; c (野生型 &gt; 黑貂 &gt; Himalayan &gt; albino)；HLA 數千。個體仍只有兩個等位。</p></div>
+<div data-lang="en"><p>At the <strong>population level</strong>, a locus may have ≥ 3 alleles. ABO has I<sup>A</sup>, I<sup>B</sup>, i; rabbit coat C series C &gt; c<sup>ch</sup> &gt; c<sup>h</sup> &gt; c (full &gt; chinchilla &gt; Himalayan &gt; albino); HLA thousands. Each individual still carries only two.</p></div>
+</div>
+<div class="card"><div class="card-icon">⚰️</div><h4 data-zh="致死等位 (Lethal Alleles)" data-en="Lethal Alleles">致死等位基因</h4>
+<div data-lang="zh"><p>某些等位基因在純合時致死，扭曲孟德爾比例。經典：小鼠黃毛 <em>A<sup>Y</sup></em> 為顯性致死，Aa × Aa → 1 死 (A<sup>Y</sup>A<sup>Y</sup>) : 2 黃 (A<sup>Y</sup>a) : 1 野生 (aa) = <strong>2:1</strong>。</p></div>
+<div data-lang="en"><p>Some alleles are lethal when homozygous, distorting ratios. Classic: mouse yellow <em>A<sup>Y</sup></em> is dominant lethal — Aa × Aa → 1 dead (A<sup>Y</sup>A<sup>Y</sup>) : 2 yellow (A<sup>Y</sup>a) : 1 agouti (aa) = <strong>2:1</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">♂️</div><h4 data-zh="性聯遺傳 (Sex-Linkage)" data-en="Sex-Linkage">性聯遺傳</h4>
+<div data-lang="zh"><p>位於 X 或 Y 染色體的基因。<strong>X-linked recessive</strong>：血友病 A (F8)、紅綠色盲——男性表現率高、隔代遺傳。<strong>X-linked dominant</strong>：Rett 症 (MECP2)、低磷酸鹽佝僂病——男性常胚胎致死。<strong>Y-linked</strong>：SRY；父傳子。</p></div>
+<div data-lang="en"><p>Genes on X or Y. <strong>X-linked recessive</strong>: hemophilia A (F8), red-green colorblindness — males more affected, skip-generation pattern. <strong>X-linked dominant</strong>: Rett (MECP2), hypophosphatemic rickets — often embryonic lethal in males. <strong>Y-linked</strong>: SRY; strict father-to-son.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎚️</div><h4 data-zh="外顯率 vs 表現度" data-en="Penetrance vs Expressivity">外顯率 vs 表現度</h4>
+<div data-lang="zh"><p><strong>外顯率 (Penetrance)</strong>：帶有特定基因型卻表現出對應表現型的<strong>個體比例</strong> (有/沒有)。<strong>表現度 (Expressivity)</strong>：表現出來時<strong>嚴重程度</strong>的變異。Marfan 症候群 (FBN1) 為經典——同家族成員嚴重度差異極大 (variable expressivity)。</p></div>
+<div data-lang="en"><p><strong>Penetrance</strong>: fraction of genotype carriers showing the phenotype (yes/no). <strong>Expressivity</strong>: severity variation among those who do. Marfan syndrome (FBN1) is classic — variable expressivity even within one family.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧬</div><h4 data-zh="基因組印記 (Imprinting)" data-en="Genomic Imprinting">基因組印記</h4>
+<div data-lang="zh"><p>等位基因的表現取決於<strong>來自父方或母方</strong>。15q11-q13 缺失若來自父染色體 → <strong>Prader-Willi</strong> (肌張力低、肥胖、智能不足)；若來自母染色體 → <strong>Angelman</strong> (癲癇、無語言、過度笑容)。同位置、不同親源、不同病。詳見 Ch.16。</p></div>
+<div data-lang="en"><p>Allele expression depends on <strong>parental origin</strong>. 15q11-q13 deletion of paternal origin → <strong>Prader-Willi</strong> (hypotonia, obesity, intellectual disability); maternal origin → <strong>Angelman</strong> (seizures, non-verbal, excessive laughter). Same locus, different parents, different disease. See Ch.16.</p></div>
+</div>
+<div class="card"><div class="card-icon">🌈</div><h4 data-zh="多效性 (Pleiotropy)" data-en="Pleiotropy">多效性</h4>
+<div data-lang="zh"><p>單一基因影響<strong>多項看似無關</strong>的性狀。經典：苯酮尿症 (PKU, <em>PAH</em> 缺陷) 同時造成智能障礙、皮膚白皙、體味——皆因酪胺酸代謝下游連鎖反應。鐮形血球 (HBB) 亦同。</p></div>
+<div data-lang="en"><p>One gene affects <strong>multiple seemingly unrelated</strong> traits. Classic: PKU (<em>PAH</em> defect) causes intellectual disability, fair skin, musty odor — all from downstream tyrosine metabolism. Sickle cell (HBB) is similar.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="二、F₂ 比例切換器：完全顯性 vs 不完全顯性" data-en="II. F₂ ratio switcher: complete vs incomplete dominance">二、F₂ 比例切換器：完全顯性 vs 不完全顯性</h2>
+<div data-lang="zh"><p>同樣是 Aa × Aa 雜交，<strong>完全顯性下表現型 3:1</strong>；<strong>不完全顯性下表現型 1:2:1</strong>。試著切換看看條形圖如何變化。</p></div>
+<div data-lang="en"><p>The same Aa × Aa cross gives a <strong>3:1 phenotype ratio under complete dominance</strong> but <strong>1:2:1 under incomplete dominance</strong>. Toggle below and watch the bars rearrange.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row">
+  <button class="toggle-btn active" data-mode="complete"><span data-zh="完全顯性 (3:1)" data-en="Complete dominance (3:1)">完全顯性 (3:1)</span></button>
+  <button class="toggle-btn" data-mode="incomplete"><span data-zh="不完全顯性 (1:2:1)" data-en="Incomplete dominance (1:2:1)">不完全顯性 (1:2:1)</span></button>
+  <button class="toggle-btn" data-mode="codom"><span data-zh="共顯性 (1:2:1, 三型可辨)" data-en="Codominance (1:2:1, distinguishable)">共顯性 (1:2:1)</span></button>
+</div>
+<div style="max-width:560px;margin:1rem auto;"><canvas id="domChart" height="220"></canvas></div>
+<div class="sim-stats">
+  <span class="sim-stat info" id="domNote">—</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="三、Epistasis 比例判讀流程" data-en="III. Epistasis ratio diagnostic flow">三、Epistasis 比例判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="9:3:3:1 偏離 → 哪一類 epistasis？" data-en="Deviation from 9:3:3:1 → which epistasis?">9:3:3:1 偏離 → 哪一類 epistasis？</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="觀察 9:7 (兩種表現型)？ → 互補基因 (complementary genes)，兩基因座皆需 ≥ 1 顯性才表現。例：紫花需 C_P_ 同時存在。" data-en="9:7 (two phenotypes)? → Complementary genes: both loci need ≥1 dominant for the phenotype. E.g., purple flower needs both C_ and P_.">觀察 9:7？ → 互補基因 (complementary)，兩基因座皆需 ≥1 顯性。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="觀察 9:3:4？ → 隱性上位 (recessive epistasis)。aa 純合遮蔽 B 基因表現。經典：拉布拉多毛色 (E/e 控制黃)。" data-en="9:3:4? → Recessive epistasis. aa homozygote masks B locus. Classic: Labrador coat color (E/e controls yellow).">觀察 9:3:4？ → 隱性上位 (拉布拉多毛色經典)。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="觀察 12:3:1？ → 顯性上位 (dominant epistasis)。A_ 顯性遮蔽 B 基因。經典：南瓜果色。" data-en="12:3:1? → Dominant epistasis. A_ dominant masks B. Classic: squash fruit color.">觀察 12:3:1？ → 顯性上位 (南瓜果色)。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="觀察 13:3？ → 顯性抑制 (dominant suppression)。A_ 抑制 B 表現，僅 aaB_ 表現第二性狀。" data-en="13:3? → Dominant suppression. A_ suppresses B; only aaB_ shows the alternate phenotype.">觀察 13:3？ → 顯性抑制 (dominant suppression)。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="觀察 15:1？ → 重複顯性 (duplicate dominant)。任一基因座有顯性等位皆表現。" data-en="15:1? → Duplicate dominant. Either locus dominant gives the phenotype.">觀察 15:1？ → 重複顯性 (duplicate dominant)。</span></div>
+</div>
+<div class="callout note"><span class="callout-icon">📌</span><div>
+<span data-lang="zh"><strong>記憶口訣：</strong>把 9:3:3:1 想成「9+3+3+1=16 格」，epistasis 是把某些格<strong>合併</strong>：9+7、9+3+4、9+3+3+1→12:3:1、(9+3)+(3+1)→12:3:1、13+3 等。所有 epistasis 比例都是 16 的分組。</span>
+<span data-lang="en"><strong>Mnemonic:</strong> Think of 9:3:3:1 as 16 boxes; epistasis <strong>merges</strong> some: 9+7, 9+3+4, (9+3)+(3)+(1)=12:3:1, 13+3, etc. Every epistatic ratio is a regrouping of 16.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="四、顯性類型與 F₂ 比例對照表" data-en="IV. Dominance types and F₂ ratios">四、顯性類型與 F₂ 比例對照表</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="類型" data-en="Type">類型</th><th data-zh="F₂ 表現型比" data-en="F₂ phenotype ratio">F₂ 表現型比</th><th data-zh="可辨表現型數" data-en="# phenotypes">表現型數</th><th data-zh="經典案例" data-en="Classic example">經典案例</th></tr></thead>
+<tbody>
+<tr><td data-zh="完全顯性" data-en="Complete dominance">完全顯性</td><td>3 : 1</td><td>2</td><td data-zh="豌豆花色 (Mendel)" data-en="Pea flower color (Mendel)">豌豆花色 (Mendel)</td></tr>
+<tr><td data-zh="不完全顯性" data-en="Incomplete dominance">不完全顯性</td><td>1 : 2 : 1</td><td>3</td><td data-zh="金魚草花色 (RR紅/Rr粉/rr白)" data-en="Snapdragon (RR red/Rr pink/rr white)">金魚草花色</td></tr>
+<tr><td data-zh="共顯性" data-en="Codominance">共顯性</td><td>1 : 2 : 1</td><td>3</td><td data-zh="ABO 血型 I^A I^B" data-en="ABO blood I^A I^B">ABO 血型</td></tr>
+<tr><td data-zh="複等位 + 共顯性" data-en="Multiple + codom">複等位 + 共顯性</td><td data-zh="視組合" data-en="depends">視組合</td><td>4 (ABO)</td><td>ABO: A, B, AB, O</td></tr>
+<tr><td data-zh="顯性致死" data-en="Dominant lethal">顯性致死</td><td>2 : 1</td><td>2</td><td data-zh="小鼠黃毛 A^Y" data-en="Mouse yellow A^Y">小鼠 A<sup>Y</sup></td></tr>
+<tr><td data-zh="互補 (complementary)" data-en="Complementary">互補基因</td><td>9 : 7</td><td>2</td><td data-zh="豌豆紫花需 C_P_" data-en="Sweet pea purple needs C_P_">豌豆紫花</td></tr>
+<tr><td data-zh="隱性上位" data-en="Recessive epistasis">隱性上位</td><td>9 : 3 : 4</td><td>3</td><td data-zh="拉布拉多毛色" data-en="Labrador coat">拉布拉多毛色</td></tr>
+<tr><td data-zh="顯性上位" data-en="Dominant epistasis">顯性上位</td><td>12 : 3 : 1</td><td>3</td><td data-zh="南瓜果色" data-en="Summer squash">南瓜果色</td></tr>
+<tr><td data-zh="顯性抑制" data-en="Dominant suppression">顯性抑制</td><td>13 : 3</td><td>2</td><td data-zh="家禽羽毛色" data-en="Poultry plumage">家禽羽毛色</td></tr>
+<tr><td data-zh="重複顯性" data-en="Duplicate dominant">重複顯性</td><td>15 : 1</td><td>2</td><td data-zh="薺菜蒴果形" data-en="Shepherd's purse fruit">薺菜蒴果形</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="五、用 R 與 Python 模擬 ABO 血型與檢定比例" data-en="V. Simulate ABO and test ratios in R &amp; Python">五、用 R 與 Python 模擬 ABO 血型與檢定比例</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># ABO 族群模擬：給定等位基因頻率 p(IA)=0.28, q(IB)=0.06, r(i)=0.66 (台灣參考)</span>
+<span class="kw">set.seed</span>(<span class="num">7</span>)
+freq &lt;- <span class="kw">c</span>(IA=<span class="num">0.28</span>, IB=<span class="num">0.06</span>, i=<span class="num">0.66</span>)
+n &lt;- <span class="num">10000</span>
+alleles &lt;- <span class="kw">sample</span>(<span class="kw">names</span>(freq), <span class="num">2</span>*n, replace=<span class="kw">TRUE</span>, prob=freq)
+geno &lt;- <span class="kw">matrix</span>(alleles, ncol=<span class="num">2</span>, byrow=<span class="kw">TRUE</span>)
+
+bloodtype &lt;- <span class="kw">apply</span>(geno, <span class="num">1</span>, <span class="kw">function</span>(g){
+  s &lt;- <span class="kw">sort</span>(g)
+  <span class="kw">if</span>(<span class="kw">all</span>(s==<span class="str">"i"</span>)) <span class="kw">return</span>(<span class="str">"O"</span>)
+  <span class="kw">if</span>(<span class="str">"IA"</span> %in% s &amp;&amp; <span class="str">"IB"</span> %in% s) <span class="kw">return</span>(<span class="str">"AB"</span>)
+  <span class="kw">if</span>(<span class="str">"IA"</span> %in% s) <span class="kw">return</span>(<span class="str">"A"</span>)
+  <span class="kw">return</span>(<span class="str">"B"</span>)
+})
+<span class="kw">print</span>(<span class="kw">round</span>(<span class="kw">prop.table</span>(<span class="kw">table</span>(bloodtype)), <span class="num">3</span>))
+<span class="comment"># 期望：A~0.45, B~0.10, AB~0.03, O~0.42 (近似 Hardy-Weinberg)</span>
+
+<span class="comment"># 比較 1:2:1 (不完全顯性) 與 3:1 (完全顯性) 之 χ² 偏差</span>
+obs &lt;- <span class="kw">c</span>(<span class="num">28</span>, <span class="num">52</span>, <span class="num">20</span>)
+<span class="kw">chisq.test</span>(obs, p=<span class="kw">c</span>(<span class="num">0.25</span>, <span class="num">0.50</span>, <span class="num">0.25</span>))   <span class="comment"># 適合 1:2:1?</span>
+<span class="kw">chisq.test</span>(<span class="kw">c</span>(<span class="kw">sum</span>(obs[<span class="num">1</span>:<span class="num">2</span>]), obs[<span class="num">3</span>]), p=<span class="kw">c</span>(<span class="num">0.75</span>, <span class="num">0.25</span>))  <span class="comment"># 適合 3:1?</span>
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># ABO simulation with allele frequencies (Taiwan reference)</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> chisquare
+<span class="kw">from</span> collections <span class="kw">import</span> Counter
+np.random.seed(<span class="num">7</span>)
+
+alleles = [<span class="str">"IA"</span>, <span class="str">"IB"</span>, <span class="str">"i"</span>]; freq = [<span class="num">0.28</span>, <span class="num">0.06</span>, <span class="num">0.66</span>]
+n = <span class="num">10000</span>
+draws = np.random.choice(alleles, size=(n, <span class="num">2</span>), p=freq)
+
+<span class="kw">def</span> <span class="func">bloodtype</span>(g):
+    s = <span class="kw">set</span>(g)
+    <span class="kw">if</span> s == {<span class="str">"i"</span>}: <span class="kw">return</span> <span class="str">"O"</span>
+    <span class="kw">if</span> {<span class="str">"IA"</span>, <span class="str">"IB"</span>} &lt;= s: <span class="kw">return</span> <span class="str">"AB"</span>
+    <span class="kw">if</span> <span class="str">"IA"</span> <span class="kw">in</span> s: <span class="kw">return</span> <span class="str">"A"</span>
+    <span class="kw">return</span> <span class="str">"B"</span>
+
+types = [bloodtype(g) <span class="kw">for</span> g <span class="kw">in</span> draws]
+counts = Counter(types)
+<span class="func">print</span>({k: <span class="kw">round</span>(v/n, <span class="num">3</span>) <span class="kw">for</span> k, v <span class="kw">in</span> counts.items()})
+
+<span class="comment"># χ² test: does obs=(28,52,20) match 1:2:1 better than 3:1?</span>
+obs = np.array([<span class="num">28</span>, <span class="num">52</span>, <span class="num">20</span>]); N = obs.sum()
+chi_121, p_121 = chisquare(obs, f_exp=np.array([<span class="num">0.25</span>, <span class="num">0.5</span>, <span class="num">0.25</span>])*N)
+chi_31, p_31 = chisquare(np.array([obs[:<span class="num">2</span>].sum(), obs[<span class="num">2</span>]]),
+                        f_exp=np.array([<span class="num">0.75</span>, <span class="num">0.25</span>])*N)
+<span class="func">print</span>(<span class="str">f"1:2:1 χ²={chi_121:.2f}, p={p_121:.3f}"</span>)
+<span class="func">print</span>(<span class="str">f"3:1   χ²={chi_31:.2f}, p={p_31:.3f}"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="六、孟德爾延伸的常見誤解" data-en="VI. Common misconceptions">六、孟德爾延伸的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：不完全顯性 = 共顯性" data-en="Myth 1: Incomplete = co-dominance">迷思 1：不完全顯性 = 共顯性</span></h4>
+<div data-lang="zh"><p>兩者表現型比皆為 1:2:1，但分子層級不同：不完全顯性的雜合子是<strong>「中間值」</strong> (粉色 = 紅色素量減半)；共顯性是<strong>「兩個都表現」</strong> (A 與 B 醣鏈同時存在)。</p></div>
+<div data-lang="en"><p>Both give 1:2:1, but at the molecular level: incomplete dominance is an <strong>intermediate</strong> (pink = half-pigment); codominance is <strong>both expressed</strong> (A and B sugars co-display).</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：低外顯率 = 隱性" data-en="Myth 2: Low penetrance = recessive">迷思 2：低外顯率 = 隱性</span></h4>
+<div data-lang="zh"><p>外顯率與顯隱性<strong>無關</strong>。BRCA1 突變是體染色體顯性，但乳癌外顯率僅 ~70%。低外顯率代表「帶基因卻不發病」，可能是修飾基因、環境或機率因素。</p></div>
+<div data-lang="en"><p>Penetrance is <strong>independent</strong> of dominance. BRCA1 mutations are autosomal dominant but only ~70% penetrant for breast cancer. Low penetrance means "carrier but unaffected" due to modifiers, environment, or chance.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：X-linked 一定隔代遺傳" data-en="Myth 3: X-linked always skips generations">迷思 3：X-linked 一定隔代遺傳</span></h4>
+<div data-lang="zh"><p>只有 <strong>X-linked recessive</strong> 才隔代 (女性帶因不發病)。<strong>X-linked dominant</strong> 在男女都發病，常見父→女 100% 傳遞 (因父親 X 只傳給女兒)。Rett 症女性以胚胎致死或重症呈現。</p></div>
+<div data-lang="en"><p>Only <strong>X-linked recessive</strong> skips generations. <strong>X-linked dominant</strong> affects both sexes; father-to-daughter transmission is 100% (father's X only goes to daughters). Rett in females is severe; males often embryonic lethal.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：印記 = 突變" data-en="Myth 4: Imprinting = mutation">迷思 4：印記 = 突變</span></h4>
+<div data-lang="zh"><p>印記是<strong>表觀遺傳</strong> (DNA 甲基化、組蛋白修飾)，DNA 序列<strong>未改變</strong>。Prader-Willi 與 Angelman 的「同一缺失不同病」就是父方/母方原本就把該等位「關掉」，留下的另一個剛好不工作 (缺失或印記反向)。</p></div>
+<div data-lang="en"><p>Imprinting is <strong>epigenetic</strong> (DNA methylation, histone marks); the sequence is <strong>unchanged</strong>. Prader-Willi vs Angelman from the "same deletion, different parent" arises because the parent-of-origin allele was already silenced by imprint; the other (deleted or mis-imprinted) cannot compensate.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 一對雜合親代雜交後 F₂ 出現 1:2:1 而非 3:1，最可能的原因？" data-en="Q1. F₂ from a heterozygous cross shows 1:2:1 instead of 3:1. Most likely cause?">Q1. 一對雜合親代雜交後 F₂ 出現 1:2:1 而非 3:1，最可能的原因？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="致死等位" data-en="Lethal allele">致死等位</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="不完全顯性 (或共顯性)" data-en="Incomplete dominance (or codominance)">不完全顯性 (或共顯性)</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="連鎖" data-en="Linkage">連鎖</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="基因組印記" data-en="Genomic imprinting">基因組印記</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">當雜合子可以與兩種純合子<strong>區分</strong>，表現型比與基因型比相同 (1:2:1)。不完全顯性與共顯性都可達到此結果，差別在分子機制。</span><span data-lang="en">When the heterozygote is <strong>distinguishable</strong> from both homozygotes, phenotype ratio equals genotype ratio (1:2:1). Both incomplete and codominance fit; they differ in molecular mechanism.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 父親血型 A (基因型未知)、母親血型 O，可能的子代血型為何？" data-en="Q2. Father type A (genotype unknown), mother type O. Possible offspring blood types?">Q2. 父親血型 A (基因型未知)、母親血型 O，可能的子代血型為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="僅 A" data-en="A only">僅 A</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="A 或 O" data-en="A or O">A 或 O</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="A、B 或 O" data-en="A, B, or O">A、B 或 O</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="僅 AB" data-en="AB only">僅 AB</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">父親 A 可能為 I<sup>A</sup>I<sup>A</sup> (子代全 A) 或 I<sup>A</sup>i (子代 1/2 A、1/2 O)。母親僅給 i。所以子代為 A 或 O。</span><span data-lang="en">Father A is either I<sup>A</sup>I<sup>A</sup> (all A offspring) or I<sup>A</sup>i (½ A, ½ O). Mother contributes only i. Offspring: A or O.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 同一 FBN1 突變家系中，有人僅輕度近視，有人主動脈剝離。這現象稱為？" data-en="Q3. In one FBN1 family, some have only mild myopia, others aortic dissection. This is called?">Q3. 同一 FBN1 突變家系中，有人僅輕度近視，有人主動脈剝離。這現象稱為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="不完全外顯率 (incomplete penetrance)" data-en="Incomplete penetrance">不完全外顯率</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="可變表現度 (variable expressivity)" data-en="Variable expressivity">可變表現度</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="多效性 (pleiotropy)" data-en="Pleiotropy">多效性</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="基因組印記" data-en="Genomic imprinting">基因組印記</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">外顯率 = 「有沒有發病」(yes/no)；表現度 = 「發病嚴重程度」。所有人都表現，但嚴重度不同 → variable expressivity。FBN1 影響多組織為 pleiotropy，這是<strong>另一個概念</strong>。</span><span data-lang="en">Penetrance = "yes/no affected"; expressivity = "how severe among affected." Everyone is affected but to different degrees → variable expressivity. FBN1's multi-tissue effect is pleiotropy, a <strong>separate</strong> concept.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="mendelian-inheritance.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.1 孟德爾遺傳" data-en="Ch.1 Mendelian Inheritance">Ch.1 孟德爾遺傳</span></a>
+<a href="chromosomal-basis.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.3 染色體基礎" data-en="Ch.3 Chromosomal Basis">Ch.3 染色體基礎</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.2 Extensions of Mendelism</footer>
+<script src="i18n.js"></script>
+<script>
+// Dominance ratio chart
+(function(){
+  const ctx=document.getElementById('domChart').getContext('2d');
+  const note=document.getElementById('domNote');
+  const modes={
+    complete:{labels:['A_ 顯性','aa 隱性'],data:[3,1],colors:['#7c2d4a','#d9bcc6'],
+              zh:'F₂ 表現型 3 : 1 — 雜合 Aa 與純合 AA 不可區分。',
+              en:'F₂ phenotype 3 : 1 — heterozygote Aa indistinguishable from AA.'},
+    incomplete:{labels:['AA','Aa','aa'],data:[1,2,1],colors:['#7c2d4a','#c97a96','#f3dde4'],
+              zh:'F₂ 表現型 1 : 2 : 1 — 雜合呈中間色 (粉)。',
+              en:'F₂ phenotype 1 : 2 : 1 — heterozygote intermediate (pink).'},
+    codom:{labels:['AA (A型)','Aa (AB型)','aa (B型)'],data:[1,2,1],colors:['#7c2d4a','#9d4566','#3a6a7c'],
+              zh:'F₂ 表現型 1 : 2 : 1 — 雜合同時表現兩等位 (AB 型紅血球)。',
+              en:'F₂ phenotype 1 : 2 : 1 — heterozygote expresses both alleles (AB cells).'}
+  };
+  let chart;
+  function render(mode){
+    const m=modes[mode];
+    if(chart) chart.destroy();
+    chart=new Chart(ctx,{type:'bar',data:{labels:m.labels,datasets:[{label:'F₂',data:m.data,backgroundColor:m.colors,borderWidth:0}]},
+      options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,ticks:{stepSize:1}}}}});
+    const L=window.I18n?window.I18n.get():'en';
+    note.textContent=L==='zh'?m.zh:m.en;
+  }
+  document.querySelectorAll('.toggle-btn[data-mode]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      document.querySelectorAll('.toggle-btn[data-mode]').forEach(x=>x.classList.toggle('active',x===b));
+      render(b.dataset.mode);
+    });
+  });
+  document.addEventListener('langchange',()=>{
+    const active=document.querySelector('.toggle-btn[data-mode].active');
+    render(active?active.dataset.mode:'complete');
+  });
+  render('complete');
+})();
+</script>
+</body></html>

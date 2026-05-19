@@ -1,0 +1,411 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.6 Gene Expression — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html" class="active">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.6 / 18 · BLOCK B</div>
+<h1 data-zh="基因表現 (Gene Expression)" data-en="Gene Expression">基因表現 (Gene Expression)</h1>
+<p class="subtitle" data-lang="zh">中心法則的細節——轉錄、剪接、轉譯、密碼子表、Ribo-seq、ENCODE cCRE 與表現定量。</p>
+<p class="subtitle" data-lang="en">Details of the central dogma — transcription, splicing, translation, codon table, Ribo-seq, ENCODE cCRE, expression quantification.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="中心法則：訊息如何從基因走到蛋白" data-en="The Central Dogma">中心法則：訊息如何從基因走到蛋白</h2>
+<div data-lang="zh">
+<p><strong>Crick 1958 中心法則：DNA → RNA → Protein</strong>。這個方向性敘述同時排除了「Protein → DNA」(沒有反向轉譯酶)，但保留了「RNA → DNA」(反轉錄，retrovirus、telomerase) 與「RNA → RNA」(RNA-dep. RNA pol，RdRp，coronavirus、轉錄因子修飾)。</p>
+<p>真核基因表現是一條多層調控的<strong>管線</strong>：transcription → 5' capping → splicing → 3' polyadenylation → nuclear export → translation → post-translational modification → degradation。每一階段都可以被表觀遺傳、轉錄因子、microRNA、RNA-binding protein 等獨立調控，是細胞分化與疾病異質性的根本來源。</p>
+</div>
+<div data-lang="en">
+<p><strong>Crick's 1958 central dogma: DNA → RNA → Protein.</strong> The directionality excludes Protein → DNA (no reverse translatase) but allows RNA → DNA (reverse transcriptase in retroviruses and telomerase) and RNA → RNA (RdRp in coronaviruses and dsRNA-replication systems).</p>
+<p>Eukaryotic gene expression is a multi-step <strong>pipeline</strong>: transcription → 5' capping → splicing → 3' polyadenylation → nuclear export → translation → PTM → degradation. Each step is independently tunable by epigenetics, TFs, microRNAs, and RBPs — the basis of cell differentiation and disease heterogeneity.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>「基因表現」≠ 「mRNA 豐度」。一個基因的最終蛋白量受到 transcription rate、splicing efficiency、mRNA stability、translation rate、protein half-life 等串連影響——RNA-seq 只看到第一步。Ribo-seq、proteomics、polysome profiling 是補完拼圖的關鍵。</span>
+<span data-lang="en"><strong>Key insight:</strong> "Gene expression" ≠ "mRNA abundance." A protein's final level depends on transcription rate × splicing efficiency × mRNA stability × translation rate × protein half-life — RNA-seq captures only the first. Ribo-seq, proteomics, and polysome profiling fill in the rest.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="轉錄" data-en="TRANSCRIPTION">轉錄</div>
+<h2 data-zh="一、轉錄機制與 RNA 種類" data-en="I. Transcription &amp; RNA classes">一、轉錄機制與 RNA 種類</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">🔬</div><h4 data-zh="真核 RNA 聚合酶 (3 種)" data-en="Three eukaryotic RNA polymerases">真核 RNA 聚合酶 (3 種)</h4>
+<div data-lang="zh"><p><strong>Pol I</strong>：核仁，轉錄 45S rRNA precursor (→ 28S/18S/5.8S)；<strong>Pol II</strong>：所有 mRNA + 多數 lncRNA + 部分 snRNA；<strong>Pol III</strong>：tRNA、5S rRNA、U6 snRNA、SRP RNA。α-amanitin 對 Pol II 最敏感 (致命毒蕈的機制)。</p></div>
+<div data-lang="en"><p><strong>Pol I</strong>: nucleolar, makes 45S rRNA pre-cursor (→ 28S/18S/5.8S); <strong>Pol II</strong>: all mRNA + most lncRNA + some snRNA; <strong>Pol III</strong>: tRNA, 5S rRNA, U6 snRNA, SRP RNA. α-amanitin most strongly inhibits Pol II (the lethal mushroom toxin mechanism).</p></div>
+</div>
+<div class="card"><div class="card-icon">📍</div><h4 data-zh="Promoter 元件" data-en="Promoter elements">Promoter 元件</h4>
+<div data-lang="zh"><p>核心啟動子：<strong>TATA box (~-30)</strong>、<strong>BRE (TFIIB-recognition)</strong>、<strong>Inr (initiator)</strong>、<strong>DPE (+28..+32)</strong>、<strong>CpG island</strong> (~70% 人類基因)。TFIID (含 TBP) 認 TATA / Inr，再依序招募 TFIIA/B/F/E/H 與 Pol II 形成 PIC (pre-initiation complex)。</p></div>
+<div data-lang="en"><p>Core promoter elements: <strong>TATA box (~-30)</strong>, <strong>BRE</strong>, <strong>Inr</strong>, <strong>DPE (+28..+32)</strong>, <strong>CpG island</strong> (~70% of human genes). TFIID (with TBP) recognizes TATA/Inr, then TFIIA/B/F/E/H recruit Pol II forming the PIC.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎬</div><h4 data-zh="轉錄三階段" data-en="Three transcription phases">轉錄三階段</h4>
+<div data-lang="zh"><p>① <strong>Initiation</strong>：PIC 組裝，Pol II CTD 在 Ser5 被 TFIIH/CDK7 磷酸化，啟動 promoter clearance；② <strong>Elongation</strong>：CTD Ser2 由 P-TEFb/CDK9 磷酸化、招募 capping、splicing、polyA 因子 ("CTD code")；③ <strong>Termination</strong>：mRNA 經 polyA signal 切斷後 Pol II 被 Xrn2 "torpedo" 釋放。</p></div>
+<div data-lang="en"><p>① <strong>Initiation</strong>: PIC assembles; TFIIH/CDK7 phosphorylates Pol II CTD Ser5 → promoter clearance; ② <strong>Elongation</strong>: P-TEFb/CDK9 phosphorylates CTD Ser2 → recruits capping/splicing/polyA factors ("CTD code"); ③ <strong>Termination</strong>: after polyA cleavage, Xrn2 "torpedoes" Pol II off.</p></div>
+</div>
+<div class="card"><div class="card-icon">🛠️</div><h4 data-zh="RNA processing (3 道工)" data-en="Three processing steps">RNA processing</h4>
+<div data-lang="zh"><p>① <strong>5' capping</strong>：m<sup>7</sup>G 經 5'-5' triphosphate 連接 (共轉錄)；② <strong>Splicing</strong>：spliceosome (U1/U2/U4/U5/U6 snRNP) 移除內含子；③ <strong>3' end processing</strong>：CPSF + CSTF 切割 polyA signal (AAUAAA) 下游，PAP 加 ~250 個 A。</p></div>
+<div data-lang="en"><p>① <strong>5' capping</strong>: m<sup>7</sup>G linked via 5'-5' triphosphate (co-transcriptional); ② <strong>Splicing</strong>: spliceosome (U1/U2/U4/U5/U6 snRNPs) excises introns; ③ <strong>3' processing</strong>: CPSF + CSTF cleave downstream of AAUAAA; PAP adds ~250 As.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="剪接" data-en="SPLICING">剪接</div>
+<h2 data-zh="二、剪接與替代剪接 (splice code)" data-en="II. Splicing &amp; alternative splicing">二、剪接與替代剪接 (splice code)</h2>
+<div data-lang="zh">
+<p>內含子定義依賴三個保守序列：5' splice site <code>GU</code>、3' splice site <code>AG</code>、branchpoint <code>A</code> (~20-50 nt 上游)。spliceosome 經兩次<strong>轉酯反應</strong>：(1) branchpoint A 攻擊 5'ss → 套索 (lariat)；(2) 上游 exon 3'-OH 攻擊 3'ss → 兩 exon 接合。</p>
+<p><strong>替代剪接 (alternative splicing)</strong>：人類 ~95% 多 exon 基因會替代剪接，五種主要型態：</p>
+<ul>
+<li><strong>Cassette exon (SE)</strong>：選擇性納入或跳過某個 exon；</li>
+<li><strong>Alternative 5'ss / 3'ss</strong>：使用同一 exon 的不同 splice site；</li>
+<li><strong>Intron retention (IR)</strong>：保留內含子於成熟 mRNA；</li>
+<li><strong>Mutually exclusive (MXE)</strong>：兩 exon 中只挑一個；</li>
+<li><strong>Alternative first / last exon (AFE/ALE)</strong>：搭配不同 promoter/polyA。</li>
+</ul>
+<p>Wang &amp; Burge 提出「<strong>splice code</strong>」假說：cis-acting 元件 (ESE/ESS/ISE/ISS) + trans-acting SR proteins / hnRNP 組合決定剪接結果。SF3B1、SRSF2 等突變與 MDS、CLL 強相關 (Yoshida 2011)。</p>
+</div>
+<div data-lang="en">
+<p>Intron definition rests on three conserved motifs: 5'ss <code>GU</code>, 3'ss <code>AG</code>, branchpoint <code>A</code> (~20-50 nt upstream). The spliceosome performs two <strong>transesterifications</strong>: (1) branch A attacks 5'ss → lariat; (2) upstream 3'-OH attacks 3'ss → joined exons.</p>
+<p><strong>Alternative splicing</strong>: ~95% of human multi-exon genes alternative-splice. Five canonical patterns:</p>
+<ul>
+<li><strong>Cassette exon (SE)</strong>: an exon is included or skipped;</li>
+<li><strong>Alternative 5'ss / 3'ss</strong>: different splice sites within one exon;</li>
+<li><strong>Intron retention (IR)</strong>: intron kept in mature mRNA;</li>
+<li><strong>Mutually exclusive (MXE)</strong>: one of two exons chosen;</li>
+<li><strong>Alternative first / last exon (AFE/ALE)</strong>: coupled to alternative promoters / polyA.</li>
+</ul>
+<p>Wang &amp; Burge's <strong>splice code</strong>: cis elements (ESE/ESS/ISE/ISS) + trans SR proteins / hnRNPs jointly determine splicing. SF3B1 / SRSF2 mutations are recurrent in MDS and CLL (Yoshida 2011).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="三、表現異常的判讀流程" data-en="III. Diagnosing expression anomalies">三、表現異常的判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="基因表現問題分層流程" data-en="Layered diagnosis of expression defects">基因表現問題分層流程</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="mRNA 量正常但蛋白量降？ → 翻譯/穩定性問題 (5'UTR uORF、miRNA、ubiquitin)。" data-en="mRNA normal but protein low? → translation / stability defect (5'UTR uORF, miRNA, ubiquitin).">mRNA 量正常但蛋白量降？ → 翻譯/穩定性問題 (5'UTR uORF、miRNA、ubiquitin)。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="mRNA 量降、promoter ATAC 訊號弱？ → 啟動子 / enhancer / TF 問題 (轉至 Ch.8)。" data-en="mRNA low and promoter ATAC weak? → promoter / enhancer / TF problem (see Ch.8).">mRNA 量降、promoter ATAC 訊號弱？ → 啟動子 / enhancer / TF 問題 (轉至 Ch.8)。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="出現異常 splice junction (rMATS PSI 顯著)？ → 替代剪接事件 (SE/IR/A3SS…)。" data-en="Aberrant splice junctions (rMATS PSI)? → alternative-splicing event (SE/IR/A3SS…).">出現異常 splice junction (rMATS PSI 顯著)？ → 替代剪接事件 (SE/IR/A3SS…)。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="ORF 中出現 PTC (premature termination codon)？ → NMD (nonsense-mediated decay) 路徑。" data-en="ORF carries a PTC? → NMD (nonsense-mediated decay).">ORF 中出現 PTC？ → NMD (nonsense-mediated decay) 路徑。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="Ribo-seq footprint 與 RNA-seq 不一致？ → 翻譯效率改變 (uORF、IRES、cap-independent)。" data-en="Ribo-seq footprints diverge from RNA-seq? → translation-efficiency change (uORF, IRES, cap-independent).">Ribo-seq footprint 與 RNA-seq 不一致？ → 翻譯效率改變 (uORF、IRES、cap-independent)。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="轉譯" data-en="TRANSLATION">轉譯</div>
+<h2 data-zh="四、密碼子表與核糖體" data-en="IV. Codon table &amp; the ribosome">四、密碼子表與核糖體</h2>
+<div data-lang="zh">
+<p><strong>遺傳密碼</strong>：64 codons 編碼 20 個胺基酸 + 3 個終止子 (UAA, UAG, UGA)。性質：</p>
+<ul>
+<li><strong>Triplet</strong>：3 個鹼基為一單位；</li>
+<li><strong>Non-overlapping</strong>：閱讀框不重疊 (除少數病毒)；</li>
+<li><strong>Universal</strong>：幾乎所有生物共享 (粒線體有少數差異)；</li>
+<li><strong>Degenerate</strong>：多數胺基酸由多 codon 編碼 (third-position wobble)；</li>
+<li><strong>AUG</strong>：起始碼，編碼 Met (細菌為 fMet)。</li>
+</ul>
+<p><strong>核糖體</strong>：原核 70S (50S + 30S)，真核 <strong>80S (60S + 40S)</strong>。三個 tRNA 結合位 A (aminoacyl)、P (peptidyl)、E (exit)。<strong>肽鍵生成由 23S rRNA / 28S rRNA 催化</strong> (ribozyme，Cech &amp; Altman, Nobel 1989)。</p>
+<p><strong>Kozak 共識序列</strong> (真核)：<code>gccRccAUGG</code>，其中 -3 嘌呤 (R) 與 +4 G 最重要，引導小單元正確定位於起始碼。原核則為 <strong>Shine-Dalgarno</strong> 序列 (16S rRNA 互補)。</p>
+</div>
+<div data-lang="en">
+<p><strong>The genetic code</strong>: 64 codons → 20 amino acids + 3 stops (UAA, UAG, UGA). Properties:</p>
+<ul>
+<li><strong>Triplet</strong>: 3 bases per unit;</li>
+<li><strong>Non-overlapping</strong>: frames don't overlap (with rare viral exceptions);</li>
+<li><strong>Universal</strong>: shared by nearly all life (mitochondria differ slightly);</li>
+<li><strong>Degenerate</strong>: most amino acids have multiple codons (third-position wobble);</li>
+<li><strong>AUG</strong>: start codon → Met (fMet in bacteria).</li>
+</ul>
+<p><strong>Ribosomes</strong>: prokaryotic 70S (50S + 30S); eukaryotic <strong>80S (60S + 40S)</strong>. Three tRNA sites: A (aminoacyl), P (peptidyl), E (exit). <strong>Peptide bond formation is catalysed by 23S/28S rRNA</strong> — a ribozyme (Cech &amp; Altman, Nobel 1989).</p>
+<p><strong>Kozak consensus</strong> (eukaryote): <code>gccRccAUGG</code>; -3 purine (R) and +4 G are key for ribosome positioning on the start codon. Prokaryotes use the <strong>Shine-Dalgarno</strong> sequence (complementary to 16S rRNA).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="五、密碼子翻譯模擬器" data-en="V. Codon translator">五、密碼子翻譯模擬器</h2>
+<div class="interactive-panel">
+<div class="slider-group"><label><span data-zh="輸入 mRNA 序列 (5'→3', 含 ATG)" data-en="Input mRNA (5'→3', incl. ATG)">輸入 mRNA 序列 (5'→3')</span><span id="rnaLen">21 nt</span></label>
+<input type="text" id="rnaInput" value="ATGGCATTCGGCTACTAATGA" style="width:100%;padding:10px 14px;border:1px solid var(--c-border);border-radius:8px;font-family:var(--font-mono);font-size:.95rem;letter-spacing:2px"></div>
+<div style="margin-top:14px;font-family:var(--font-mono);font-size:.88rem;line-height:1.9">
+  <div><span data-zh="閱讀框 (frame 0)" data-en="Frame 0">閱讀框 (frame 0)</span>: <span id="outFrame" style="color:var(--c-accent-dark);font-weight:600"></span></div>
+  <div><span data-zh="蛋白序列 (single-letter)" data-en="Protein (1-letter)">蛋白序列</span>: <span id="outProt" style="color:var(--c-highlight)"></span></div>
+</div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="statStart">Start: —</span>
+  <span class="sim-stat fail" id="statStop">Stop: —</span>
+  <span class="sim-stat info" id="statAA">AAs: —</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="六、原核 vs 真核轉錄與轉譯" data-en="VI. Pro- vs Eukaryotic transcription &amp; translation">六、原核 vs 真核轉錄與轉譯</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="特徵" data-en="Feature">特徵</th><th data-zh="原核 (E. coli)" data-en="Prokaryote">原核 (E. coli)</th><th data-zh="真核 (人類)" data-en="Eukaryote">真核 (人類)</th></tr></thead>
+<tbody>
+<tr><td data-zh="RNA Pol 種類" data-en="RNA polymerases">RNA Pol 種類</td><td>1 (σ factor 提供特異性)</td><td>3 (Pol I/II/III) + organellar</td></tr>
+<tr><td data-zh="Promoter" data-en="Promoter">Promoter</td><td>-10 (Pribnow), -35</td><td>TATA, BRE, Inr, DPE, CpG island</td></tr>
+<tr><td data-zh="Capping / polyA" data-en="Capping / polyA">Capping / polyA</td><td><span data-zh="無" data-en="None">無</span></td><td>m<sup>7</sup>G cap + polyA tail</td></tr>
+<tr><td data-zh="Splicing" data-en="Splicing">Splicing</td><td><span data-zh="罕見 (group I/II 自剪)" data-en="rare (group I/II self-splice)">罕見 (group I/II 自剪)</span></td><td><span data-zh="廣泛 (spliceosomal)" data-en="extensive (spliceosomal)">廣泛 (spliceosomal)</span></td></tr>
+<tr><td data-zh="Operon / polycistronic" data-en="Operon / polycistronic">Operon / polycistronic</td><td><span data-zh="是 (lac, trp, ...)" data-en="Yes (lac, trp, ...)">是 (lac, trp, ...)</span></td><td><span data-zh="罕見 (monocistronic)" data-en="rare (monocistronic)">罕見 (monocistronic)</span></td></tr>
+<tr><td data-zh="轉錄與翻譯時空關係" data-en="Coupling">轉錄與翻譯時空關係</td><td><span data-zh="耦合 (同時、同地)" data-en="Coupled (same place &amp; time)">耦合 (同時、同地)</span></td><td><span data-zh="分隔 (細胞核 vs 細胞質)" data-en="Separated (nucleus vs cytoplasm)">分隔</span></td></tr>
+<tr><td data-zh="Ribosome" data-en="Ribosome">Ribosome</td><td>70S (50S + 30S)</td><td>80S (60S + 40S)</td></tr>
+<tr><td data-zh="翻譯起始 RNA 元件" data-en="Translation start element">翻譯起始 RNA 元件</td><td>Shine-Dalgarno (16S rRNA)</td><td>Kozak + 5' cap scan</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="ENCODE &amp; Ribo-seq" data-en="ENCODE &amp; RIBO-SEQ">ENCODE &amp; Ribo-seq</div>
+<h2 data-zh="七、ENCODE cCRE 與翻譯體解析" data-en="VII. ENCODE cCRE &amp; the translatome">七、ENCODE cCRE 與翻譯體解析</h2>
+<div data-lang="zh">
+<p><strong>ENCODE 3 (Moore 2020 Nature)</strong> 釋出 <strong>926,535 個人類 candidate cis-regulatory elements (cCRE)</strong>，依 DNase-seq + ChIP-seq (H3K4me3, H3K27ac, CTCF) 分為 5 類：</p>
+<ul>
+<li><strong>PLS</strong> (promoter-like signature) — H3K4me3 高、靠近 TSS；</li>
+<li><strong>pELS</strong> (proximal enhancer-like) — H3K27ac 高、距 TSS 2 kb 內；</li>
+<li><strong>dELS</strong> (distal enhancer-like) — &gt;2 kb；</li>
+<li><strong>CTCF-only</strong> — 絕緣子；</li>
+<li><strong>DNase-only / DNase-H3K4me3</strong>。</li>
+</ul>
+<p><strong>Ribo-seq (Ingolia 2009 Science)</strong>：以 cycloheximide 凍結核糖體，RNase I 消化未保護的 mRNA，剩下 ~28-30 nt 的<strong>核糖體足跡 (ribosome footprint)</strong> 經 Illumina 定序。能：</p>
+<ul>
+<li>計算<strong>翻譯效率 (TE = Ribo / RNA)</strong>；</li>
+<li>偵測 <strong>uORF</strong>、<strong>非典型 ORF (smORF, sORF)</strong>、<strong>frame-shifting</strong>；</li>
+<li>3-nt periodicity 驗證真實翻譯 (區別 lncRNA 中的「假 ORF」)。</li>
+</ul>
+<p>新興技術：<strong>單細胞 RNA-seq (10x Chromium)</strong>、<strong>SLAM-seq</strong> (代謝標記 4sU 區分新生 vs 既存 mRNA)、<strong>SHAPE-MaP</strong> (RNA 二級結構)、<strong>Nanopore direct RNA</strong> (m6A、polyA 直讀)。</p>
+</div>
+<div data-lang="en">
+<p><strong>ENCODE 3 (Moore 2020 Nature)</strong> released <strong>926,535 candidate cis-regulatory elements (cCREs)</strong>, partitioned by DNase-seq + ChIP-seq (H3K4me3, H3K27ac, CTCF) into 5 classes:</p>
+<ul>
+<li><strong>PLS</strong> — promoter-like, high H3K4me3, near TSS;</li>
+<li><strong>pELS</strong> — proximal enhancer-like, high H3K27ac, &lt;2 kb from TSS;</li>
+<li><strong>dELS</strong> — distal enhancer-like, &gt;2 kb;</li>
+<li><strong>CTCF-only</strong> — insulators;</li>
+<li><strong>DNase-only / DNase-H3K4me3</strong>.</li>
+</ul>
+<p><strong>Ribo-seq (Ingolia 2009 Science)</strong>: cycloheximide freezes ribosomes, RNase I digests unprotected mRNA, leaving ~28-30 nt <strong>ribosome footprints</strong> that are Illumina-sequenced. Enables:</p>
+<ul>
+<li><strong>translation efficiency (TE = Ribo / RNA)</strong> calculations;</li>
+<li>detection of <strong>uORFs</strong>, <strong>smORFs/sORFs</strong>, and <strong>frame-shifts</strong>;</li>
+<li>3-nt periodicity confirms genuine translation (distinguishing real ORFs from lncRNA noise).</li>
+</ul>
+<p>Adjacent technologies: <strong>scRNA-seq (10x Chromium)</strong>; <strong>SLAM-seq</strong> (4sU labels nascent vs pre-existing mRNA); <strong>SHAPE-MaP</strong> (RNA secondary structure); <strong>Nanopore direct RNA</strong> (reads m6A and polyA directly).</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="八、R + Python 表現定量" data-en="VIII. Expression quant in R + Python">八、R + Python 表現定量</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># Read GTF + count reads in exons (Rsubread)</span>
+<span class="kw">library</span>(GenomicFeatures)
+<span class="kw">library</span>(Rsubread)
+<span class="kw">library</span>(DESeq2)
+
+txdb &lt;- <span class="kw">makeTxDbFromGFF</span>(<span class="str">"gencode.v45.basic.gtf"</span>, format=<span class="str">"gtf"</span>)
+ex &lt;- <span class="kw">exonsBy</span>(txdb, by=<span class="str">"gene"</span>)
+
+fc &lt;- <span class="kw">featureCounts</span>(
+  files=<span class="kw">c</span>(<span class="str">"ctrl1.bam"</span>,<span class="str">"ctrl2.bam"</span>,<span class="str">"trt1.bam"</span>,<span class="str">"trt2.bam"</span>),
+  annot.ext=<span class="str">"gencode.v45.basic.gtf"</span>, isGTFAnnotationFile=<span class="kw">TRUE</span>,
+  GTF.featureType=<span class="str">"exon"</span>, GTF.attrType=<span class="str">"gene_id"</span>,
+  isPairedEnd=<span class="kw">TRUE</span>, nthreads=<span class="num">8</span>)
+
+<span class="comment"># DESeq2 differential expression</span>
+coldata &lt;- <span class="kw">data.frame</span>(
+  row.names=<span class="kw">colnames</span>(fc$counts),
+  condition=<span class="kw">factor</span>(<span class="kw">c</span>(<span class="str">"ctrl"</span>,<span class="str">"ctrl"</span>,<span class="str">"trt"</span>,<span class="str">"trt"</span>)))
+dds &lt;- <span class="kw">DESeqDataSetFromMatrix</span>(fc$counts, coldata, ~condition)
+dds &lt;- <span class="kw">DESeq</span>(dds)
+res &lt;- <span class="kw">results</span>(dds, contrast=<span class="kw">c</span>(<span class="str">"condition"</span>,<span class="str">"trt"</span>,<span class="str">"ctrl"</span>))
+<span class="kw">summary</span>(res)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># Translate ORFs from a transcript model (Biopython + pyfaidx)</span>
+<span class="kw">from</span> Bio.Seq <span class="kw">import</span> Seq
+<span class="kw">from</span> Bio.Data <span class="kw">import</span> CodonTable
+<span class="kw">import</span> pyfaidx, gffutils
+
+table = CodonTable.unambiguous_dna_by_name[<span class="str">"Standard"</span>]
+<span class="func">print</span>(<span class="str">"Stops:"</span>, table.stop_codons)         <span class="comment"># UAA, UAG, UGA</span>
+<span class="func">print</span>(<span class="str">"Start:"</span>, table.start_codons)        <span class="comment"># ATG (+ rare alt)</span>
+
+fa = pyfaidx.Fasta(<span class="str">"chm13v2.0.fa"</span>)
+db = gffutils.create_db(<span class="str">"gencode.v45.gff3"</span>, <span class="str">":memory:"</span>, force=<span class="kw">True</span>)
+
+<span class="kw">def</span> translate_cds(tx_id):
+    exons = <span class="kw">sorted</span>(db.children(tx_id, featuretype=<span class="str">"CDS"</span>), key=<span class="kw">lambda</span> e: e.start)
+    seq = <span class="str">""</span>.join(<span class="kw">str</span>(fa[e.seqid][e.start-<span class="num">1</span>:e.end]) <span class="kw">for</span> e <span class="kw">in</span> exons)
+    <span class="kw">if</span> exons[<span class="num">0</span>].strand == <span class="str">"-"</span>:
+        seq = <span class="kw">str</span>(Seq(seq).reverse_complement())
+    <span class="kw">return</span> <span class="kw">str</span>(Seq(seq).translate(to_stop=<span class="kw">True</span>))
+
+<span class="func">print</span>(translate_cds(<span class="str">"ENST00000367770.8"</span>)[:<span class="num">60</span>])
+
+<span class="comment"># Counting reads per gene with pysam</span>
+<span class="kw">import</span> pysam
+bam = pysam.AlignmentFile(<span class="str">"sample.bam"</span>, <span class="str">"rb"</span>)
+counts = {}
+<span class="kw">for</span> gene <span class="kw">in</span> db.features_of_type(<span class="str">"gene"</span>):
+    counts[gene.id] = bam.count(gene.seqid, gene.start, gene.end)
+<span class="func">print</span>(<span class="kw">sorted</span>(counts.items(), key=<span class="kw">lambda</span> x: -x[<span class="num">1</span>])[:<span class="num">5</span>])
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="九、常見誤解" data-en="IX. Common pitfalls">九、常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：一個基因 = 一個 mRNA = 一個蛋白" data-en="Myth 1: One gene = one mRNA = one protein">迷思 1：一基因一蛋白</span></h4>
+<div data-lang="zh"><p>多 promoter、多 polyA、替代剪接，使單一基因產生數十種 isoform。例如 <em>DSCAM</em> 在果蠅可產生 38,016 種剪接變異。蛋白還受 PTM (磷酸化、ubiquitin、糖基化) 進一步多樣化。</p></div>
+<div data-lang="en"><p>Multiple promoters, polyA sites, and alternative splicing yield dozens of isoforms per gene. Fly <em>DSCAM</em> can produce 38,016 splice variants. PTMs (phosphorylation, ubiquitin, glycosylation) diversify proteins further.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：RNA-seq fold change = 蛋白 fold change" data-en="Myth 2: RNA-seq FC = protein FC">迷思 2：RNA fold change = 蛋白 fold change</span></h4>
+<div data-lang="zh"><p>大規模 proteomics 研究顯示 mRNA 與蛋白量相關係數僅 ~0.4-0.6。翻譯效率、蛋白穩定性可貢獻 40-60% 變異——這就是 Ribo-seq、proteomics 的重要性。</p></div>
+<div data-lang="en"><p>Large proteomics datasets find mRNA-protein correlation only ~0.4-0.6. Translation efficiency and protein stability contribute 40-60% of variance — hence Ribo-seq and proteomics matter.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：mRNA 5' cap 與普通 5' phosphate 同" data-en="Myth 3: 5' cap is just a phosphate">迷思 3：cap = 普通磷酸基</span></h4>
+<div data-lang="zh"><p>5' cap 為 <strong>m<sup>7</sup>G 經 5'-5' 三磷酸連接</strong>到 mRNA 第一個核苷酸——這個獨特的反向連結保護 mRNA 不被 5'→3' 外切酶 (Xrn1) 降解，並被 eIF4E 辨識以啟動翻譯。</p></div>
+<div data-lang="en"><p>The 5' cap is an <strong>m<sup>7</sup>G linked via 5'-5' triphosphate</strong> to the first nucleotide — this unique reverse linkage shields mRNA from the 5'→3' exonuclease Xrn1 and is recognized by eIF4E to initiate translation.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：所有 ORF 都會翻譯" data-en="Myth 4: All ORFs are translated">迷思 4：所有 ORF 都會被翻譯</span></h4>
+<div data-lang="zh"><p>單純由 ATG…STOP 定義的 ORF 大量存在於 lncRNA、UTR；Ribo-seq 顯示僅一部分 (uORF / smORF) 確實被翻譯。3-nt periodicity 是判定真實翻譯的金標準。</p></div>
+<div data-lang="en"><p>ATG…STOP-defined ORFs abound in lncRNAs and UTRs, but Ribo-seq shows only a fraction (uORFs / smORFs) are truly translated. 3-nt periodicity is the gold standard for genuine translation.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 真核 mRNA 的 5' cap 結構為何？" data-en="Q1. The 5' cap of eukaryotic mRNA is?">Q1. 真核 mRNA 的 5' cap 結構為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="普通 5'-磷酸基" data-en="A normal 5' phosphate">普通 5'-磷酸基</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="AAUAAA 序列" data-en="AAUAAA sequence">AAUAAA 序列</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="m⁷G 經 5'-5' triphosphate 連結到第一個核苷酸" data-en="m⁷G linked via 5'-5' triphosphate">m⁷G 經 5'-5' triphosphate 連結</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="polyA tail" data-en="polyA tail">polyA tail</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">m⁷G cap 為共轉錄修飾，反向 5'-5' 三磷酸鍵保護 mRNA 不被 Xrn1 降解，並招募 eIF4E 啟動翻譯。AAUAAA 是 polyA signal。</span><span data-lang="en">The m⁷G cap is added co-transcriptionally via a reverse 5'-5' triphosphate; it protects from Xrn1 and recruits eIF4E. AAUAAA is the polyA signal.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. Kozak 共識序列 (gccRccAUGG) 的功能為何？" data-en="Q2. What does the Kozak consensus (gccRccAUGG) do?">Q2. Kozak 共識序列 (gccRccAUGG) 的功能為何？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="轉錄起始" data-en="Initiates transcription">轉錄起始</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="引導真核 40S 核糖體小單元在正確 AUG 上啟動翻譯" data-en="Guides eukaryotic 40S to the correct AUG to start translation">引導 40S 在正確 AUG 啟動翻譯</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="標記 mRNA 為 NMD 標靶" data-en="Marks mRNA for NMD">標記 mRNA 為 NMD</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="加上 polyA tail" data-en="Adds polyA tail">加 polyA</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">真核翻譯起始為 cap-dependent scanning：40S + eIF1/1A/3/5 從 5' cap 沿 5'UTR 掃描，當 Kozak 強度足夠 (尤其 -3 嘌呤 + +4 G)，就在該 AUG 起始。原核則以 Shine-Dalgarno 對齊。</span><span data-lang="en">Eukaryotic translation initiation is cap-dependent scanning: the 40S + eIF1/1A/3/5 scan 5'UTR from the cap, and a strong Kozak (esp. -3 purine, +4 G) starts at that AUG. Prokaryotes use Shine-Dalgarno alignment.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 下列何者不屬於 ENCODE 3 cCRE 的五大類別之一？" data-en="Q3. Which is NOT one of ENCODE 3's five cCRE classes?">Q3. 下列何者不屬於 ENCODE 3 cCRE 的五大類別之一？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>PLS (promoter-like)</span></div>
+<div class="quiz-opt"><span>B.</span><span>pELS / dELS (enhancer-like)</span></div>
+<div class="quiz-opt"><span>C.</span><span>CTCF-only</span></div>
+<div class="quiz-opt" data-correct="1"><span>D.</span><span data-zh="rRNA gene body" data-en="rRNA gene body">rRNA gene body</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">ENCODE 3 cCRE 五類為 PLS、pELS、dELS、CTCF-only、DNase-H3K4me3 / DNase-only。rRNA gene body 並非調控元件分類；rRNA 基因 promoter 屬 Pol I 系統，不在 cCRE 範圍。</span><span data-lang="en">The five ENCODE 3 cCRE classes are PLS, pELS, dELS, CTCF-only, and DNase-H3K4me3 / DNase-only. rRNA gene bodies are not regulatory elements; rRNA promoters belong to the Pol I system and are excluded.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="dna-structure-replication.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.5 DNA 結構與複製" data-en="Ch.5 DNA Structure &amp; Replication">Ch.5 DNA 結構與複製</span></a>
+<a href="mutation-dna-repair.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.7 突變與 DNA 修復" data-en="Ch.7 Mutation &amp; DNA Repair">Ch.7 突變與 DNA 修復</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.6 Gene Expression</footer>
+<script src="i18n.js"></script>
+<script>
+(function(){const bar=document.getElementById('progressBar');if(!bar)return;window.addEventListener('scroll',()=>{const h=document.documentElement.scrollHeight-window.innerHeight;bar.style.width=(window.scrollY/h*100)+'%';});})();
+// Codon translator
+(function(){
+  const codonTable={
+    TTT:'F',TTC:'F',TTA:'L',TTG:'L',CTT:'L',CTC:'L',CTA:'L',CTG:'L',
+    ATT:'I',ATC:'I',ATA:'I',ATG:'M',GTT:'V',GTC:'V',GTA:'V',GTG:'V',
+    TCT:'S',TCC:'S',TCA:'S',TCG:'S',CCT:'P',CCC:'P',CCA:'P',CCG:'P',
+    ACT:'T',ACC:'T',ACA:'T',ACG:'T',GCT:'A',GCC:'A',GCA:'A',GCG:'A',
+    TAT:'Y',TAC:'Y',TAA:'*',TAG:'*',CAT:'H',CAC:'H',CAA:'Q',CAG:'Q',
+    AAT:'N',AAC:'N',AAA:'K',AAG:'K',GAT:'D',GAC:'D',GAA:'E',GAG:'E',
+    TGT:'C',TGC:'C',TGA:'*',TGG:'W',CGT:'R',CGC:'R',CGA:'R',CGG:'R',
+    AGT:'S',AGC:'S',AGA:'R',AGG:'R',GGT:'G',GGC:'G',GGA:'G',GGG:'G'
+  };
+  const inp=document.getElementById('rnaInput');
+  const oFrame=document.getElementById('outFrame');
+  const oProt=document.getElementById('outProt');
+  const sLen=document.getElementById('rnaLen');
+  const sSt=document.getElementById('statStart');
+  const sSp=document.getElementById('statStop');
+  const sAA=document.getElementById('statAA');
+  function update(){
+    const s=inp.value.toUpperCase().replace(/[^ATGC]/g,'');
+    inp.value=s; sLen.textContent=s.length+' nt';
+    const codons=[]; for(let i=0;i<s.length-2;i+=3) codons.push(s.substr(i,3));
+    oFrame.textContent=codons.join(' ');
+    let prot=''; let started=false; let stopped=false;
+    for(const c of codons){
+      const aa=codonTable[c]||'?';
+      if(aa==='*'){stopped=true; prot+='*'; break;}
+      prot+=aa;
+      if(c==='ATG') started=true;
+    }
+    oProt.textContent=prot;
+    sSt.textContent='Start: '+(s.startsWith('ATG')?'ATG ✓':'— ✗');
+    sSp.textContent='Stop: '+(stopped?'✓':'—');
+    sAA.textContent='AAs: '+prot.replace('*','').length;
+  }
+  inp.addEventListener('input',update);
+  document.addEventListener('langchange',update);
+  update();
+})();
+// Code tabs + quiz
+(function(){
+  document.querySelectorAll('.code-tab-btn').forEach(b=>{
+    b.addEventListener('click',()=>{
+      const t=b.dataset.tab; const p=b.closest('.code-tabs');
+      p.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active',x===b));
+      p.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));
+    });
+  });
+  document.querySelectorAll('.quiz-q').forEach(q=>{
+    const opts=q.querySelectorAll('.quiz-opt'); const fb=q.querySelector('.quiz-feedback');
+    opts.forEach(o=>{o.addEventListener('click',()=>{
+      opts.forEach(x=>x.classList.remove('correct','wrong'));
+      const c=o.dataset.correct==='1'; o.classList.add(c?'correct':'wrong');
+      if(fb){fb.classList.add('show',c?'correct-fb':'wrong-fb');}
+    });});
+  });
+})();
+</script>
+</body></html>

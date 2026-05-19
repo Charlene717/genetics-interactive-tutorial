@@ -1,0 +1,408 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.16 Epigenetics &amp; Inheritance — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html" class="active">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.16 / 18 · BLOCK E</div>
+<h1 data-zh="表觀遺傳 (Epigenetics &amp; Inheritance)" data-en="Epigenetics &amp; Inheritance">表觀遺傳 (Epigenetics &amp; Inheritance)</h1>
+<p class="subtitle" data-lang="zh">序列以外的遺傳訊息——DNA 甲基化、組蛋白密碼、X 失活、印記基因、跨代表觀遺傳。</p>
+<p class="subtitle" data-lang="en">Inheritance beyond sequence — DNA methylation, histone code, X-inactivation, imprinting, transgenerational epigenetics.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="什麼是表觀遺傳？" data-en="What is epigenetics?">什麼是表觀遺傳？</h2>
+<div data-lang="zh">
+<p><strong>表觀遺傳 (epigenetics)</strong> 指基因表現可遺傳的改變，<strong>不涉及 DNA 序列本身的變化</strong>。同一個基因組可以在不同細胞中產生神經元、肝細胞、肌肉細胞——關鍵就在 DNA 上「外加的」化學修飾與染色質結構決定哪些基因開、哪些關。</p>
+<p>三個主要層級：(1) <strong>DNA 甲基化</strong>——以共價方式在 CpG 二核苷酸的胞嘧啶 5 號位加上甲基 (5mC)；(2) <strong>組蛋白修飾</strong>——核小體上的 H3/H4 尾端進行乙醯化、甲基化、磷酸化等；(3) <strong>非編碼 RNA 與染色質高階結構</strong>——lncRNA (如 Xist)、TAD、A/B compartments。Adrian Bird (2002 Genes Dev) 整合這些機制為「DNA methylation pattern as cellular memory」。</p>
+</div>
+<div data-lang="en">
+<p><strong>Epigenetics</strong> describes heritable changes in gene expression <strong>without alteration of the underlying DNA sequence</strong>. The same genome produces neurons, hepatocytes, and myocytes — the difference lies in chemical marks layered on DNA and chromatin structure dictating which genes are on or off.</p>
+<p>Three major layers: (1) <strong>DNA methylation</strong> — covalent addition of a methyl group to the 5-position of cytosine in CpG dinucleotides (5mC); (2) <strong>histone modifications</strong> — acetylation, methylation, phosphorylation, etc. on H3/H4 tails; (3) <strong>non-coding RNAs &amp; higher-order chromatin</strong> — lncRNAs (e.g., Xist), TADs, A/B compartments. Adrian Bird (2002 Genes Dev) framed this as "DNA methylation patterns as cellular memory."</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>基因型 (genotype) 是「演員名單」，表觀基因組 (epigenome) 是「劇本與舞台指示」——同一批演員依不同劇本演出不同角色。表觀標記在減數分裂時大多會被「重新編寫」，但少數會跨代傳遞，這是當前最熱的研究前沿之一。</span>
+<span data-lang="en"><strong>Key insight:</strong> Genotype is the "cast list"; the epigenome is the "script and stage directions" — the same actors play different roles with different scripts. Most epigenetic marks are reset at meiosis, but a few escape and pass across generations — currently one of the hottest research frontiers.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="DNA 甲基化" data-en="DNA METHYLATION">DNA 甲基化</div>
+<h2 data-zh="一、5mC、CpG 島與動態調控" data-en="I. 5mC, CpG islands, and dynamic regulation">一、5mC、CpG 島與動態調控</h2>
+<div data-lang="zh">
+<p>哺乳類 DNA 甲基化集中在 <strong>CpG 二核苷酸</strong>。基因組約有 2,800 萬個 CpG，70–80% 為甲基化狀態；唯一例外是 <strong>CpG 島 (CpG islands)</strong>——通常位於 promoter 前後 1 kb 內，富含 CpG (obs/exp &gt;0.6) 且大多未甲基化。當 CpG 島被甲基化時，下游基因表現會被大幅抑制 (約 70%)。</p>
+<p>近年發現 <strong>CpG shores</strong> (CpG 島外 ±2 kb) 才是組織特異甲基化差異最大的區域 (Irizarry 2009 Nat Genet)。</p>
+</div>
+<div data-lang="en">
+<p>Mammalian DNA methylation occurs predominantly at <strong>CpG dinucleotides</strong>. The genome harbors ~28 million CpGs, of which 70–80% are methylated; the exception is <strong>CpG islands</strong> — typically within 1 kb of promoters, CpG-rich (obs/exp &gt;0.6), and mostly unmethylated. Promoter CpG-island methylation silences ~70% of downstream genes.</p>
+<p>More recently, <strong>CpG shores</strong> (within ±2 kb of CpG islands) emerged as the most tissue-variable regions (Irizarry 2009 Nat Genet).</p>
+</div>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">✏️</div><h4 data-zh="寫入 (Writers): DNMTs" data-en="Writers: DNMTs">寫入 (Writers): DNMTs</h4>
+<div data-lang="zh"><p><strong>DNMT1</strong> 為「維持型」——在 DNA 複製時根據母股甲基化模板複製到女股；<strong>DNMT3A / 3B</strong> 為「從頭型 (de novo)」——在胚胎發育與生殖細胞期建立新的甲基化模式。<strong>DNMT3L</strong> 為輔因子。</p></div>
+<div data-lang="en"><p><strong>DNMT1</strong> is the "maintenance" enzyme — copying methylation from parental to daughter strand during replication; <strong>DNMT3A/3B</strong> are "de novo" — establishing new patterns during development and gametogenesis. <strong>DNMT3L</strong> is a cofactor.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧽</div><h4 data-zh="抹除 (Erasers): TETs" data-en="Erasers: TETs">抹除 (Erasers): TETs</h4>
+<div data-lang="zh"><p><strong>TET1/2/3</strong> 將 5mC 氧化為 5hmC → 5fC → 5caC，後者由 TDG 修復路徑切除完成去甲基化。<strong>5hmC</strong> 在腦組織極為豐富，被認為是獨立的活性表觀標記，並非單純的中間產物。</p></div>
+<div data-lang="en"><p><strong>TET1/2/3</strong> oxidize 5mC → 5hmC → 5fC → 5caC, the last two excised by TDG-driven base excision repair to complete demethylation. <strong>5hmC</strong> is abundant in brain and is now considered an independent active mark, not merely an intermediate.</p></div>
+</div>
+</div>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>臨床警示：</strong>DNMT3A 與 TET2 是 AML 中最常突變的基因之一 (各約 20–25%)，也是 <strong>clonal hematopoiesis of indeterminate potential (CHIP)</strong> 的主要驅動者，與心血管事件風險升高有關 (Jaiswal 2017 NEJM)。</span>
+<span data-lang="en"><strong>Clinical alert:</strong> DNMT3A and TET2 are among the most commonly mutated genes in AML (~20–25% each) and are the leading drivers of <strong>clonal hematopoiesis of indeterminate potential (CHIP)</strong>, associated with increased cardiovascular events (Jaiswal 2017 NEJM).</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="組蛋白密碼" data-en="HISTONE CODE">組蛋白密碼</div>
+<h2 data-zh="二、核小體與組蛋白修飾密碼" data-en="II. Nucleosome and the histone modification code">二、核小體與組蛋白修飾密碼</h2>
+<div data-lang="zh">
+<p>核小體 (nucleosome) 是染色質的基本單位——<strong>147 bp DNA</strong> 圍繞 H2A、H2B、H3、H4 各兩個分子組成的八聚體 1.65 圈。組蛋白 N 端尾巴突出於核小體表面，提供修飾平台。Strahl &amp; Allis (2000 Nature) 提出「<strong>histone code</strong>」假說：不同修飾組合形成「密碼」，由「reader」蛋白讀取後決定染色質狀態。</p>
+</div>
+<div data-lang="en">
+<p>The nucleosome — chromatin's fundamental unit — wraps <strong>147 bp of DNA</strong> 1.65 turns around an octamer of H2A, H2B, H3, H4 (two each). Histone N-terminal tails protrude and host modifications. Strahl &amp; Allis (2000 Nature) proposed the "<strong>histone code</strong>": modification combinations are read by "reader" proteins to set chromatin states.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="標記" data-en="Mark">標記</th><th data-zh="位置 / 功能" data-en="Location / Function">位置 / 功能</th><th data-zh="關鍵 writer" data-en="Key writer">關鍵 writer</th></tr></thead>
+<tbody>
+<tr><td><strong>H3K4me3</strong></td><td data-zh="活躍 promoter / TSS" data-en="Active promoter / TSS">活躍 promoter / TSS</td><td>MLL / SET1</td></tr>
+<tr><td><strong>H3K4me1 + H3K27ac</strong></td><td data-zh="活躍 enhancer" data-en="Active enhancer">活躍 enhancer</td><td>MLL3/4 + p300/CBP</td></tr>
+<tr><td><strong>H3K27me3</strong></td><td data-zh="Polycomb 抑制 (PRC2)" data-en="Polycomb repression (PRC2)">Polycomb 抑制 (PRC2)</td><td>EZH2 (PRC2)</td></tr>
+<tr><td><strong>H3K9me3</strong></td><td data-zh="組成型異染色質" data-en="Constitutive heterochromatin">組成型異染色質</td><td>SUV39H1, SETDB1</td></tr>
+<tr><td><strong>H3K36me3</strong></td><td data-zh="正在轉錄之基因內部" data-en="Gene body of transcribed genes">正在轉錄之基因內部</td><td>SETD2</td></tr>
+<tr><td><strong>H4K20me1/3</strong></td><td data-zh="DNA 修復 / 異染色質" data-en="DNA repair / heterochromatin">DNA 修復 / 異染色質</td><td>SET8, SUV4-20</td></tr>
+</tbody></table>
+<div data-lang="zh">
+<p><strong>染色質重塑複合物 (ATP-dependent remodelers)：</strong></p>
+<ul>
+<li><strong>SWI/SNF (BAF)</strong>：滑動或彈出核小體，使 TF 可進入；ARID1A 為癌中最常突變的次單元之一。</li>
+<li><strong>ISWI</strong>：間隔調整，建立規律的核小體陣列。</li>
+<li><strong>CHD (NuRD)</strong>：耦合去乙醯化與重塑，常駐於異染色質邊界。</li>
+<li><strong>INO80 / SWR1</strong>：交換組蛋白變體 (H2A.Z, H3.3) 至特定位點。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>ATP-dependent chromatin remodelers:</strong></p>
+<ul>
+<li><strong>SWI/SNF (BAF)</strong>: slides or ejects nucleosomes for TF access; ARID1A is among the most mutated subunits in cancer.</li>
+<li><strong>ISWI</strong>: spaces nucleosomes into regular arrays.</li>
+<li><strong>CHD (NuRD)</strong>: couples deacetylation with remodeling; flanks heterochromatin boundaries.</li>
+<li><strong>INO80 / SWR1</strong>: exchanges histone variants (H2A.Z, H3.3) at specific sites.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="CpG 甲基化 vs 基因表現模擬" data-en="CpG methylation vs gene expression simulator">CpG 甲基化 vs 基因表現模擬</h2>
+<div data-lang="zh"><p>切換 promoter CpG 島中 10 個 CpG 位點的甲基化狀態，觀察基因表現量的變化。每多一個甲基化 CpG，預期表現量約衰減 7–10%。</p></div>
+<div data-lang="en"><p>Toggle methylation at 10 CpG sites in a promoter CpG island; observe predicted expression. Each additional methylated CpG decreases expression by ~7–10%.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row" id="cpgRow" style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px"></div>
+<div class="sim-stats">
+  <span class="sim-stat info" id="cpgCount">—</span>
+  <span class="sim-stat pass" id="cpgExpr">—</span>
+  <span class="sim-stat fail" id="cpgState">—</span>
+</div>
+<div class="chart-container" style="height:200px"><canvas id="cpgChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="X 失活與印記" data-en="XCI &amp; IMPRINTING">X 失活與印記</div>
+<h2 data-zh="三、X 染色體失活與印記基因" data-en="III. X-inactivation and imprinted genes">三、X 染色體失活與印記基因</h2>
+<div data-lang="zh">
+<p><strong>X 失活 (XCI)：</strong>Mary Lyon (1961 Nature) 觀察到三色貓的毛色斑塊，提出女性其中一條 X 在早期胚胎隨機失活。失活由 <strong>X 失活中心 (XIC)</strong> 上的長非編碼 RNA <strong>Xist</strong> 啟動——Xist 在順式 (cis) 包覆整條 X，招募 PRC2 沉積 H3K27me3 形成異染色質 Barr body。約 <strong>15% 的 X 基因</strong>「逃脫」失活，這是 XX 與 XY 表現差異的關鍵來源。</p>
+<p><strong>基因組印記 (genomic imprinting)</strong> (Reik &amp; Walter 2001 NRG)：少數基因 (人類約 100 個) 僅表現父系或母系等位，受精蛋父母 source 決定。差異性甲基化區 (DMR) 在生殖細胞形成期建立。</p>
+</div>
+<div data-lang="en">
+<p><strong>X-inactivation (XCI):</strong> Mary Lyon (1961 Nature) inferred from calico cat patches that females silence one X randomly in the early embryo. Silencing is triggered by the long non-coding RNA <strong>Xist</strong> at the <strong>X-inactivation center (XIC)</strong> — Xist coats the X in cis, recruiting PRC2 to deposit H3K27me3 and form the heterochromatic Barr body. About <strong>15% of X-linked genes "escape"</strong> XCI, a key source of XX vs XY expression differences.</p>
+<p><strong>Genomic imprinting</strong> (Reik &amp; Walter 2001 NRG): ~100 human genes are expressed only from the paternal or maternal allele, determined by parent of origin. Differentially methylated regions (DMRs) are set during gametogenesis.</p>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="疾病" data-en="Disease">疾病</th><th data-zh="位點" data-en="Locus">位點</th><th data-zh="缺失 / UPD 來源" data-en="Deletion / UPD origin">缺失 / UPD 來源</th><th data-zh="表現" data-en="Phenotype">表現</th></tr></thead>
+<tbody>
+<tr><td>Prader-Willi (PWS)</td><td>15q11-q13</td><td data-zh="父系缺失 或 母系 UPD" data-en="Paternal del or maternal UPD">父系缺失 或 母系 UPD</td><td data-zh="新生兒低張、進食難 → 後期過食肥胖" data-en="Hypotonia → hyperphagic obesity">新生兒低張 → 過食肥胖</td></tr>
+<tr><td>Angelman (AS)</td><td>15q11-q13 (UBE3A)</td><td data-zh="母系缺失 或 父系 UPD" data-en="Maternal del or paternal UPD">母系缺失 或 父系 UPD</td><td data-zh="嚴重智能不足、癲癇、無言語、笑容" data-en="Severe ID, seizures, no speech, happy demeanor">嚴重智能不足、癲癇</td></tr>
+<tr><td>Beckwith-Wiedemann</td><td>11p15.5 (IGF2/H19)</td><td data-zh="父系雙重表現 (LOI)" data-en="Paternal expression gain (LOI)">父系雙重表現 (LOI)</td><td data-zh="巨體、巨舌、低血糖、腫瘤傾向" data-en="Overgrowth, macroglossia, hypoglycemia, tumors">過度生長、腫瘤傾向</td></tr>
+<tr><td>Russell-Silver</td><td>11p15.5 / 7</td><td data-zh="母系雙重 / 父系缺失" data-en="Maternal LOI / paternal del">母系雙重 / 父系缺失</td><td data-zh="子宮內生長遲緩、不對稱" data-en="IUGR, body asymmetry">生長遲緩</td></tr>
+</tbody></table>
+<div class="callout danger"><span class="callout-icon">🚨</span><div>
+<span data-lang="zh"><strong>診斷陷阱：</strong>PWS 與 AS 都源自 15q11-q13 但臨床完全不同——關鍵在「缺失發生在父系還是母系」。實驗室診斷流程：先做 <strong>甲基化特異 PCR (MS-PCR)</strong> 區分父母系；若異常再做 FISH/SNP 陣列確認是缺失還是 UPD。約 1% 為印記中心微小突變。</span>
+<span data-lang="en"><strong>Diagnostic pitfall:</strong> PWS and AS arise from 15q11-q13 but are clinically opposite — depending on whether the lesion is paternal or maternal. Lab workflow: <strong>methylation-specific PCR (MS-PCR)</strong> first to determine parental origin; FISH/SNP array to distinguish deletion vs UPD; ~1% are imprinting center microdeletions/mutations.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="跨代與時鐘" data-en="TRANSGEN &amp; CLOCKS">跨代與時鐘</div>
+<h2 data-zh="四、跨代表觀遺傳與表觀年齡時鐘" data-en="IV. Transgenerational epigenetics and epigenetic clocks">四、跨代表觀遺傳與表觀年齡時鐘</h2>
+<div data-lang="zh">
+<p><strong>跨代表觀遺傳 (transgenerational epigenetic inheritance)：</strong>環境暴露在親代留下的表觀標記，能跨越生殖細胞「重編程」傳到 F<sub>2</sub> 甚至 F<sub>3</sub>。經典例證：</p>
+<ul>
+<li><strong>Agouti viable yellow (A<sup>vy</sup>) 小鼠</strong>：母鼠飲食葉酸/維生素 B12 影響 A<sup>vy</sup> 啟動子甲基化 → 子代毛色與肥胖傾向。</li>
+<li><strong>Dutch Hunger Winter (1944–45)</strong>：子代成年後第二型糖尿病、心血管疾病風險升高 (Heijmans 2008 PNAS, IGF2 DMR 低甲基化)。</li>
+<li><strong>Holocaust 倖存者後代</strong>：FKBP5 甲基化改變 (Yehuda 2016 Biol Psychiatry)。</li>
+<li><strong>父親 puberty 前抽菸</strong>：兒子 BMI 較高 (ALSPAC cohort)。</li>
+</ul>
+<p><strong>表觀年齡時鐘 (epigenetic age clocks)：</strong>基於 CpG 甲基化加權回歸預測生物年齡：</p>
+<ul>
+<li><strong>Horvath (2013 Genome Biol)</strong>：353 CpGs，跨組織。</li>
+<li><strong>Hannum (2013 Mol Cell)</strong>：71 CpGs，全血。</li>
+<li><strong>PhenoAge (Levine 2018)</strong>：以表型訓練，更貼近健康指標。</li>
+<li><strong>GrimAge (Lu 2019)</strong>：整合血漿蛋白標記，預測死亡率最強。</li>
+<li><strong>DunedinPACE (Belsky 2022)</strong>：衡量「老化速率」。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>Transgenerational epigenetic inheritance:</strong> environmentally induced parental marks escape germline reprogramming and reach F<sub>2</sub> or F<sub>3</sub>. Hallmark examples:</p>
+<ul>
+<li><strong>Agouti viable yellow (A<sup>vy</sup>) mice</strong>: maternal folate/B12 alters A<sup>vy</sup> promoter methylation → offspring coat color and obesity.</li>
+<li><strong>Dutch Hunger Winter (1944–45)</strong>: offspring show higher T2D and CVD risk decades later (Heijmans 2008 PNAS; IGF2 DMR hypomethylation).</li>
+<li><strong>Holocaust survivor offspring</strong>: altered FKBP5 methylation (Yehuda 2016 Biol Psychiatry).</li>
+<li><strong>Paternal pre-pubertal smoking</strong>: higher son BMI (ALSPAC cohort).</li>
+</ul>
+<p><strong>Epigenetic age clocks:</strong> weighted CpG regression to predict biological age:</p>
+<ul>
+<li><strong>Horvath (2013 Genome Biol)</strong>: 353 CpGs, multi-tissue.</li>
+<li><strong>Hannum (2013 Mol Cell)</strong>: 71 CpGs, whole blood.</li>
+<li><strong>PhenoAge (Levine 2018)</strong>: trained on phenotypes — better health correlate.</li>
+<li><strong>GrimAge (Lu 2019)</strong>: integrates plasma proteins, strongest mortality predictor.</li>
+<li><strong>DunedinPACE (Belsky 2022)</strong>: rate-of-aging metric.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="工具比較" data-en="TOOLS">表觀基因組工具</div>
+<h2 data-zh="五、WGBS vs EPIC array vs RRBS" data-en="V. WGBS vs EPIC array vs RRBS">五、WGBS vs EPIC array vs RRBS</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="平台" data-en="Platform">平台</th><th data-zh="原理" data-en="Principle">原理</th><th data-zh="涵蓋 CpGs" data-en="CpG coverage">涵蓋 CpGs</th><th data-zh="解析度" data-en="Resolution">解析度</th><th data-zh="成本 (每樣本)" data-en="Cost / sample">成本</th></tr></thead>
+<tbody>
+<tr><td><strong>WGBS</strong></td><td data-zh="全基因組亞硫酸氫鹽轉化定序" data-en="Whole-genome bisulfite seq">全基因組亞硫酸氫鹽定序</td><td>~28M (~95%)</td><td data-zh="單 bp" data-en="Single bp">單 bp</td><td>$800–1500</td></tr>
+<tr><td><strong>EM-seq</strong></td><td data-zh="酵素轉化 (TET2+APOBEC)" data-en="Enzymatic conversion (TET2+APOBEC)">酵素轉化</td><td>~28M</td><td data-zh="單 bp，DNA 損傷少" data-en="Single bp, less DNA damage">單 bp</td><td>$700–1200</td></tr>
+<tr><td><strong>RRBS</strong></td><td data-zh="MspI 酵素切割富集 CpG 區" data-en="MspI digestion to enrich CpGs">MspI 富集</td><td>~2–4M</td><td data-zh="單 bp，偏 CpG 島" data-en="Single bp, CpG-island biased">單 bp</td><td>$200–400</td></tr>
+<tr><td><strong>EPIC v2 array</strong></td><td data-zh="Illumina 935K 探針" data-en="Illumina 935K probes">Illumina 探針</td><td>~935K</td><td data-zh="探針 (~50 bp 區段)" data-en="Probe (~50 bp region)">探針</td><td>$300</td></tr>
+<tr><td><strong>ChIP-seq / CUT&amp;Tag</strong></td><td data-zh="抗體拉下組蛋白修飾或 TF" data-en="Antibody pulldown of marks/TFs">抗體拉下</td><td>—</td><td data-zh="~100 bp peak" data-en="~100 bp peaks">~100 bp peak</td><td>$300–600</td></tr>
+<tr><td><strong>ATAC-seq</strong></td><td data-zh="Tn5 偏好開放染色質" data-en="Tn5 prefers open chromatin">Tn5 探查開放區</td><td>—</td><td data-zh="~100 bp peak" data-en="~100 bp peak">~100 bp peak</td><td>$200–400</td></tr>
+<tr><td><strong>Hi-C / Micro-C</strong></td><td data-zh="3C-based 鄰近連接" data-en="3C-based proximity ligation">鄰近連接</td><td>—</td><td data-zh="~5–25 kb / ~200 bp" data-en="~5–25 kb / ~200 bp">~5–25 kb</td><td>$1000+</td></tr>
+</tbody></table>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>選擇建議：</strong>大規模流行病學研究 (n &gt; 1000) 通常選 EPIC array (cost-effective)；機制研究偏好 WGBS/EM-seq；ChIP-seq 改用 CUT&amp;Tag 可大幅降低細胞需求 (~10⁴ vs ~10⁶)；3D 結構研究 Micro-C &gt; Hi-C 因解析度高。</span>
+<span data-lang="en"><strong>Selection guide:</strong> Large epi studies (n &gt; 1000) typically use EPIC arrays (cost-effective); mechanistic work prefers WGBS/EM-seq; CUT&amp;Tag replaces ChIP-seq when input is limiting (~10⁴ vs ~10⁶ cells); Micro-C beats Hi-C for sub-kb resolution.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="六、表觀基因組分析平台選擇" data-en="VI. Choosing an epigenome platform">六、表觀基因組分析平台選擇</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="從研究問題挑選平台" data-en="Pick a platform from your question">從研究問題挑選平台</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="問題是「DNA 甲基化」？→ 樣本 &gt; 100 用 EPIC；&lt; 50 用 WGBS / EM-seq。" data-en="Question is DNA methylation? → n&gt;100 use EPIC; n&lt;50 use WGBS/EM-seq.">問題是「DNA 甲基化」？→ 樣本 &gt; 100 用 EPIC；&lt; 50 用 WGBS / EM-seq。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="問題是「組蛋白修飾或 TF 結合」？→ 細胞充足用 ChIP-seq；細胞少 (&lt; 10⁵) 用 CUT&amp;RUN / CUT&amp;Tag。" data-en="Histone marks or TF binding? → abundant cells ChIP-seq; limited (&lt;1e5) CUT&amp;RUN/CUT&amp;Tag.">問題是「組蛋白修飾或 TF 結合」？→ 用 ChIP-seq 或 CUT&amp;Tag。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="問題是「染色質可及性 (open chromatin)」？→ ATAC-seq；單細胞用 scATAC-seq。" data-en="Chromatin accessibility? → ATAC-seq; single-cell scATAC-seq.">問題是「染色質可及性」？→ ATAC-seq。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="問題是「3D 結構 / TAD / loops」？→ Hi-C (TAD 級) 或 Micro-C (loop 級)。" data-en="3D / TADs / loops? → Hi-C (TAD scale) or Micro-C (loop scale).">問題是「3D 結構 / TAD / loops」？→ Hi-C 或 Micro-C。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="問題是「整合多模態」？→ scNMT-seq (DNA me + RNA + open) 或 10x Multiome (ATAC + RNA)。" data-en="Multi-modal integration? → scNMT-seq (DNA me+RNA+open) or 10x Multiome (ATAC+RNA).">問題是「整合多模態」？→ scNMT-seq 或 10x Multiome。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="七、R 與 Python 分析甲基化資料" data-en="VII. Analyze methylation data in R &amp; Python">七、R 與 Python 分析甲基化資料</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># --- WGBS / RRBS: methylKit ---</span>
+<span class="kw">library</span>(methylKit)
+files &lt;- <span class="kw">as.list</span>(<span class="kw">list.files</span>(<span class="str">"bismark/"</span>, <span class="str">"\\.cov$"</span>, full.names=<span class="kw">TRUE</span>))
+obj &lt;- <span class="kw">methRead</span>(files,
+            sample.id=<span class="kw">as.list</span>(<span class="kw">c</span>(<span class="str">"C1"</span>,<span class="str">"C2"</span>,<span class="str">"T1"</span>,<span class="str">"T2"</span>)),
+            assembly=<span class="str">"hg38"</span>, treatment=<span class="kw">c</span>(<span class="num">0</span>,<span class="num">0</span>,<span class="num">1</span>,<span class="num">1</span>),
+            context=<span class="str">"CpG"</span>, pipeline=<span class="str">"bismarkCoverage"</span>)
+meth &lt;- <span class="kw">unite</span>(obj, destrand=<span class="kw">FALSE</span>)
+diff &lt;- <span class="kw">calculateDiffMeth</span>(meth, mc.cores=<span class="num">4</span>)
+hyper &lt;- <span class="kw">getMethylDiff</span>(diff, difference=<span class="num">25</span>, qvalue=<span class="num">0.01</span>, type=<span class="str">"hyper"</span>)
+
+<span class="comment"># --- EPIC array: minfi ---</span>
+<span class="kw">library</span>(minfi); <span class="kw">library</span>(limma)
+rgSet  &lt;- <span class="kw">read.metharray.exp</span>(<span class="str">"idat/"</span>)
+mSet   &lt;- <span class="kw">preprocessFunnorm</span>(rgSet)
+beta   &lt;- <span class="kw">getBeta</span>(mSet)
+M      &lt;- <span class="kw">log2</span>(beta/(<span class="num">1</span>-beta))
+design &lt;- <span class="kw">model.matrix</span>(~group + sex + age)
+fit    &lt;- <span class="kw">lmFit</span>(M, design) |&gt; <span class="kw">eBayes</span>()
+dmps   &lt;- <span class="kw">topTable</span>(fit, coef=<span class="num">2</span>, number=<span class="kw">Inf</span>, adjust=<span class="str">"BH"</span>)
+
+<span class="comment"># --- Horvath epigenetic age ---</span>
+<span class="kw">library</span>(methylclock)
+age_pred &lt;- <span class="kw">DNAmAge</span>(beta, clocks=<span class="str">"Horvath"</span>)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># --- WGBS analysis: methylpy + pybedtools ---</span>
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> pybedtools <span class="kw">as</span> pbt
+<span class="kw">from</span> scipy.stats <span class="kw">import</span> fisher_exact
+
+<span class="comment"># Load allc files (chrom, pos, strand, context, mc, total, methylated)</span>
+df = pd.read_csv(<span class="str">"sample1.allc.tsv.gz"</span>, sep=<span class="str">"\t"</span>,
+                 names=[<span class="str">"chr"</span>,<span class="str">"pos"</span>,<span class="str">"strand"</span>,<span class="str">"ctx"</span>,<span class="str">"mc"</span>,<span class="str">"tot"</span>,<span class="str">"meth"</span>])
+df = df[df.ctx.str.startswith(<span class="str">"CG"</span>)].copy()
+df[<span class="str">"beta"</span>] = df.mc / df.tot
+
+<span class="comment"># DMR by Fisher exact (windowed)</span>
+<span class="kw">def</span> dmr_window(a, b, n=<span class="num">10</span>):
+    res=[]
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(<span class="num">0</span>, <span class="kw">len</span>(a)-n, n):
+        mA, tA = a.mc[i:i+n].sum(), a.tot[i:i+n].sum()
+        mB, tB = b.mc[i:i+n].sum(), b.tot[i:i+n].sum()
+        _, p = fisher_exact([[mA, tA-mA],[mB, tB-mB]])
+        res.append((a.chr.iloc[i], a.pos.iloc[i], p, mA/tA, mB/tB))
+    <span class="kw">return</span> pd.DataFrame(res, columns=[<span class="str">"chr"</span>,<span class="str">"pos"</span>,<span class="str">"p"</span>,<span class="str">"betaA"</span>,<span class="str">"betaB"</span>])
+
+<span class="comment"># Annotate to CpG islands</span>
+cpgi = pbt.BedTool(<span class="str">"cpgIslands.bed"</span>)
+dmrs = pbt.BedTool.from_dataframe(df[[<span class="str">"chr"</span>,<span class="str">"pos"</span>]].assign(end=<span class="kw">lambda</span> x: x.pos+<span class="num">1</span>))
+annotated = dmrs.intersect(cpgi, wa=<span class="kw">True</span>, u=<span class="kw">True</span>)
+
+<span class="comment"># Horvath clock prediction</span>
+<span class="kw">import</span> methylprep
+coefs = pd.read_csv(<span class="str">"horvath353.csv"</span>, index_col=<span class="num">0</span>)
+beta_mat = pd.read_csv(<span class="str">"beta_matrix.csv"</span>, index_col=<span class="num">0</span>)
+common = beta_mat.index.intersection(coefs.index)
+age_pred = beta_mat.loc[common].T @ coefs.loc[common, <span class="str">"coef"</span>] + coefs.loc[<span class="str">"intercept"</span>,<span class="str">"coef"</span>]
+<span class="func">print</span>(age_pred.head())
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. H3K4me3 在染色質中通常標記什麼？" data-en="Q1. H3K4me3 typically marks what feature?">Q1. H3K4me3 在染色質中通常標記什麼？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="組成型異染色質" data-en="Constitutive heterochromatin">組成型異染色質</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="Polycomb 抑制區" data-en="Polycomb-repressed region">Polycomb 抑制區</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="活躍 promoter / TSS" data-en="Active promoter / TSS">活躍 promoter / TSS</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="正在轉錄之 gene body" data-en="Transcribed gene body">正在轉錄之 gene body</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">H3K4me3 由 MLL/SET1 在 TSS 附近沉積，是「活躍 promoter」的金標準標記。H3K9me3 對應異染色質、H3K27me3 對應 Polycomb、H3K36me3 才是 gene body。</span><span data-lang="en">H3K4me3 deposited by MLL/SET1 at TSS — the gold-standard "active promoter" mark. H3K9me3 = heterochromatin; H3K27me3 = Polycomb; H3K36me3 = gene body.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. Angelman 症候群最常見的分子病因是？" data-en="Q2. The most common molecular cause of Angelman syndrome?">Q2. Angelman 症候群最常見的分子病因是？</p>
+<div class="quiz-options">
+<div class="quiz-opt" data-correct="1"><span>A.</span><span data-zh="母系 15q11-q13 缺失或父系 UPD" data-en="Maternal 15q11-q13 deletion or paternal UPD">母系 15q11-q13 缺失或父系 UPD</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="父系 15q11-q13 缺失或母系 UPD" data-en="Paternal 15q11-q13 deletion or maternal UPD">父系 15q11-q13 缺失或母系 UPD</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="X 染色體失活偏斜" data-en="Skewed X-inactivation">X 染色體失活偏斜</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="DNMT1 突變" data-en="DNMT1 mutation">DNMT1 突變</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">UBE3A 在腦中僅由母系表現。若母系缺失或變成父系 UPD，UBE3A 沉默 → Angelman。父系缺失或母系 UPD 則造成 Prader-Willi (SNRPN 等只表現父系)。</span><span data-lang="en">UBE3A is expressed only from the maternal allele in brain. Loss of the maternal copy (deletion) or two paternal copies (UPD) silences UBE3A → Angelman. The reverse (paternal loss/maternal UPD) causes Prader-Willi.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. Horvath 表觀年齡時鐘的核心輸入是什麼？" data-en="Q3. The core input of Horvath's epigenetic age clock?">Q3. Horvath 表觀年齡時鐘的核心輸入是什麼？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="端粒長度" data-en="Telomere length">端粒長度</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="353 個 CpG 的甲基化水平 (β 值)" data-en="Methylation β-values at 353 CpGs">353 個 CpG 的甲基化水平</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="體細胞突變負擔" data-en="Somatic mutation burden">體細胞突變負擔</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="血漿蛋白標記" data-en="Plasma protein markers">血漿蛋白標記</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Horvath 2013 以彈性網回歸從 8000+ 樣本選出 353 CpGs，可跨組織預測年齡 (誤差 ~3.6 歲)。血漿蛋白用於 GrimAge；體細胞突變用於其他「mutational clocks」。</span><span data-lang="en">Horvath 2013 used elastic-net regression on 8000+ samples to select 353 CpGs predicting chronological age across tissues (~3.6 yr error). Plasma proteins → GrimAge; somatic mutations → mutational clocks.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="cytogenetics-structural.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.15 細胞遺傳與結構變異" data-en="Ch.15 Cytogenetics &amp; Structural">Ch.15 細胞遺傳與結構變異</span></a>
+<a href="gene-editing-therapy.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.17 基因編輯與治療" data-en="Ch.17 Gene Editing &amp; Therapy">Ch.17 基因編輯與治療</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.16 Epigenetics &amp; Inheritance</footer>
+<script src="i18n.js"></script>
+<script>
+// CpG methylation simulator
+(function(){
+  const N=10;
+  const row=document.getElementById('cpgRow');
+  const cnt=document.getElementById('cpgCount');
+  const exp=document.getElementById('cpgExpr');
+  const st=document.getElementById('cpgState');
+  const state=Array(N).fill(false);
+  for(let i=0;i<N;i++){
+    const b=document.createElement('button');
+    b.className='toggle-btn toggle-btn-sm';
+    b.textContent='CpG'+(i+1);
+    b.style.minWidth='62px';
+    b.addEventListener('click',()=>{
+      state[i]=!state[i];
+      b.classList.toggle('active', state[i]);
+      render();
+    });
+    row.appendChild(b);
+  }
+  let chart;
+  function render(){
+    const m=state.filter(x=>x).length;
+    const expr=Math.max(5, 100*Math.pow(0.93, m));
+    const L=window.I18n?window.I18n.get():'en';
+    cnt.textContent=(L==='zh'?'甲基化 CpG：':'Methylated CpG: ')+m+' / '+N;
+    exp.textContent=(L==='zh'?'相對表現量 ':'Relative expression ')+expr.toFixed(0)+'%';
+    const off = m>=6;
+    st.textContent=(L==='zh'?(off?'基因 OFF (沉默)':'基因 ON (表現)'):(off?'Gene OFF (silenced)':'Gene ON (active)'));
+    st.className='sim-stat '+(off?'fail':'pass');
+    if(chart){ chart.data.datasets[0].data=[expr, 100-expr]; chart.update(); return; }
+    const ctx=document.getElementById('cpgChart').getContext('2d');
+    chart=new Chart(ctx,{type:'bar',data:{labels:[L==='zh'?'表現':'Expression', L==='zh'?'抑制':'Silencing'],datasets:[{data:[expr,100-expr],backgroundColor:['#7c2d4a','#d97706'],borderRadius:6}]},options:{indexAxis:'y',plugins:{legend:{display:false}},scales:{x:{beginAtZero:true,max:100}}}});
+  }
+  document.addEventListener('langchange', render);
+  render();
+})();
+// Code-tab toggle
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t=b.dataset.tab, parent=b.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active', x===b));
+    parent.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active', x.dataset.tab===t));
+  });
+});
+// Quiz feedback
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',()=>{
+    const q=o.closest('.quiz-q'); if(q.dataset.done) return; q.dataset.done='1';
+    const right=o.dataset.correct==='1';
+    o.classList.add(right?'correct':'wrong');
+    if(!right) q.querySelector('.quiz-opt[data-correct="1"]').classList.add('correct');
+    const fb=q.querySelector('.quiz-feedback'); fb.classList.add('show', right?'correct-fb':'wrong-fb');
+  });
+});
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement; const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+</script>
+</body></html>

@@ -1,0 +1,323 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.4 Linkage and Recombination — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html" class="active">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.4 / 18 · BLOCK A</div>
+<h1 data-zh="連鎖與重組 (Linkage &amp; Recombination)" data-en="Linkage and Recombination">連鎖與重組 (Linkage &amp; Recombination)</h1>
+<p class="subtitle" data-lang="zh">當基因不再獨立分配——連鎖、重組頻率、cM 圖距、三點測驗、單倍型與連鎖不平衡 (LD)。</p>
+<p class="subtitle" data-lang="en">When genes don't assort independently — linkage, recombination frequency, centimorgan, three-point cross, haplotypes and linkage disequilibrium (LD).</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="孟德爾的「漏網之魚」——連鎖" data-en="Mendel's blind spot — linkage">孟德爾的「漏網之魚」——連鎖</h2>
+<div data-lang="zh">
+<p>孟德爾選擇的 7 個豌豆性狀，後來發現恰好<strong>位於 4 條不同染色體</strong>，外加少數連鎖性狀之間距離夠遠——因此他的雜交都符合獨立分配律 (Ch.1)。這是科學史上著名的<strong>幸運</strong>：若他選到強連鎖的兩個基因，9:3:3:1 就不會成立，整個理論可能延後數十年。</p>
+<p>1905 年 Bateson &amp; Punnett 在香豌豆 (sweet pea) 上發現雙因子比例偏離 9:3:3:1，稱為「coupling」；但他們無法解釋。1911 年 <strong>Thomas Hunt Morgan</strong> 在果蠅 (<em>Drosophila</em>) 白眼突變研究中提出<strong>染色體連鎖</strong>觀念：同一染色體上的基因傾向一起遺傳，但 crossing over 可以打破。1913 年 Morgan 的學生 <strong>Alfred Sturtevant</strong> (19 歲) 用 6 個果蠅 X-linked 基因做出史上第一張<strong>遺傳圖譜</strong>——定義了 <strong>centimorgan (cM)</strong>。</p>
+</div>
+<div data-lang="en">
+<p>Mendel's seven pea traits — by sheer coincidence — sit on <strong>only four different chromosomes</strong>, and the few linked pairs are far enough apart that all his crosses fit independent assortment. This is genetics' most famous <strong>lucky break</strong>: if he had picked tightly-linked loci, 9:3:3:1 would have failed and the whole theory could have been delayed for decades.</p>
+<p>In 1905 Bateson &amp; Punnett saw a dihybrid ratio deviating from 9:3:3:1 in sweet pea — they called it "coupling" but couldn't explain it. In 1911 <strong>Thomas Hunt Morgan</strong>, working on <em>Drosophila</em> white-eye, proposed <strong>chromosomal linkage</strong>: loci on the same chromosome tend to co-inherit, but crossing over can break the linkage. In 1913 Morgan's 19-year-old student <strong>Alfred Sturtevant</strong> built the first genetic map from six X-linked fly genes, defining the <strong>centimorgan (cM)</strong>.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>重組頻率 <strong>RF</strong> 介於 0 (完全連鎖) 至 0.5 (獨立分配)。RF = 0.5 表示兩基因「行為上」獨立——可能因為位於不同染色體，<em>也</em>可能因為距離極遠 (超過 50 cM 的同染色體連鎖也會表現獨立)。</span>
+<span data-lang="en"><strong>Key insight:</strong> Recombination frequency <strong>RF</strong> ranges 0 (complete linkage) to 0.5 (independent assortment). RF = 0.5 means the loci <em>behave</em> independently — either because they're on different chromosomes <strong>or</strong> because they're so far apart on the same chromosome (&gt;50 cM) that crossovers saturate.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心概念" data-en="CORE CONCEPTS">核心概念</div>
+<h2 data-zh="一、重組頻率與遺傳圖距" data-en="I. Recombination frequency and map distance">一、重組頻率與遺傳圖距</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">📐</div><h4 data-zh="重組頻率 RF" data-en="Recombination frequency (RF)">重組頻率 RF</h4>
+<div data-lang="zh"><p><strong>RF = 重組型配子數 / 總配子數</strong>。雜合 AaBb (反式/順式) 個體經減數分裂後，若兩座位獨立，預期 4 種配子各 25%；若連鎖，親本型 (parental) &gt; 50%、重組型 (recombinant) &lt; 50%。</p><p>0 ≤ RF ≤ 0.5。RF = 0.5 → 獨立；RF = 0 → 完全連鎖；介於 → 部分連鎖。</p></div>
+<div data-lang="en"><p><strong>RF = recombinant gametes / total gametes</strong>. From a heterozygous AaBb (in trans or cis) parent, independence predicts four gamete types at 25% each; linkage gives parental &gt; 50% and recombinant &lt; 50%.</p><p>0 ≤ RF ≤ 0.5. RF = 0.5 → independent; RF = 0 → complete linkage; in between → partial linkage.</p></div>
+</div>
+<div class="card"><div class="card-icon">📏</div><h4 data-zh="centimorgan (cM)" data-en="Centimorgan (cM)">centimorgan (cM)</h4>
+<div data-lang="zh"><p><strong>1 cM = 1% 重組頻率</strong> (Sturtevant 1913)。人類基因組約 3300 cM 總圖距，平均 <strong>~1 cM ≈ 1 Mb</strong>，但這個換算<strong>因區域變化極大</strong> (telomere 高重組、centromere 低重組)。雌雄差異：女性圖距約 4400 cM、男性僅 2700 cM (Kong 2010)。</p></div>
+<div data-lang="en"><p><strong>1 cM = 1% recombination</strong> (Sturtevant 1913). Human genome total ~3300 cM, averaging <strong>~1 cM ≈ 1 Mb</strong>, but this varies <strong>strongly by region</strong> (telomere-high, centromere-low). Sex difference: female map ~4400 cM, male ~2700 cM (Kong 2010, ~1.6× higher in females).</p></div>
+</div>
+<div class="card"><div class="card-icon">📊</div><h4 data-zh="圖距函數 (Mapping function)" data-en="Mapping function">圖距函數</h4>
+<div data-lang="zh"><p>RF 與真實圖距非線性 (因雙交叉而低估)。<strong>Haldane:</strong> <em>d = -½ ln(1-2RF)</em> 假設交叉獨立；<strong>Kosambi:</strong> 考慮 interference，更貼近實際。當 RF &lt; 0.1，三者數值差異微小。</p></div>
+<div data-lang="en"><p>RF and true map distance are nonlinear (double crossovers cause underestimation). <strong>Haldane:</strong> <em>d = -½ ln(1-2RF)</em> assumes independent crossovers; <strong>Kosambi</strong> accounts for interference and matches data better. When RF &lt; 0.1, all three give similar values.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔥</div><h4 data-zh="重組熱點 (Hotspots)" data-en="Recombination hotspots">重組熱點 (Hotspots)</h4>
+<div data-lang="zh"><p>重組不均勻——約 80% 的重組事件集中在僅佔基因組 ~5% 的<strong>熱點</strong>。熱點位置由 <strong>PRDM9</strong> 鋅指蛋白決定 (Baudat 2010, Myers 2010)：PRDM9 結合特定序列 (13-bp motif) → H3K4me3 修飾 → DSB → 重組。HLA 區、MHC、TRPC7 為著名熱點。</p></div>
+<div data-lang="en"><p>Recombination is non-uniform — ~80% of events occur at <strong>hotspots</strong> covering only ~5% of the genome. Hotspot locations are set by <strong>PRDM9</strong> zinc-finger protein (Baudat 2010, Myers 2010): PRDM9 binds a 13-bp motif → H3K4me3 → DSB → recombination. HLA, MHC, TRPC7 are famous hotspots.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="二、重組頻率滑桿模擬器" data-en="II. Recombination frequency slider">二、重組頻率滑桿模擬器</h2>
+<div data-lang="zh"><p>調整下方 cM 距離 (對應 RF)，看看雜合 AaBb (順式 AB/ab) × aabb 測交產生 4 種配子比例的變化。RF=0.5 時即孟德爾 1:1:1:1；RF→0 時親本型佔絕對多數。</p></div>
+<div data-lang="en"><p>Drag the cM distance below (mapped to RF) to see how 4 gamete proportions from a heterozygous AaBb (cis AB/ab) × aabb testcross shift. RF=0.5 gives Mendelian 1:1:1:1; RF→0 makes parental types dominant.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row" style="align-items:center;gap:.8rem;">
+  <label style="font-weight:600;font-size:.88rem;"><span data-zh="cM 距離：" data-en="cM distance:">cM 距離：</span><span id="cmVal" style="color:var(--c-accent);font-weight:700;">10</span> cM</label>
+  <input type="range" id="cmSlider" min="0" max="50" value="10" step="1" style="flex:1;max-width:380px;">
+</div>
+<div style="max-width:560px;margin:1rem auto;"><canvas id="rfChart" height="220"></canvas></div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="parStat">—</span>
+  <span class="sim-stat fail" id="recStat">—</span>
+  <span class="sim-stat info" id="chiStat">—</span>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="三點測驗" data-en="THREE-POINT CROSS">三點測驗</div>
+<h2 data-zh="三、三點測驗與基因順序" data-en="III. Three-point cross and gene order">三、三點測驗與基因順序</h2>
+<div data-lang="zh">
+<p>三點測驗用一個三雜合子 (AaBbCc) 與隱性純合 (aabbcc) 測交，從 8 種配子數量推斷：(1) 基因順序、(2) 兩兩 RF、(3) interference (干涉)。</p>
+<p><strong>關鍵原則：</strong>「雙交叉 (double crossover, DCO)」配子最少；DCO 與「親本型 (parental)」相比，<strong>中間基因</strong>的表現相反——這就是定位中間基因的訣竅。</p>
+</div>
+<div data-lang="en">
+<p>The three-point testcross uses a triple heterozygote (AaBbCc) × homozygous recessive (aabbcc); the eight gamete classes reveal: (1) gene order, (2) pairwise RF, (3) interference.</p>
+<p><strong>Key rule:</strong> Double-crossover (DCO) gametes are the rarest class; compared to the parental class, the <strong>middle gene</strong> has flipped — that's the trick for ordering.</p>
+</div>
+<div class="callout note"><span class="callout-icon">📌</span><div>
+<span data-lang="zh"><strong>計算順序：</strong>(1) 找出親本型 (最多) 與 DCO (最少)；(2) 比較它們在三基因上的差異 → 變動的基因是<strong>中間</strong>；(3) RF<sub>AB</sub> = (重組型 + DCO) / 總；(4) <strong>coincidence c = 觀察 DCO / 期望 DCO</strong>，期望 DCO = RF<sub>AB</sub> × RF<sub>BC</sub>；(5) <strong>interference I = 1 - c</strong>。I &gt; 0 表示正干涉 (一次交叉抑制鄰近)，I = 0 表示獨立。</span>
+<span data-lang="en"><strong>Workflow:</strong> (1) Identify parental (most) and DCO (rarest) classes; (2) compare them — the gene that's flipped is the <strong>middle</strong> one; (3) RF<sub>AB</sub> = (recombinants + DCO) / total; (4) <strong>coincidence c = observed DCO / expected DCO</strong>, where expected DCO = RF<sub>AB</sub> × RF<sub>BC</sub>; (5) <strong>interference I = 1 - c</strong>. I &gt; 0 means positive interference (one crossover inhibits nearby ones); I = 0 means independence.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="四、連鎖分析與 LD 判讀流程" data-en="IV. Linkage and LD diagnostic flow">四、連鎖分析與 LD 判讀流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="觀察到偏離 9:3:3:1 / 1:1:1:1 → 下一步？" data-en="Observed deviation from 9:3:3:1 / 1:1:1:1 → what's next?">觀察到偏離 9:3:3:1 / 1:1:1:1 → 下一步？</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="χ² test 檢驗 9:3:3:1，p &lt; 0.05？ → 偏離；先排除採樣誤差。" data-en="χ² test vs 9:3:3:1, p &lt; 0.05? → deviation; rule out sampling error first.">χ² 檢驗 9:3:3:1, p &lt; 0.05？ → 確認偏離。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="親本型 &gt; 重組型？ → 連鎖。RF = (重組型 / 總) → cM 圖距。" data-en="Parental &gt; recombinant? → Linkage. RF = recombinants/total → cM map distance.">親本 &gt; 重組？ → 連鎖。計算 RF → cM。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="重組型 &gt; 親本型？ → 罕見，可能 epistasis 或基因座致死 (檢查比例)。" data-en="Recombinant &gt; parental? → Rare; suspect epistasis or locus-specific lethality (check ratios).">重組 &gt; 親本？ → 罕見，懷疑 epistasis 或致死。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="家系分析 → 計算 LOD score。LOD ≥ 3 為顯著連鎖 (Morton 1955)；LOD ≤ -2 排除。" data-en="Pedigree analysis → compute LOD score. LOD ≥ 3 significant linkage (Morton 1955); LOD ≤ -2 excludes.">家系 → LOD score。≥3 連鎖；≤-2 排除。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="族群層級 → 計算 LD (D、D′、r²)。r² ≥ 0.8 → 可作 tag SNP；r² 1 → 完全 LD。" data-en="Population level → compute LD (D, D′, r²). r² ≥ 0.8 → usable as tag SNP; r² = 1 → perfect LD.">族群 → LD 測量 (r²)。r²≥0.8 可作 tag SNP。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="比較表" data-en="COMPARISON">比較表</div>
+<h2 data-zh="五、RF / cM / 配子比例 / χ² 對照表" data-en="V. RF / cM / gamete ratio / χ² table">五、RF / cM / 配子比例對照表</h2>
+<table class="comp-table">
+<thead><tr><th>RF</th><th>cM (Haldane)</th><th data-zh="親本型%" data-en="Parental %">親本型%</th><th data-zh="重組型%" data-en="Recombinant %">重組型%</th><th data-zh="連鎖強度" data-en="Linkage">連鎖強度</th><th data-zh="生物意義" data-en="Biological meaning">生物意義</th></tr></thead>
+<tbody>
+<tr><td>0.00</td><td>0</td><td>100%</td><td>0%</td><td data-zh="完全連鎖" data-en="Complete">完全連鎖</td><td data-zh="無重組；同一單倍型" data-en="No recombination; same haplotype">無重組；同一單倍型</td></tr>
+<tr><td>0.01</td><td>1.0</td><td>99%</td><td>1%</td><td data-zh="極強" data-en="Very strong">極強</td><td data-zh="~1 Mb 內，GWAS tag SNP" data-en="~1 Mb; tag SNP for GWAS">~1 Mb 內</td></tr>
+<tr><td>0.05</td><td>5.3</td><td>95%</td><td>5%</td><td data-zh="強連鎖" data-en="Strong">強連鎖</td><td data-zh="近距離；haplotype block 內" data-en="Close; within haplotype block">近距離</td></tr>
+<tr><td>0.10</td><td>11.2</td><td>90%</td><td>10%</td><td data-zh="中等" data-en="Moderate">中等</td><td data-zh="可作圖；連鎖分析典型範圍" data-en="Mappable; typical linkage range">連鎖分析典型範圍</td></tr>
+<tr><td>0.25</td><td>34.7</td><td>75%</td><td>25%</td><td data-zh="弱" data-en="Weak">弱</td><td data-zh="遠距離；接近獨立" data-en="Far; near-independent">接近獨立</td></tr>
+<tr><td>0.40</td><td>80.5</td><td>60%</td><td>40%</td><td data-zh="極弱" data-en="Very weak">極弱</td><td data-zh="實質與獨立難以區分" data-en="Indistinguishable from independent">幾乎獨立</td></tr>
+<tr><td>0.50</td><td>∞</td><td>50%</td><td>50%</td><td data-zh="無連鎖" data-en="None">無連鎖</td><td data-zh="不同染色體 或 同染色體極遠" data-en="Different chromosomes, or very far apart on same">獨立分配</td></tr>
+</tbody></table>
+
+<h3 data-zh="5-1 LD 測量：D, D′, r²" data-en="5-1 LD measures: D, D′, r²">5-1 LD 測量：D, D′, r²</h3>
+<table class="comp-table">
+<thead><tr><th data-zh="測量" data-en="Measure">測量</th><th data-zh="公式" data-en="Formula">公式</th><th data-zh="範圍" data-en="Range">範圍</th><th data-zh="特點" data-en="Property">特點</th></tr></thead>
+<tbody>
+<tr><td>D</td><td><code>D = P(AB) − P(A)·P(B)</code></td><td data-zh="依等位頻率變動" data-en="Depends on allele freq">依等位頻率變動</td><td data-zh="原始測量，難跨族群比較" data-en="Raw; hard to compare across populations">原始測量</td></tr>
+<tr><td>D′</td><td><code>D′ = D / D_max</code></td><td>[−1, 1]</td><td data-zh="標準化，1 表示無歷史重組" data-en="Normalized; 1 = no historical recombination">標準化</td></tr>
+<tr><td>r²</td><td><code>r² = D² / (p<sub>A</sub>p<sub>a</sub>p<sub>B</sub>p<sub>b</sub>)</code></td><td>[0, 1]</td><td data-zh="GWAS 黃金標準；r²=1 完全 LD" data-en="GWAS gold standard; r²=1 perfect LD">GWAS 標準</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>HapMap (2007) → 1000 Genomes (2015) → TopMed (2021)：</strong>族群參考面板持續更新。GWAS 用 tag SNP 策略 (r² ≥ 0.8) 從幾百萬 SNP 中挑選代表，可將定型成本降至 1/20，但前提是<strong>研究族群與參考族群匹配</strong>——這也是亞洲人 GWAS 常需自建參考的原因。</span>
+<span data-lang="en"><strong>HapMap (2007) → 1000 Genomes (2015) → TopMed (2021):</strong> reference panels evolve. GWAS tag-SNP strategy (r² ≥ 0.8) cuts genotyping cost ~20× — but requires <strong>population-matched references</strong>, hence the push for Asian-specific reference builds.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="六、用 R 與 Python 做連鎖圖譜與 LD 分析" data-en="VI. Linkage mapping and LD in R &amp; Python">六、用 R 與 Python 做連鎖圖譜與 LD 分析</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># 方法一：qtl 套件做測交資料的連鎖圖譜</span>
+<span class="kw">install.packages</span>(<span class="str">"qtl"</span>); <span class="kw">library</span>(qtl)
+<span class="comment"># 內建範例資料 hyper (高血壓 BC 群體)</span>
+<span class="kw">data</span>(hyper)
+hyper &lt;- <span class="kw">est.rf</span>(hyper)              <span class="comment"># 估計兩兩 RF</span>
+<span class="kw">plotRF</span>(hyper, chr=<span class="num">1</span>:<span class="num">5</span>)             <span class="comment"># RF heatmap</span>
+nm &lt;- <span class="kw">est.map</span>(hyper, error.prob=<span class="num">0.001</span>)  <span class="comment"># Haldane 圖距</span>
+<span class="kw">plotMap</span>(hyper, nm)
+
+<span class="comment"># 方法二：三點測驗 RF 計算 (8 配子)</span>
+gametes &lt;- <span class="kw">c</span>(ABC=<span class="num">580</span>, abc=<span class="num">592</span>, ABc=<span class="num">45</span>, abC=<span class="num">40</span>,
+             AbC=<span class="num">89</span>, aBc=<span class="num">94</span>, Abc=<span class="num">3</span>, aBC=<span class="num">2</span>)
+total &lt;- <span class="kw">sum</span>(gametes); total
+<span class="comment"># 親本=最多 (ABC, abc)；DCO=最少 (Abc, aBC) → B 為中間 (因為 DCO 翻轉 B)</span>
+RF_AB &lt;- (gametes[<span class="str">"ABc"</span>]+gametes[<span class="str">"abC"</span>]+gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+RF_BC &lt;- (gametes[<span class="str">"AbC"</span>]+gametes[<span class="str">"aBc"</span>]+gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+expDCO &lt;- RF_AB * RF_BC
+obsDCO &lt;- (gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+coincidence &lt;- obsDCO / expDCO
+interference &lt;- <span class="num">1</span> - coincidence
+<span class="kw">print</span>(<span class="kw">c</span>(RF_AB=RF_AB, RF_BC=RF_BC, I=interference))
+
+<span class="comment"># LD：用 genetics 套件計算 D, D′, r²</span>
+<span class="kw">library</span>(genetics); <span class="kw">library</span>(LDheatmap)
+<span class="comment"># LDheatmap(SNPdata, genetic.distances=positions)</span>
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># scikit-allel：從 VCF 計算 LD r² 與 D′</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np
+<span class="kw">import</span> allel
+<span class="kw">import</span> pandas <span class="kw">as</span> pd
+
+<span class="comment"># 假資料：100 個個體 × 5 個 SNP，0/1/2 基因型</span>
+np.random.seed(<span class="num">42</span>)
+g = np.random.binomial(<span class="num">2</span>, <span class="num">0.3</span>, size=(<span class="num">5</span>, <span class="num">100</span>))   <span class="comment"># (variants, samples)</span>
+gn = allel.GenotypeArray(g[:, :, <span class="kw">None</span>].repeat(<span class="num">2</span>, axis=<span class="num">2</span>))
+gn = gn.to_n_alt()
+
+r = allel.rogers_huff_r(gn)            <span class="comment"># pairwise r</span>
+r2 = r ** <span class="num">2</span>                            <span class="comment"># r² matrix</span>
+<span class="func">print</span>(<span class="str">"r² matrix:\n"</span>, r2)
+
+<span class="comment"># 三點測驗 (純手算)</span>
+gametes = {<span class="str">"ABC"</span>:<span class="num">580</span>, <span class="str">"abc"</span>:<span class="num">592</span>, <span class="str">"ABc"</span>:<span class="num">45</span>, <span class="str">"abC"</span>:<span class="num">40</span>,
+           <span class="str">"AbC"</span>:<span class="num">89</span>, <span class="str">"aBc"</span>:<span class="num">94</span>, <span class="str">"Abc"</span>:<span class="num">3</span>, <span class="str">"aBC"</span>:<span class="num">2</span>}
+total = <span class="kw">sum</span>(gametes.values())
+RF_AB = (gametes[<span class="str">"ABc"</span>]+gametes[<span class="str">"abC"</span>]+gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+RF_BC = (gametes[<span class="str">"AbC"</span>]+gametes[<span class="str">"aBc"</span>]+gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+expDCO = RF_AB * RF_BC
+obsDCO = (gametes[<span class="str">"Abc"</span>]+gametes[<span class="str">"aBC"</span>]) / total
+I = <span class="num">1</span> - obsDCO / expDCO
+<span class="func">print</span>(<span class="str">f"RF_AB={RF_AB:.3f}, RF_BC={RF_BC:.3f}, I={I:.2f}"</span>)
+
+<span class="comment"># Haldane mapping function</span>
+<span class="kw">def</span> <span class="func">haldane</span>(rf): <span class="kw">return</span> -<span class="num">0.5</span>*np.log(<span class="num">1</span>-<span class="num">2</span>*rf) * <span class="num">100</span>  <span class="comment"># in cM</span>
+<span class="func">print</span>(<span class="str">f"d_AB={haldane(RF_AB):.1f} cM, d_BC={haldane(RF_BC):.1f} cM"</span>)
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="七、連鎖與重組的常見誤解" data-en="VII. Common misconceptions">七、連鎖與重組的常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：RF 可以 &gt; 50%" data-en="Myth 1: RF can exceed 50%">迷思 1：RF 可以 &gt; 50%</span></h4>
+<div data-lang="zh"><p>RF 的<strong>上限是 50%</strong>。即使兩基因相距極遠 (或位於不同染色體)，多次交叉的奇偶數效應使可觀察到的「重組型」最多達 50%。若 RF &gt; 50% 通常是<strong>編碼錯誤</strong>或表現型分類失誤。</p></div>
+<div data-lang="en"><p>RF is <strong>capped at 50%</strong>. Even for very distant loci (or different chromosomes), the odd/even effect of multiple crossovers caps observed recombinants at 50%. RF &gt; 50% usually means <strong>scoring error</strong> or misclassified phenotypes.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：cM = 物理距離" data-en="Myth 2: cM = physical distance">迷思 2：cM = 物理距離</span></h4>
+<div data-lang="zh"><p>人類平均 1 cM ≈ 1 Mb，但這只是<strong>全基因組平均</strong>。重組熱點區可達 1 cM ≈ 50 kb；centromere 周圍可低至 1 cM ≈ 10 Mb。男女平均比 ~1:1.6 (Kong 2010)。臨床定位<strong>必須用實測 cM 圖譜</strong>，不要用 Mb 反推。</p></div>
+<div data-lang="en"><p>Average 1 cM ≈ 1 Mb in humans, but only on a <strong>genome-wide average</strong>. Hotspot regions can be 1 cM ≈ 50 kb; pericentromeric regions 1 cM ≈ 10 Mb. Female:male ratio ~1.6:1 (Kong 2010). Clinical mapping <strong>must use empirical cM maps</strong> — never infer from Mb.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：高 r² 等於因果" data-en="Myth 3: High r² = causal">迷思 3：高 r² = 因果關係</span></h4>
+<div data-lang="zh"><p>GWAS 中與表現型最顯著的 SNP 不一定是<strong>致病變異</strong>——它可能只是與真正致病變異 r² 高的 tag SNP。fine-mapping (PAINTOR、SuSiE) 與功能注釋 (eQTL、ATAC-seq) 才能定位因果。</p></div>
+<div data-lang="en"><p>The top SNP in GWAS isn't necessarily <strong>causal</strong> — it may just be a tag in high r² with the true variant. Fine-mapping (PAINTOR, SuSiE) plus functional annotation (eQTL, ATAC-seq) is needed to nail causality.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：連鎖 = LD" data-en="Myth 4: Linkage = LD">迷思 4：連鎖 = LD</span></h4>
+<div data-lang="zh"><p>連鎖 (linkage) 描述<strong>家系層級</strong>兩基因座共傳；LD 描述<strong>族群層級</strong>兩等位非隨機關聯。兩個基因可以<strong>連鎖卻無 LD</strong> (族群歷史長導致洗牌完全)；也可以<strong>無連鎖卻有 LD</strong> (族群混合、選擇、漂變所致)。詳見 Ch.9 PopGen。</p></div>
+<div data-lang="en"><p>Linkage = co-segregation at the <strong>family</strong> level; LD = non-random allele association at the <strong>population</strong> level. Loci can be <strong>linked without LD</strong> (long history shuffled it out) and <strong>unlinked yet show LD</strong> (admixture, selection, drift). See Ch.9 PopGen.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 測交實驗中 RF = 0.5，最直接的結論為？" data-en="Q1. In a testcross, RF = 0.5. The most direct conclusion?">Q1. 測交實驗中 RF = 0.5，最直接的結論為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="兩基因一定在同一染色體上" data-en="The two genes are definitely on the same chromosome">兩基因一定在同一染色體上</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="兩基因行為上獨立——可能不同染色體，也可能同染色體但極遠" data-en="They behave independently — different chromosomes, or same chromosome but very far apart">兩基因行為上獨立 (不同染色體或極遠連鎖)</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="實驗有誤；RF 不可能達 0.5" data-en="Experimental error; RF cannot reach 0.5">實驗有誤；RF 不可達 0.5</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="完全連鎖" data-en="Complete linkage">完全連鎖</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">RF = 0.5 表示親本型 = 重組型 = 50%，與獨立分配不可區分。所以可能是不同染色體，<em>也</em>可能是 &gt;50 cM 的同染色體連鎖。</span><span data-lang="en">RF = 0.5 means parental = recombinant = 50%, indistinguishable from independence. So either different chromosomes <em>or</em> &gt;50 cM apart on the same one.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 三點測驗中，雙交叉 (DCO) 配子相對於親本型，會在哪一基因上表現相反？" data-en="Q2. In a three-point cross, the DCO gametes differ from parental at which gene?">Q2. 三點測驗中，雙交叉 (DCO) 配子相對於親本型，在哪一基因上表現相反？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="兩外側基因 (the two outer loci)" data-en="The two outer loci">兩外側基因</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="只有中間基因相反" data-en="Only the middle locus flipped">只有中間基因相反</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="三個基因都相反" data-en="All three loci flipped">三個都相反</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="沒有差異" data-en="No difference">沒有差異</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">兩次交叉分別發生在中間基因的兩側 → 兩外側基因恢復親本構型；中間基因翻轉。比較親本型與 DCO 找出「<strong>變動的就是中間</strong>」，這是基因排序的關鍵技巧。</span><span data-lang="en">Two crossovers flanking the middle gene leave the outer loci in parental configuration but flip the middle one. The "<strong>swapped gene is the middle gene</strong>" — the key trick for ordering.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. GWAS 中發現某 SNP 與另一已知致病變異 r² = 0.85。最合理的解釋是？" data-en="Q3. A GWAS SNP has r² = 0.85 with a known causal variant. Best interpretation?">Q3. GWAS 中某 SNP 與已知致病變異 r² = 0.85，最合理解釋？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="兩 SNP 是同一變異" data-en="They are the same variant">兩 SNP 是同一變異</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="兩 SNP 高度連鎖，可作為彼此的 tag SNP" data-en="They are tightly linked; either can tag the other">兩 SNP 高度連鎖，可互為 tag SNP</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="兩 SNP 完全獨立" data-en="They are independent">兩 SNP 完全獨立</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="一定是因果變異" data-en="One is definitely causal">一定是因果關係</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">r² ≥ 0.8 是 GWAS 的「tag SNP」門檻——一個被定型，可推論另一個。但<strong>tag ≠ causal</strong>：必須再做 fine-mapping 與功能驗證才能確定哪個 SNP 真正致病。</span><span data-lang="en">r² ≥ 0.8 is the GWAS tag-SNP threshold — genotyping one lets you infer the other. But <strong>tag ≠ causal</strong>: fine-mapping and functional follow-up are needed to identify the truly causal SNP.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="chromosomal-basis.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.3 染色體基礎" data-en="Ch.3 Chromosomal Basis">Ch.3 染色體基礎</span></a>
+<a href="dna-structure-replication.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.5 DNA 結構與複製 (BLOCK B)" data-en="Ch.5 DNA Structure &amp; Replication (BLOCK B)">Ch.5 DNA 結構與複製</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.4 Linkage and Recombination</footer>
+<script src="i18n.js"></script>
+<script>
+// RF slider chart
+(function(){
+  const ctx=document.getElementById('rfChart').getContext('2d');
+  const slider=document.getElementById('cmSlider');
+  const cmVal=document.getElementById('cmVal');
+  const parStat=document.getElementById('parStat');
+  const recStat=document.getElementById('recStat');
+  const chiStat=document.getElementById('chiStat');
+  let chart;
+  // Haldane inverse: RF = 0.5*(1-exp(-2d)); d in Morgans, so cM/100
+  function cmToRF(cm){ const d=cm/100; return 0.5*(1-Math.exp(-2*d)); }
+  function render(cm){
+    const RF=cmToRF(cm);
+    const par=(1-RF)/2*100;  // each parental type %
+    const rec=RF/2*100;      // each recombinant type %
+    if(chart) chart.destroy();
+    chart=new Chart(ctx,{type:'bar',data:{
+      labels:['AB (親)','ab (親)','Ab (重組)','aB (重組)'],
+      datasets:[{label:'%',data:[par,par,rec,rec],
+        backgroundColor:['#7c2d4a','#7c2d4a','#c97a96','#c97a96'],borderWidth:0}]},
+      options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:50,ticks:{callback:v=>v+'%'}}}}});
+    const L=window.I18n?window.I18n.get():'en';
+    parStat.textContent=(L==='zh'?'親本型 ':'Parental ')+`${(par*2).toFixed(1)}%`;
+    recStat.textContent=(L==='zh'?'重組型 ':'Recombinant ')+`${(rec*2).toFixed(1)}%`;
+    // χ² vs 1:1:1:1 expected (n=400 test)
+    const n=400; const exp=n/4;
+    const obs=[par,par,rec,rec].map(p=>p/100*n);
+    const chi=obs.reduce((s,o)=>s+(o-exp)*(o-exp)/exp,0);
+    chiStat.textContent=`RF=${RF.toFixed(3)} · χ²=${chi.toFixed(1)} (df=3, n=400)`;
+  }
+  slider.addEventListener('input',()=>{ cmVal.textContent=slider.value; render(+slider.value); });
+  document.addEventListener('langchange',()=>render(+slider.value));
+  render(10);
+})();
+</script>
+</body></html>

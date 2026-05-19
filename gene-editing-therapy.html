@@ -1,0 +1,412 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.17 Gene Editing &amp; Therapy — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html" class="active">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.17 / 18 · BLOCK E</div>
+<h1 data-zh="基因編輯與治療 (Gene Editing &amp; Therapy)" data-en="Gene Editing &amp; Therapy">基因編輯與治療 (Gene Editing &amp; Therapy)</h1>
+<p class="subtitle" data-lang="zh">從 CRISPR-Cas9 到 base/prime editing 與 FDA 核准療法——Casgevy、Lyfgenia、Hemgenix、Roctavian、Beqvez 完整實戰圖譜。</p>
+<p class="subtitle" data-lang="en">From CRISPR-Cas9 to base/prime editing and FDA-approved therapies — complete map of Casgevy, Lyfgenia, Hemgenix, Roctavian, Beqvez.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="從鋅指到 CRISPR：基因編輯三十年" data-en="ZFN to CRISPR: 30 years of editing">從鋅指到 CRISPR：基因編輯三十年</h2>
+<div data-lang="zh">
+<p>基因編輯的核心動作是「<strong>在特定位置切 DNA</strong>」，再讓細胞內建的修復路徑寫入我們想要的改變。這條路徑的演進可分為四代：</p>
+<ol>
+<li><strong>Meganucleases (1980s)</strong>：歸巢內切酶 (I-SceI 等)，靶序列固定，重新工程困難。</li>
+<li><strong>ZFNs (1996, Chandrasegaran)</strong>：鋅指 DNA 結合域 (3 bp/finger) + FokI 切刀；需建立 ZFN 對 (左右各一)。</li>
+<li><strong>TALENs (2010)</strong>：來自 <em>Xanthomonas</em> 的 TAL effector + FokI；每個 RVD 識別 1 bp，較易設計。</li>
+<li><strong>CRISPR-Cas9 (2012, Jinek, Doudna &amp; Charpentier, Science)</strong>：RNA 引導 Cas9 切刀；只需更換 sgRNA 序列即可改變靶點——Nobel Prize 2020。</li>
+</ol>
+</div>
+<div data-lang="en">
+<p>The core of gene editing is "<strong>cut DNA at a specific site</strong>" and let endogenous repair install the desired change. Four generations:</p>
+<ol>
+<li><strong>Meganucleases (1980s)</strong>: homing endonucleases (e.g., I-SceI); fixed targets, hard to re-engineer.</li>
+<li><strong>ZFNs (1996, Chandrasegaran)</strong>: zinc-finger DBDs (3 bp/finger) + FokI nuclease; requires paired ZFNs.</li>
+<li><strong>TALENs (2010)</strong>: TAL effector from <em>Xanthomonas</em> + FokI; each RVD recognizes 1 bp — easier to design.</li>
+<li><strong>CRISPR-Cas9 (2012, Jinek, Doudna &amp; Charpentier, Science)</strong>: RNA-guided Cas9; retargeting needs only a new sgRNA — Nobel Prize 2020.</li>
+</ol>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>核心觀念：</strong>CRISPR 的革命性不在於「能切 DNA」(早期工具也可)，而在於<strong>編程速度</strong>——換一個 20-nt sgRNA 序列即可改變靶點，TALEN 同樣的工作要 1–2 週、ZFN 需要選殖實驗。這讓基因編輯從小型專家領域變成「全民可做」。</span>
+<span data-lang="en"><strong>Key insight:</strong> CRISPR's revolution wasn't "cutting DNA" (older tools did that) but <strong>programmability</strong> — swap a 20-nt sgRNA to retarget. TALEN takes 1–2 weeks for the same; ZFN needs cloning campaigns. Editing went from specialist craft to mass adoption.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="CRISPR 機制" data-en="CRISPR MECHANISM">CRISPR 機制</div>
+<h2 data-zh="一、Cas9 + sgRNA + PAM + 修復選擇" data-en="I. Cas9 + sgRNA + PAM + repair pathway">一、Cas9 + sgRNA + PAM + 修復選擇</h2>
+<div data-lang="zh">
+<p>SpCas9 (來自 <em>Streptococcus pyogenes</em>) 的靶向需要兩個元件：</p>
+<ul>
+<li><strong>sgRNA</strong>：天然系統的 crRNA + tracrRNA 融合為單一導引 RNA；前 20 nt (spacer) 決定靶序列。</li>
+<li><strong>PAM (Protospacer Adjacent Motif)</strong>：靶 DNA 緊鄰 3' 端的 <strong>NGG</strong>，由 Cas9 蛋白直接識別 (而非 sgRNA)。沒有 PAM → 不切。</li>
+</ul>
+<p>切割位點：spacer 上游 ~3 bp 處，產生<strong>雙股斷裂 (DSB)</strong>。修復路徑決定編輯結果：</p>
+</div>
+<div data-lang="en">
+<p>SpCas9 (from <em>Streptococcus pyogenes</em>) targeting requires two parts:</p>
+<ul>
+<li><strong>sgRNA</strong>: fusion of crRNA + tracrRNA into a single guide; the first 20 nt (spacer) determines the target.</li>
+<li><strong>PAM (Protospacer Adjacent Motif)</strong>: <strong>NGG</strong> immediately 3' of target DNA, recognized by the Cas9 protein (not the sgRNA). No PAM → no cut.</li>
+</ul>
+<p>Cut site: ~3 bp upstream of PAM, producing a <strong>double-strand break (DSB)</strong>. Repair pathway dictates the outcome:</p>
+</div>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">⚡</div><h4 data-zh="NHEJ：快、髒、永遠可用" data-en="NHEJ: fast, messy, always available">NHEJ：快、髒、永遠可用</h4>
+<div data-lang="zh"><p><strong>非同源末端接合 (NHEJ)</strong> 整個細胞週期皆可運作；常產生 1–10 bp 的 indel，造成 frameshift 與基因 knockout。是<strong>剔除 (knockout) 與 disrupt</strong> 的首選路徑。</p></div>
+<div data-lang="en"><p><strong>Non-homologous end joining</strong> works throughout the cell cycle; produces 1–10 bp indels that typically frameshift the gene. Default pathway for <strong>knockout / disruption</strong>.</p></div>
+</div>
+<div class="card"><div class="card-icon">🎯</div><h4 data-zh="HDR：精準但僅 S/G2 期" data-en="HDR: precise, S/G2 only">HDR：精準但僅 S/G2 期</h4>
+<div data-lang="zh"><p><strong>同源重組修復 (HDR)</strong> 用同源模板進行高保真修復——可寫入點突變或插入序列。但<strong>僅在 S/G2 期細胞</strong>運作，效率通常 &lt; 5%，在不分裂細胞 (如神經元、心肌) 幾乎為零。</p></div>
+<div data-lang="en"><p><strong>Homology-directed repair</strong> uses a donor template for precise edits — point mutations or insertions. But it works <strong>only in S/G2</strong>; efficiency usually &lt;5%, and essentially zero in post-mitotic cells (neurons, cardiomyocytes).</p></div>
+</div>
+</div>
+<table class="comp-table">
+<thead><tr><th>Cas</th><th>PAM</th><th data-zh="切型" data-en="Cut type">切型</th><th data-zh="特色" data-en="Feature">特色</th></tr></thead>
+<tbody>
+<tr><td><strong>SpCas9</strong></td><td>NGG</td><td>blunt DSB</td><td data-zh="標配；蛋白大 (~160 kDa) 不易 AAV 包裝" data-en="Standard; large (~160 kDa), tight for AAV">標配，AAV 包裝吃緊</td></tr>
+<tr><td><strong>SaCas9</strong></td><td>NNGRRT</td><td>blunt DSB</td><td data-zh="較小可單 AAV；PAM 較限制" data-en="Smaller, fits single AAV; restricted PAM">較小可單 AAV</td></tr>
+<tr><td><strong>Cas12a (Cpf1)</strong></td><td>TTTV</td><td data-zh="交錯切口 (5'-overhang)" data-en="Staggered cut (5'-overhang)">交錯切口</td><td data-zh="單一 crRNA、AT-rich 區用" data-en="Single crRNA; for AT-rich loci">單 crRNA</td></tr>
+<tr><td><strong>Cas13a/d</strong></td><td>—</td><td data-zh="切 RNA" data-en="Cleaves RNA">切 RNA</td><td data-zh="敲降 mRNA、SHERLOCK 檢測平台" data-en="mRNA knockdown; SHERLOCK diagnostics">RNA 標的</td></tr>
+<tr><td><strong>dCas9</strong></td><td>NGG</td><td data-zh="不切 (D10A + H840A)" data-en="Catalytically dead (D10A+H840A)">不切</td><td data-zh="CRISPRa/i、表觀編輯、影像" data-en="CRISPRa/i, epi-editing, imaging">招募融合域</td></tr>
+</tbody></table>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="精準編輯" data-en="PRECISION EDITING">精準編輯</div>
+<h2 data-zh="二、Base editing 與 Prime editing" data-en="II. Base editing and Prime editing">二、Base editing 與 Prime editing</h2>
+<div data-lang="zh">
+<p><strong>Base editing (Komor 2016 Nature, David Liu 實驗室)：</strong>結合 Cas9 nickase (D10A) 與胞嘧啶 / 腺嘌呤去胺酶——<strong>不切 DSB</strong>，直接化學轉換特定鹼基。</p>
+<ul>
+<li><strong>CBE (Cytosine Base Editor)</strong>：APOBEC1 將 C 去胺為 U，DNA 複製/修復後變 T → <strong>C→T (G→A)</strong> 轉換。</li>
+<li><strong>ABE (Adenine Base Editor)</strong>：演化得到的 TadA 將 A 去胺為 I，I 被讀為 G → <strong>A→G (T→C)</strong> 轉換。</li>
+<li><strong>限制：</strong>編輯視窗約 4–8 nt，視窗內多個 C/A 都會被修改 (<strong>bystander edits</strong>)。</li>
+</ul>
+<p><strong>Prime editing (Anzalone 2019 Nature)：</strong>Cas9 H840A nickase 融合<strong>反轉錄酶 (RT)</strong>，搭配 <strong>pegRNA</strong> (含 spacer + RT 模板 + primer binding site)。可寫入<strong>任意鹼基轉換 + 短插入/刪除 (~10 bp)</strong>，無需 DSB、無需供體 DNA、無需 HDR。</p>
+<p><strong>Epigenetic editing：</strong>dCas9 融合 DNMT3A (寫甲基化)、TET1 (去甲基化)、VP64 / p300 (CRISPRa)、KRAB / MeCP2 (CRISPRi)——只改表現量，不動序列。</p>
+</div>
+<div data-lang="en">
+<p><strong>Base editing (Komor 2016 Nature, Liu lab):</strong> couples Cas9 nickase (D10A) with cytosine or adenine deaminase — <strong>no DSB</strong>, direct chemical base change.</p>
+<ul>
+<li><strong>CBE</strong>: APOBEC1 deaminates C→U; replication/repair fixes to T → <strong>C→T (G→A)</strong> conversion.</li>
+<li><strong>ABE</strong>: evolved TadA deaminates A→I; I read as G → <strong>A→G (T→C)</strong> conversion.</li>
+<li><strong>Limitation:</strong> editing window ~4–8 nt; multiple Cs/As inside may be edited (<strong>bystander edits</strong>).</li>
+</ul>
+<p><strong>Prime editing (Anzalone 2019 Nature):</strong> Cas9 H840A nickase fused to a <strong>reverse transcriptase</strong>, with <strong>pegRNA</strong> (spacer + RT template + primer-binding site). Installs <strong>arbitrary substitutions + short indels (~10 bp)</strong> with no DSB, no donor, no HDR.</p>
+<p><strong>Epigenetic editing:</strong> dCas9 fused to DNMT3A (deposit 5mC), TET1 (erase 5mC), VP64/p300 (CRISPRa), KRAB/MeCP2 (CRISPRi) — alters expression without changing sequence.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="決策樹" data-en="DECISION TREE">決策樹</div>
+<h2 data-zh="三、編輯策略選擇流程" data-en="III. Choosing an editing strategy">三、編輯策略選擇流程</h2>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="從變異類型挑選編輯工具" data-en="Pick a tool from variant type">從變異類型挑選編輯工具</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="目標是「敲掉基因 (knockout)」？→ Cas9 + sgRNA → NHEJ 產生 indel。" data-en="Goal is knockout? → Cas9 + sgRNA → NHEJ indels.">目標是「敲掉基因 (knockout)」？→ Cas9 + NHEJ。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="目標是「修正單鹼基」(C→T 或 A→G)？→ Base editing (CBE/ABE)，無需 DSB。" data-en="Single base correction (C→T or A→G)? → Base editing (CBE/ABE), no DSB.">目標是「修正單鹼基」？→ Base editing。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="目標是「任意點突變 / 短插入或刪除」？→ Prime editing。" data-en="Arbitrary substitution / short indel? → Prime editing.">目標是「任意點突變 / 短 indel」？→ Prime editing。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="目標是「插入長序列 (cDNA, 標籤)」？→ Cas9 + HDR (S/G2 細胞)；或 PASTE (PE + 整合酶)。" data-en="Large insertion (cDNA/tag)? → Cas9 + HDR (S/G2 cells); or PASTE (PE + integrase).">目標是「插入長序列」？→ HDR 或 PASTE。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="目標是「調節表現但不改序列」？→ dCas9-VP64 (活化) / dCas9-KRAB (抑制) / dCas9-DNMT3A (甲基化)。" data-en="Modulate expression w/o sequence change? → dCas9-VP64 (CRISPRa), dCas9-KRAB (CRISPRi), dCas9-DNMT3A (methylation).">目標是「調節表現」？→ dCas9 系列。</span></div>
+<div class="dt-node"><span class="dt-q">Q6</span><span class="dt-arrow">▸</span><span data-zh="目標是「敲降 mRNA」？→ Cas13d (RfxCas13d / CasRx)，比 RNAi 特異性高。" data-en="mRNA knockdown? → Cas13d (RfxCas13d/CasRx), more specific than RNAi.">目標是「敲降 mRNA」？→ Cas13d。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="編輯結果模擬器" data-en="Editing outcome simulator">編輯結果模擬器</h2>
+<div data-lang="zh"><p>選擇編輯工具與細胞週期狀態，模擬編輯效率與最常見產物。</p></div>
+<div data-lang="en"><p>Choose the tool and cell-cycle state to simulate efficiency and most common product.</p></div>
+<div class="interactive-panel">
+<div class="toggle-row">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="編輯工具：" data-en="Tool:">編輯工具：</span></span>
+  <button class="toggle-btn toggle-btn-sm active" data-tool="cas9">Cas9</button>
+  <button class="toggle-btn toggle-btn-sm" data-tool="cbe">CBE</button>
+  <button class="toggle-btn toggle-btn-sm" data-tool="abe">ABE</button>
+  <button class="toggle-btn toggle-btn-sm" data-tool="pe">Prime</button>
+  <button class="toggle-btn toggle-btn-sm" data-tool="hdr">Cas9+HDR</button>
+</div>
+<div class="toggle-row" style="margin-top:10px">
+  <span style="font-weight:600;align-self:center;font-size:.88rem"><span data-zh="細胞狀態：" data-en="Cell state:">細胞狀態：</span></span>
+  <button class="toggle-btn toggle-btn-sm active" data-cell="dividing">Dividing</button>
+  <button class="toggle-btn toggle-btn-sm" data-cell="postmitotic">Post-mitotic</button>
+</div>
+<div class="sim-stats" style="margin-top:14px">
+  <span class="sim-stat pass" id="effOut">—</span>
+  <span class="sim-stat info" id="prodOut">—</span>
+  <span class="sim-stat fail" id="warnOut">—</span>
+</div>
+<div class="chart-container" style="height:220px"><canvas id="editChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="載體" data-en="DELIVERY">載體</div>
+<h2 data-zh="四、AAV、Lentivirus 與 LNP" data-en="IV. AAV, Lentivirus and LNP">四、AAV、Lentivirus 與 LNP</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="載體" data-en="Vector">載體</th><th data-zh="容量" data-en="Capacity">容量</th><th data-zh="整合" data-en="Integration">整合</th><th data-zh="優勢適應症" data-en="Best use">優勢適應症</th></tr></thead>
+<tbody>
+<tr><td><strong>AAV (serotype-specific)</strong></td><td>~4.7 kb</td><td data-zh="極低 (episomal)" data-en="Very low (episomal)">極低</td><td data-zh="眼 (AAV2)、肝 (AAV5/8)、肌肉 (AAVrh74)、CNS (AAV9 跨 BBB)" data-en="Eye (AAV2), liver (AAV5/8), muscle (AAVrh74), CNS (AAV9 crosses BBB)">器官特異</td></tr>
+<tr><td><strong>Lentivirus (LV)</strong></td><td>~6–8 kb</td><td data-zh="高 (semi-random)" data-en="High (semi-random)">高</td><td data-zh="Ex vivo CAR-T、造血幹細胞" data-en="Ex vivo CAR-T, HSC">Ex vivo HSC</td></tr>
+<tr><td><strong>Lipid Nanoparticle (LNP)</strong></td><td data-zh="任意 mRNA / RNP" data-en="Any mRNA / RNP">任意</td><td data-zh="無" data-en="None">無</td><td data-zh="肝臟為主 (Intellia NTLA-2001 ATTR)；mRNA 疫苗" data-en="Liver-tropic (Intellia NTLA-2001 ATTR); mRNA vaccines">肝臟為主</td></tr>
+<tr><td><strong>Electroporation</strong></td><td data-zh="任意 RNP" data-en="Any RNP">任意 RNP</td><td data-zh="無" data-en="None">無</td><td data-zh="Ex vivo (Casgevy, T 細胞工程)" data-en="Ex vivo (Casgevy, T cell engineering)">Ex vivo</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>AAV 預存抗體：</strong>約 30–70% 成人對常見 AAV 血清型已有<strong>中和抗體</strong> (取決於血清型與地區)，會在治療前篩選排除。這是 Roctavian (AAV5) 與 Hemgenix (AAV5) 部分血友病病人不適用的主因之一。Beqvez 使用工程化 AAV-Spark100 略可規避部分抗體交叉反應。</span>
+<span data-lang="en"><strong>Pre-existing anti-AAV antibodies:</strong> 30–70% of adults have <strong>neutralizing antibodies</strong> to common AAV serotypes (varies by serotype and region) — screened out before therapy. This is the main reason some hemophilia patients are ineligible for Roctavian (AAV5) and Hemgenix (AAV5). Beqvez uses engineered AAV-Spark100 to partially evade cross-reactive antibodies.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="FDA 核准療法" data-en="FDA APPROVALS">FDA 核准基因療法</div>
+<h2 data-zh="五、五大核准產品實戰圖譜" data-en="V. Map of major FDA-approved therapies">五、五大核准產品實戰圖譜</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="產品" data-en="Product">產品</th><th data-zh="適應症" data-en="Indication">適應症</th><th data-zh="機制" data-en="Mechanism">機制</th><th data-zh="載體" data-en="Vector">載體</th><th data-zh="核准年" data-en="Approval">核准年</th></tr></thead>
+<tbody>
+<tr><td><strong>Luxturna</strong></td><td>RPE65 LCA</td><td data-zh="眼下注射補正 RPE65" data-en="Subretinal RPE65 augmentation">補正 RPE65</td><td>AAV2</td><td>2017</td></tr>
+<tr><td><strong>Zolgensma</strong></td><td>SMA type 1</td><td data-zh="補入 SMN1 cDNA" data-en="SMN1 cDNA replacement">補入 SMN1</td><td>AAV9 (IV)</td><td>2019</td></tr>
+<tr><td><strong>Hemgenix</strong></td><td data-zh="血友病 B" data-en="Hemophilia B">血友病 B</td><td data-zh="補入 F9 Padua (Pipe 2023 NEJM)" data-en="F9 Padua variant (Pipe 2023 NEJM)">F9 Padua</td><td>AAV5</td><td>2022</td></tr>
+<tr><td><strong>Roctavian</strong></td><td data-zh="血友病 A" data-en="Hemophilia A">血友病 A</td><td data-zh="補入 B-domain-deleted F8 (Ozelo 2022 NEJM)" data-en="B-domain-deleted F8 (Ozelo 2022 NEJM)">補入 F8</td><td>AAV5</td><td>2023</td></tr>
+<tr><td><strong>Elevidys</strong></td><td>DMD</td><td data-zh="micro-dystrophin 補充" data-en="Micro-dystrophin transgene">micro-dystrophin</td><td>AAVrh74</td><td>2023</td></tr>
+<tr><td><strong>Casgevy (exa-cel)</strong></td><td data-zh="SCD / β-thalassemia" data-en="SCD / β-thalassemia">SCD / β-thal</td><td data-zh="Ex vivo CRISPR 敲除 BCL11A enhancer → 重啟 HbF" data-en="Ex vivo CRISPR KO of BCL11A enhancer → HbF reactivation">CRISPR-KO BCL11A</td><td data-zh="電穿孔 RNP" data-en="Electroporation RNP">電穿孔</td><td>2023</td></tr>
+<tr><td><strong>Lyfgenia (lovo-cel)</strong></td><td>SCD</td><td data-zh="Lentivirus 表現抗鐮刀 β-globin (βA-T87Q)" data-en="Lentiviral anti-sickling β-globin (βA-T87Q)">βA-T87Q 表現</td><td>Lentivirus</td><td>2023</td></tr>
+<tr><td><strong>Beqvez</strong></td><td data-zh="血友病 B" data-en="Hemophilia B">血友病 B</td><td data-zh="F9 Padua (Cuker 2024 NEJM)" data-en="F9 Padua (Cuker 2024 NEJM)">F9 Padua</td><td>AAV-Spark100</td><td>2024</td></tr>
+<tr><td><strong>Lenmeldy</strong></td><td>MLD</td><td data-zh="Lentivirus 表現 ARSA" data-en="Lentiviral ARSA in HSCs">ARSA 補充</td><td>Lentivirus</td><td>2024</td></tr>
+</tbody></table>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>Casgevy 的巧思：</strong>不是「修正」鐮刀基因的 HBB E6V 突變 (很難)，而是<strong>敲除 BCL11A 紅血球特異增強子</strong>，去除對胎兒 γ-globin 的抑制 → <strong>重啟 HbF</strong>。HbF 不沉澱，自然繞過鐮刀問題。這是「<strong>編輯調節元素而非編輯基因</strong>」的典範。</span>
+<span data-lang="en"><strong>Casgevy's elegance:</strong> rather than correcting the HBB E6V mutation (difficult), Casgevy <strong>knocks out the erythroid-specific BCL11A enhancer</strong>, releasing γ-globin repression → <strong>reactivates HbF</strong>. HbF doesn't polymerize, bypassing sickling. A landmark "<strong>edit the regulator, not the gene</strong>" paradigm.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="安全與倫理" data-en="SAFETY &amp; ETHICS">安全與倫理</div>
+<h2 data-zh="六、Off-target、嵌合與倫理紅線" data-en="VI. Off-target, mosaicism, ethical red lines">六、Off-target、嵌合與倫理紅線</h2>
+<div data-lang="zh">
+<p><strong>Off-target 評估工具：</strong></p>
+<ul>
+<li><strong>計算預測：</strong>CRISPRoff (MIT), CHOPCHOP, Cas-OFFinder。</li>
+<li><strong>實驗檢測：</strong>GUIDE-seq (細胞內標記)、CIRCLE-seq / CHANGE-seq (in vitro)、ANCHORS-seq、DISCOVER-seq (體內)。</li>
+<li><strong>大片段重排：</strong>近年發現 Cas9 切割可造成 chromothripsis 或 &gt; 1 kb 缺失，標準 amplicon-seq 會錯過 (Leibowitz 2021 Nat Genet)。</li>
+</ul>
+<p><strong>嵌合 (mosaicism)：</strong>胚胎 / 受精卵編輯常造成嵌合體——同一個體不同細胞攜帶不同編輯結果，這是 He Jiankui 「CCR5 嬰兒」(2018) 重大倫理與技術問題之一。</p>
+<p><strong>倫理紅線：</strong></p>
+<ul>
+<li><strong>體細胞 (somatic) 編輯</strong>：僅影響受治療者，類比為「個人化藥物」，是當前 FDA 核准的全部範疇。</li>
+<li><strong>生殖細胞系 (germline) 編輯</strong>：改變子代基因組，目前<strong>全球多數國家禁止</strong>。WHO 2021 報告呼籲建立全球登錄系統，國際幹細胞研究學會 (ISSCR) 2021 指引仍維持禁令。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>Off-target assessment tools:</strong></p>
+<ul>
+<li><strong>Computational:</strong> CRISPRoff (MIT), CHOPCHOP, Cas-OFFinder.</li>
+<li><strong>Experimental:</strong> GUIDE-seq (in cellulo), CIRCLE-seq / CHANGE-seq (in vitro), ANCHORS-seq, DISCOVER-seq (in vivo).</li>
+<li><strong>Large rearrangements:</strong> Cas9 cuts can cause chromothripsis or &gt;1 kb deletions missed by amplicon-seq (Leibowitz 2021 Nat Genet).</li>
+</ul>
+<p><strong>Mosaicism:</strong> embryo/zygote editing often yields mosaics — different cells carry different outcomes. A central technical and ethical issue with He Jiankui's "CCR5 babies" (2018).</p>
+<p><strong>Ethical lines:</strong></p>
+<ul>
+<li><strong>Somatic editing</strong>: affects only the treated patient — like personalized medicine. All current FDA approvals are somatic.</li>
+<li><strong>Germline editing</strong>: alters offspring genomes — <strong>banned in most countries</strong>. WHO 2021 called for a global registry; ISSCR 2021 guidelines maintain the moratorium.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="七、R 與 Python 設計與分析編輯實驗" data-en="VII. Design and analyze editing in R &amp; Python">七、R 與 Python 設計與分析編輯實驗</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># --- sgRNA design: crisprDesign (Bioconductor) ---</span>
+<span class="kw">library</span>(crisprDesign); <span class="kw">library</span>(crisprBowtie); <span class="kw">library</span>(BSgenome.Hsapiens.UCSC.hg38)
+gr   &lt;- GRanges(<span class="str">"chr11"</span>, IRanges(<span class="num">5226778</span>, <span class="num">5226878</span>))    <span class="comment"># HBB locus</span>
+gs   &lt;- <span class="kw">findSpacers</span>(gr, crisprNuclease=SpCas9,
+                     bsgenome=BSgenome.Hsapiens.UCSC.hg38)
+gs   &lt;- <span class="kw">addOnTargetScores</span>(gs, methods=<span class="kw">c</span>(<span class="str">"deephf"</span>,<span class="str">"crisprai"</span>))
+gs   &lt;- <span class="kw">addOffTargets</span>(gs, txdb=TxDb.Hsapiens.UCSC.hg38.knownGene)
+<span class="kw">head</span>(<span class="kw">as.data.frame</span>(gs)[,<span class="kw">c</span>(<span class="str">"protospacer"</span>,<span class="str">"score_deephf"</span>,<span class="str">"n0"</span>,<span class="str">"n1"</span>)])
+
+<span class="comment"># --- 編輯結果分析: CrispRVariants ---</span>
+<span class="kw">library</span>(CrispRVariants)
+cset &lt;- <span class="kw">readsToTarget</span>(bam.files, target=guide_locus,
+                       reference=ref_seq, names=samples,
+                       target.loc=<span class="num">17</span>, collapse.pairs=<span class="kw">TRUE</span>)
+<span class="kw">plotVariants</span>(cset, top.n=<span class="num">10</span>)        <span class="comment"># 各 indel 比例</span>
+eff &lt;- <span class="kw">mutationEfficiency</span>(cset)   <span class="comment"># 編輯效率表</span>
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># --- sgRNA design + Cas-OFFinder-like off-target enumeration ---</span>
+<span class="kw">from</span> Bio <span class="kw">import</span> SeqIO
+<span class="kw">import</span> regex <span class="kw">as</span> re
+
+target_gene = SeqIO.read(<span class="str">"HBB.fa"</span>,<span class="str">"fasta"</span>).seq
+pam = <span class="str">"(?=[ACGT]GG)"</span>                    <span class="comment"># SpCas9 NGG</span>
+spacers = []
+<span class="kw">for</span> m <span class="kw">in</span> re.finditer(<span class="str">"(?=([ACGT]{20})"</span>+pam+<span class="str">")"</span>, <span class="kw">str</span>(target_gene)):
+    spacers.append(m.group(<span class="num">1</span>))
+<span class="func">print</span>(<span class="kw">len</span>(spacers), <span class="str">"candidate sgRNAs"</span>)
+
+<span class="comment"># --- CRISPResso2 wrapper for NGS amplicon analysis ---</span>
+<span class="kw">import</span> subprocess
+<span class="kw">def</span> run_crispresso(fq1, fq2, amplicon, guide, outdir):
+    cmd = [<span class="str">"CRISPResso"</span>,
+           <span class="str">"-r1"</span>, fq1, <span class="str">"-r2"</span>, fq2,
+           <span class="str">"--amplicon_seq"</span>, amplicon,
+           <span class="str">"--guide_seq"</span>, guide,
+           <span class="str">"--quantification_window_size"</span>, <span class="str">"10"</span>,
+           <span class="str">"--quantification_window_center"</span>, <span class="str">"-3"</span>,
+           <span class="str">"--output_folder"</span>, outdir]
+    subprocess.run(cmd, check=<span class="kw">True</span>)
+
+<span class="comment"># --- Base editor outcome prediction ---</span>
+<span class="kw">def</span> predict_cbe(seq, window=(<span class="num">4</span>,<span class="num">8</span>)):
+    <span class="str">"""CBE edits C→T within window 4–8 (1-indexed from 5' of spacer)."""</span>
+    edited = <span class="kw">list</span>(seq)
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="kw">range</span>(window[<span class="num">0</span>]-<span class="num">1</span>, window[<span class="num">1</span>]):
+        <span class="kw">if</span> edited[i] == <span class="str">"C"</span>:
+            edited[i] = <span class="str">"T"</span>
+    <span class="kw">return</span> <span class="str">""</span>.join(edited)
+
+<span class="func">print</span>(predict_cbe(<span class="str">"GAGCCATCCCAGGCATGTCC"</span>))
+</pre></div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. Casgevy (exa-cel) 對鐮刀型紅血球症的編輯標的是？" data-en="Q1. Casgevy targets what locus for sickle cell disease?">Q1. Casgevy (exa-cel) 對鐮刀型紅血球症的編輯標的是？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="HBB 鐮刀突變直接修正 (E6V → E)" data-en="Direct HBB E6V correction">HBB E6V 直接修正</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="BCL11A 紅血球特異增強子，重啟 HbF" data-en="BCL11A erythroid-specific enhancer, reactivating HbF">BCL11A 紅血球特異增強子</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="HBG1/2 promoter 點突變" data-en="HBG1/2 promoter point mutation">HBG1/2 promoter</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="CD34 (HSC marker)" data-en="CD34 (HSC marker)">CD34</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Casgevy 為 ex vivo Cas9 RNP 電穿孔自體 HSC，靶向 BCL11A 紅血球特異 (+58 kb) 增強子。BCL11A 失活 → γ-globin 抑制解除 → HbF 重新表現 → 不沉澱繞過鐮刀。</span><span data-lang="en">Casgevy: ex vivo Cas9 RNP electroporation of autologous HSCs targeting the BCL11A erythroid-specific (+58 kb) enhancer. BCL11A loss → γ-globin derepression → HbF restored → no polymerization.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. Base editing 與「Cas9 + HDR」相比的主要技術優勢是？" data-en="Q2. Main advantage of base editing over Cas9+HDR?">Q2. Base editing 與「Cas9 + HDR」相比的主要技術優勢是？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="可寫入任意長度的插入" data-en="Can insert arbitrary length">可任意長插入</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="不需 DSB、不限細胞週期、效率更高" data-en="No DSB, cell-cycle independent, higher efficiency">不需 DSB、不限細胞週期、效率更高</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="完全沒有 off-target 效應" data-en="Zero off-target">零 off-target</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="不需 sgRNA" data-en="No sgRNA needed">不需 sgRNA</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Base editing 用 Cas9 nickase + 去胺酶——無 DSB，因此不需仰賴 HDR (僅 S/G2)，可在不分裂細胞 (神經、心肌) 使用，效率常達 50–80%。代價：仍有 bystander edits 與 RNA off-target。</span><span data-lang="en">Base editing uses Cas9 nickase + deaminase — no DSB, so HDR (S/G2 only) is not required; works in non-dividing cells (neurons, cardiomyocytes); efficiency often 50–80%. Costs: bystander edits and RNA off-targets persist.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 為什麼 Roctavian / Hemgenix 使用 AAV5 載體會排除部分病人？" data-en="Q3. Why does AAV5 for Roctavian/Hemgenix exclude some patients?">Q3. 為什麼 Roctavian / Hemgenix 使用 AAV5 載體會排除部分病人？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="AAV5 在肝臟轉錄差" data-en="AAV5 transduces liver poorly">AAV5 肝轉錄差</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="AAV5 容量不足以包裝 F8/F9" data-en="AAV5 cannot package F8/F9">AAV5 容量不足</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="病人預存抗 AAV5 中和抗體" data-en="Pre-existing anti-AAV5 neutralizing antibodies">預存抗 AAV5 中和抗體</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="AAV5 會整合到基因組造成癌變" data-en="AAV5 integrates and causes oncogenesis">AAV5 整合致癌</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">約 30–70% 成人對常見 AAV 血清型有預存中和抗體 (NAb)，會在治療前血清篩檢；NAb 陽性者排除入組，這是 AAV 基因療法目前最大的<strong>族群覆蓋</strong>限制。Beqvez 用工程化 Spark100 capsid 略可規避。</span><span data-lang="en">30–70% of adults harbor pre-existing neutralizing antibodies (NAbs) to common AAV serotypes; serology screening excludes NAb-positive patients. This is the largest <strong>population coverage</strong> limitation of AAV gene therapy. Beqvez's engineered Spark100 capsid partially evades cross-reactivity.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="epigenetics-inheritance.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Prev">← 上一章</span><span class="nav-title" data-zh="Ch.16 表觀遺傳" data-en="Ch.16 Epigenetics">Ch.16 表觀遺傳</span></a>
+<a href="genetic-counseling-ethics.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.18 遺傳諮詢與倫理" data-en="Ch.18 Genetic Counseling &amp; Ethics">Ch.18 遺傳諮詢與倫理</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.17 Gene Editing &amp; Therapy</footer>
+<script src="i18n.js"></script>
+<script>
+// Editing outcome simulator
+(function(){
+  let tool='cas9', cell='dividing';
+  const data={
+    cas9:      {eff:[60,5,2], lbl:['NHEJ indel','HDR knock-in','Large del'], main:'NHEJ indel (knockout)', warn:'Off-target & large deletions possible'},
+    cbe:       {eff:[70,10,2], lbl:['C→T target','Bystander C→T','Indel'], main:'C→T base conversion', warn:'Bystander edits in 4–8 nt window'},
+    abe:       {eff:[75,8,1],  lbl:['A→G target','Bystander A→G','Indel'], main:'A→G base conversion', warn:'RNA off-target via TadA'},
+    pe:        {eff:[30,2,1],  lbl:['Intended edit','Indel','Imprecise'], main:'Precise edit (any sub / short indel)', warn:'Lower efficiency; pegRNA design critical'},
+    hdr:       {eff:[5,40,5],  lbl:['HDR knock-in','NHEJ indel','Large del'], main:'Precise insertion / point edit', warn:'S/G2 only; low efficiency'}
+  };
+  function render(){
+    const d=JSON.parse(JSON.stringify(data[tool]));
+    if(cell==='postmitotic' && (tool==='cas9'||tool==='hdr')){ d.eff[1]=0; }
+    if(cell==='postmitotic' && tool==='hdr'){ d.eff[0]=1; d.warn='Post-mitotic cells: HDR essentially zero'; }
+    const L=window.I18n?window.I18n.get():'en';
+    document.getElementById('effOut').textContent=(L==='zh'?'總編輯效率 ':'Total editing ')+ (d.eff[0]+d.eff[1])+'%';
+    document.getElementById('prodOut').textContent=(L==='zh'?'主產物：':'Main product: ')+ d.main;
+    document.getElementById('warnOut').textContent=(L==='zh'?'⚠ ':'⚠ ')+d.warn;
+    if(chart){ chart.data.labels=d.lbl; chart.data.datasets[0].data=d.eff; chart.update(); return; }
+    const ctx=document.getElementById('editChart').getContext('2d');
+    chart=new Chart(ctx,{type:'bar',data:{labels:d.lbl,datasets:[{data:d.eff,backgroundColor:['#7c2d4a','#d97706','#c0392b'],borderRadius:6}]},options:{plugins:{legend:{display:false}},scales:{y:{beginAtZero:true,max:100,title:{display:true,text:'%'}}}}});
+  }
+  let chart;
+  document.querySelectorAll('.toggle-btn[data-tool]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      tool=b.dataset.tool;
+      document.querySelectorAll('.toggle-btn[data-tool]').forEach(x=>x.classList.toggle('active', x===b));
+      render();
+    });
+  });
+  document.querySelectorAll('.toggle-btn[data-cell]').forEach(b=>{
+    b.addEventListener('click',()=>{
+      cell=b.dataset.cell;
+      document.querySelectorAll('.toggle-btn[data-cell]').forEach(x=>x.classList.toggle('active', x===b));
+      render();
+    });
+  });
+  document.addEventListener('langchange', render);
+  render();
+})();
+// Code-tab toggle
+document.querySelectorAll('.code-tab-btn').forEach(b=>{
+  b.addEventListener('click',()=>{
+    const t=b.dataset.tab, parent=b.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(x=>x.classList.toggle('active', x===b));
+    parent.querySelectorAll('.code-tab-content').forEach(x=>x.classList.toggle('active', x.dataset.tab===t));
+  });
+});
+// Quiz feedback
+document.querySelectorAll('.quiz-opt').forEach(o=>{
+  o.addEventListener('click',()=>{
+    const q=o.closest('.quiz-q'); if(q.dataset.done) return; q.dataset.done='1';
+    const right=o.dataset.correct==='1';
+    o.classList.add(right?'correct':'wrong');
+    if(!right) q.querySelector('.quiz-opt[data-correct="1"]').classList.add('correct');
+    const fb=q.querySelector('.quiz-feedback'); fb.classList.add('show', right?'correct-fb':'wrong-fb');
+  });
+});
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const h=document.documentElement; const p=(h.scrollTop)/(h.scrollHeight-h.clientHeight)*100;
+  document.getElementById('progressBar').style.width=p+'%';
+});
+</script>
+</body></html>

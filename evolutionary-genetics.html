@@ -1,0 +1,379 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.11 Evolutionary Genetics — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html">Quant</a></li>
+    <li><a href="evolutionary-genetics.html" class="active">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.11 / 18 · BLOCK C</div>
+<h1 data-zh="演化遺傳學 (Evolutionary Genetics)" data-en="Evolutionary Genetics">演化遺傳學 (Evolutionary Genetics)</h1>
+<p class="subtitle" data-lang="zh">從中性理論到 coalescent 模擬——dN/dS、selective sweep、msprime、tskit 樹序列資料結構。</p>
+<p class="subtitle" data-lang="en">From neutral theory to coalescent simulation — dN/dS, selective sweeps, msprime, tskit tree-sequence data structures.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="演化遺傳學：把時間軸放進方程式" data-en="Evolutionary genetics: putting time into the equations">演化遺傳學：把時間軸放進方程式</h2>
+<div data-lang="zh">
+<p>族群遺傳學 (Ch.9) 告訴我們等位基因頻率如何「<strong>下一代</strong>」改變；演化遺傳學則把<strong>長時間尺度 (10⁴–10⁸ 世代)</strong>放進框架——基因組差異如何累積、物種如何分化、選擇留下了什麼足跡。</p>
+<p>本章涵蓋兩大支柱：(1) <strong>分子演化的理論基礎</strong> — Kimura (1968) 的<strong>中性理論</strong>主張多數分子變異是中性的、由漂變固定；(2) <strong>計算工具</strong> — Kingman (1982) 的 <strong>coalescent</strong> 提供「向後看」的數學框架，Kelleher (2016) 的 <strong>msprime</strong> 與 <strong>tskit</strong> 把它變成今日基因組規模模擬的標準。</p>
+</div>
+<div data-lang="en">
+<p>Population genetics (Ch.9) tells us how allele frequencies change <strong>next generation</strong>; evolutionary genetics adds the <strong>long timescale (10⁴–10⁸ generations)</strong> — how genome differences accumulate, how species diverge, and what footprints selection leaves.</p>
+<p>Two pillars here: (1) <strong>theoretical foundation</strong> — Kimura's 1968 <strong>neutral theory</strong> argues most molecular variation is neutral and fixed by drift; (2) <strong>computational tools</strong> — Kingman's 1982 <strong>coalescent</strong> provides a "backward in time" framework, and Kelleher's <strong>msprime + tskit</strong> (2016) make it the genome-scale simulation standard today.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>哲學轉折：</strong>達爾文相信演化是「漸變的選擇」；Kimura 1968 在 <em>Nature</em> 投下震撼彈：他指出蛋白質序列分子鐘 (molecular clock) 的速率與族群大小無關，這只有在「<strong>多數變異是中性的</strong>」假設下才能解釋。從此分子演化學接受「<strong>中性是零假設</strong>，選擇必須被偵測出來」的思維框架。</span>
+<span data-lang="en"><strong>Philosophical pivot:</strong> Darwin saw evolution as gradual selection; Kimura's 1968 <em>Nature</em> paper shocked the field by noting that protein-sequence molecular clocks tick independently of N — only explicable if <strong>most variation is neutral</strong>. Since then, molecular evolution has used "<strong>neutrality is the null</strong>; selection must be detected" as its operating frame.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="中性理論" data-en="NEUTRAL THEORY">中性理論</div>
+<h2 data-zh="一、Kimura 中性理論與 dN/dS" data-en="I. Kimura's neutral theory and dN/dS">一、中性理論與 dN/dS</h2>
+<div data-lang="zh">
+<p><strong>Motoo Kimura (1968) 中性理論：</strong>絕大多數分子層級的變異 (同義變異、非編碼區) 對適應度無影響，其命運由<strong>漂變</strong>決定。固定機率 = 1/(2N) (對中性變異)；固定速率 = 突變率 μ (與 N 無關，故有分子鐘)。</p>
+<p><strong>Tomoko Ohta (1973) 近中性理論：</strong>對「弱有害變異」修正——當 |s| ~ 1/(2N) 時，小 N_e 中漂變可勝過選擇，弱有害變異仍可固定。這解釋了為何小族群基因組積累更多功能變異。</p>
+<p><strong>dN/dS (= ω) 比值：</strong>蛋白質編碼基因中，非同義替換率 dN ÷ 同義替換率 dS。</p>
+<ul>
+<li><strong>ω &lt; 1：</strong>純化選擇 (purifying) — 多數蛋白質編碼基因</li>
+<li><strong>ω ≈ 1：</strong>中性演化</li>
+<li><strong>ω &gt; 1：</strong>正向 (Darwinian) 選擇 — 例如免疫基因 MHC、HIV gp120、雌雄競爭基因</li>
+</ul>
+<p><strong>McDonald-Kreitman test (1991)：</strong>2×2 表比較<strong>族群內 (polymorphism)</strong> 與<strong>物種間 (divergence)</strong> 的同義 vs 非同義替換——若兩者比例不同，暗示正選擇。</p>
+</div>
+<div data-lang="en">
+<p><strong>Kimura's 1968 neutral theory:</strong> most molecular variation (synonymous changes, non-coding regions) is fitness-neutral and fixed by drift. Fixation probability = 1/(2N); fixation rate = mutation rate μ (independent of N — hence the molecular clock).</p>
+<p><strong>Ohta's 1973 nearly-neutral theory:</strong> for slightly deleterious variants where |s| ~ 1/(2N), drift beats selection in small N_e — slightly deleterious alleles still fix. Explains why small populations accumulate more functional variants.</p>
+<p><strong>dN/dS (= ω):</strong> non-synonymous ÷ synonymous substitution rate.</p>
+<ul>
+<li><strong>ω < 1:</strong> purifying selection — most protein-coding genes</li>
+<li><strong>ω ≈ 1:</strong> neutral evolution</li>
+<li><strong>ω > 1:</strong> positive (Darwinian) selection — e.g., MHC, HIV gp120, sex-conflict genes</li>
+</ul>
+<p><strong>McDonald-Kreitman test (1991):</strong> 2×2 table comparing <strong>within-species polymorphism</strong> vs <strong>between-species divergence</strong> for synonymous vs non-synonymous changes — unequal ratios suggest positive selection.</p>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="選擇類型" data-en="TYPES OF SELECTION">選擇類型</div>
+<h2 data-zh="二、選擇的類型與 sweep" data-en="II. Selection types and selective sweeps">二、選擇的類型與 sweep</h2>
+<div class="card-grid cols-2">
+<div class="card"><div class="card-icon">⬆️</div><h4 data-zh="方向性選擇 (directional)" data-en="Directional selection">方向性選擇 (directional)</h4>
+<div data-lang="zh"><p>適應度單調偏向極端值。例：抗藥性、乳糖耐受 (LCT, 5–10 kya in Europe; Bersaglieri 2004)。會留下 <strong>hard sweep</strong> 訊號——周邊長段 LD、低變異 (hitchhiking)。</p></div>
+<div data-lang="en"><p>Fitness monotonically favors one extreme. E.g., drug resistance, lactase persistence (LCT, 5–10 kya in Europe; Bersaglieri 2004). Produces <strong>hard sweep</strong> signatures — long flanking LD, low diversity (genetic hitchhiking).</p></div>
+</div>
+<div class="card"><div class="card-icon">⚖️</div><h4 data-zh="穩定化選擇 (stabilizing)" data-en="Stabilizing selection">穩定化選擇 (stabilizing)</h4>
+<div data-lang="zh"><p>偏向中間值，極端被淘汰。例：出生體重、人類身高在現代社會。在族群層次保持平均值穩定，降低 V_G。</p></div>
+<div data-lang="en"><p>Favors the mean, eliminates extremes. E.g., birth weight, human height in modern societies. Stabilizes the population mean and reduces V_G.</p></div>
+</div>
+<div class="card"><div class="card-icon">🔀</div><h4 data-zh="平衡選擇 (balancing)" data-en="Balancing selection">平衡選擇 (balancing)</h4>
+<div data-lang="zh"><p>雜合子 (Aa) 比兩種純合子適應度高 (超顯性, overdominance)。經典案例：鎌型細胞 HbS — Aa 抗瘧疾、aa 致死。產生長期 trans-species 多型性 (MHC/HLA)。</p></div>
+<div data-lang="en"><p>Heterozygotes (Aa) outperform both homozygotes (overdominance). Classic case: HbS sickle-cell — Aa malaria-resistant, aa lethal. Generates long-term trans-species polymorphism (MHC/HLA).</p></div>
+</div>
+<div class="card"><div class="card-icon">🔄</div><h4 data-zh="頻率依賴選擇" data-en="Frequency-dependent">頻率依賴選擇</h4>
+<div data-lang="zh"><p>適應度隨頻率變化。負頻率依賴 (rare-allele advantage) 維持多型性——例：宿主-病原體 Red Queen 動態、左右口型鱗食魚 (Hori 1993)。</p></div>
+<div data-lang="en"><p>Fitness depends on frequency. Negative frequency-dependent (rare-allele advantage) maintains polymorphism — e.g., host-pathogen Red Queen, scale-eating cichlids with left/right mouth asymmetry (Hori 1993).</p></div>
+</div>
+</div>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>Sweep 類型：</strong> (1) <strong>Hard sweep</strong> — de novo 突變獲得選擇優勢後快速固定，旁邊長段 LD、單一 haplotype；(2) <strong>Soft sweep</strong> — 現有變異 (standing variation) 在環境改變後被選擇，多個 haplotype 共上升；(3) <strong>Partial sweep</strong> — 尚未固定。偵測工具：SweepFinder/CLR (Nielsen 2005)、iHS (Voight 2006)、XP-EHH (Sabeti 2007)、nSL (Ferrer-Admetlla 2014)。</span>
+<span data-lang="en"><strong>Sweep flavors:</strong> (1) <strong>Hard sweep</strong> — de novo mutation gains advantage and fixes rapidly, leaves long LD on one haplotype; (2) <strong>Soft sweep</strong> — selection on standing variation, multiple haplotypes rise together; (3) <strong>Partial sweep</strong> — not yet fixed. Detection: SweepFinder/CLR (Nielsen 2005), iHS (Voight 2006), XP-EHH (Sabeti 2007), nSL (Ferrer-Admetlla 2014).</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="msprime mini-sim：模擬 SFS" data-en="msprime mini-sim: simulated SFS">msprime mini-sim：模擬位點頻率譜</h2>
+<div data-lang="zh"><p>拖滑桿調整 <em>N_e</em> 與突變率 μ，圖表顯示 Watterson 期望下的<strong>位點頻率譜 (Site Frequency Spectrum, SFS)</strong>。中性下 SFS 應符合 1/i 衰減 (Watterson)；正選擇後會出現「U 形」(高低頻富集)。</p></div>
+<div data-lang="en"><p>Drag <em>N_e</em> and mutation rate μ. The chart shows the Watterson-expected <strong>Site Frequency Spectrum (SFS)</strong> under neutrality. Neutral SFS follows 1/i decay; after a sweep it becomes U-shaped (excess of low and high-frequency variants).</p></div>
+<div class="interactive-panel">
+<div class="slider-group">
+  <label><span>N_e <span data-zh="(有效族群大小)" data-en="(effective size)">(有效族群大小)</span></span><span id="neVal">10000</span></label>
+  <input type="range" id="neSlider" min="1000" max="50000" step="1000" value="10000">
+</div>
+<div class="slider-group">
+  <label><span>μ <span data-zh="(突變率)" data-en="(mutation rate)">(突變率)</span></span><span id="muVal">1e-8</span></label>
+  <input type="range" id="muSlider" min="1" max="50" value="10">
+</div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="thetaVal">θ = —</span>
+  <span class="sim-stat info" id="segVal">S (seg sites) = —</span>
+  <span class="sim-stat fail" id="tmrcaVal">E[T_MRCA] = —</span>
+</div>
+<div class="chart-container"><canvas id="sfsChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="Coalescent" data-en="COALESCENT">Coalescent</div>
+<h2 data-zh="三、Kingman coalescent 與 msprime / tskit" data-en="III. Kingman coalescent, msprime, tskit">三、Coalescent、msprime 與 tskit</h2>
+<div data-lang="zh">
+<p><strong>Kingman (1982) coalescent：</strong>往「<strong>過去</strong>」看的隨機過程——從現存樣本回溯到最近共同祖先 (MRCA)。對 n 個樣本，兩兩合併速率 = C(k,2)/(2N)；總期望時間 E[T_MRCA] = 4N (1 − 1/n)，約 4N 世代。它把高維 forward simulation (每代 N 個個體) 轉成低維 backward simulation (只追祖譜)，計算量降至 O(n²)。</p>
+<p><strong>msprime (Kelleher 2016, PLOS Comput Biol)：</strong>當代主流 coalescent 模擬器，支援重組、選擇、人口結構、admixture，速度比舊 ms (Hudson 2002) 快 1000×。已成 1000G、HGDP、Simons 等 reference panel 模擬比較的標準。</p>
+<p><strong>tskit / tree sequence (Ralph 2020 Genetics)：</strong>同一段基因組沿染色體會有不同的 genealogical tree (因 recombination 切割)。Tree sequence 是把這些樹「壓縮成連續資料結構」的演算法——記憶體比 VCF 小 100×–1000×、查詢更快、保留完整 ARG (ancestral recombination graph)。tskit 已被 PopSim 採用為標準格式。</p>
+</div>
+<div data-lang="en">
+<p><strong>Kingman (1982) coalescent:</strong> a backward-in-time stochastic process — trace existing samples back to their MRCA. With n samples, pairwise coalescence rate = C(k,2)/(2N); expected total time E[T_MRCA] = 4N(1 − 1/n) ≈ 4N generations. Reduces high-dimensional forward simulation (N per generation) to low-dimensional backward (only trace ancestry), giving O(n²).</p>
+<p><strong>msprime (Kelleher 2016, PLOS Comput Biol):</strong> the dominant modern coalescent simulator — recombination, selection, structure, admixture; ~1000× faster than legacy ms (Hudson 2002). Standard for benchmarking 1000G, HGDP, and Simons reference panels.</p>
+<p><strong>tskit / tree sequence (Ralph 2020 Genetics):</strong> different sections of the genome have different genealogical trees (recombination cuts them). The tree-sequence data structure stores them as a succinct continuous object — 100–1000× smaller than VCF, faster queries, preserves the full ancestral recombination graph (ARG). Now the PopSim consortium standard.</p>
+</div>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="演化基因組分析工具選擇流程" data-en="Choosing an evolutionary genomics tool">演化基因組分析工具選擇</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="要模擬大規模族群基因組 (10⁵+ samples)？ → msprime (coalescent) + tskit。" data-en="Simulate large-scale population genomes (10⁵+ samples)? → msprime (coalescent) + tskit.">要模擬大規模族群基因組？ → msprime + tskit。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="需要明確 forward selection (頻率依賴、軟 sweep)？ → SLiM 4 (Haller 2023) forward sim。" data-en="Need explicit forward selection (frequency-dependent, soft sweeps)? → SLiM 4 (Haller 2023) forward sim.">需要 forward selection？ → SLiM 4。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="要偵測單一族群的 selective sweep？ → SweepFinder2 (CLR)、iHS、nSL。" data-en="Detect sweeps in one population? → SweepFinder2, iHS, nSL.">偵測單族群 sweep？ → SweepFinder2、iHS、nSL。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="跨族群比較 sweep？ → XP-EHH、PBS (population branch statistic)。" data-en="Cross-population sweep comparison? → XP-EHH, PBS (population branch statistic).">跨族群比較？ → XP-EHH、PBS。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="要重建系統發生樹？ → IQ-TREE / RAxML (ML)、MrBayes / BEAST (Bayesian)、ape 套件 (R)。" data-en="Build a phylogenetic tree? → IQ-TREE/RAxML (ML), MrBayes/BEAST (Bayesian), ape (R).">建系統發生樹？ → IQ-TREE / MrBayes / BEAST。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="系統發生" data-en="PHYLOGENETICS">系統發生</div>
+<h2 data-zh="四、系統發生方法比較" data-en="IV. Phylogenetic methods compared">四、系統發生方法比較</h2>
+<table class="comp-table">
+<thead><tr><th data-zh="方法" data-en="Method">方法</th><th data-zh="基於" data-en="Based on">基於</th><th data-zh="優點" data-en="Pros">優點</th><th data-zh="缺點 / 注意" data-en="Cons">缺點 / 注意</th></tr></thead>
+<tbody>
+<tr><td>UPGMA</td><td data-zh="距離 + 假設等速率分子鐘" data-en="Distance + clock assumption">距離，假設分子鐘</td><td data-zh="極快、簡單" data-en="Very fast">極快、簡單</td><td data-zh="若分子鐘失效 (大多數情況) 拓樸錯誤" data-en="Wrong topology if clock fails">分子鐘失效時拓樸錯</td></tr>
+<tr><td>NJ <span data-zh="(鄰近法)" data-en="(Neighbor-Joining)">(鄰近法)</span></td><td data-zh="距離；無分子鐘假設" data-en="Distance; no clock">距離；不假設分子鐘</td><td data-zh="快、適合初步勘探" data-en="Fast, good for exploration">快、適合初探</td><td data-zh="不保留鹼基變異模型細節" data-en="No model details">無詳細模型</td></tr>
+<tr><td>ML <span data-zh="(最大概似)" data-en="(Maximum Likelihood)">(最大概似)</span></td><td data-zh="鹼基替換模型 (JC, K80, GTR, ...)" data-en="Substitution models (JC, K80, GTR)">鹼基替換模型</td><td data-zh="統計嚴謹；支援 bootstrap" data-en="Statistically rigorous; bootstrap support">統計嚴謹；可 bootstrap</td><td data-zh="慢；模型選擇需 ModelTest" data-en="Slow; needs ModelTest">慢；需模型選擇</td></tr>
+<tr><td data-zh="Bayesian" data-en="Bayesian">貝氏</td><td data-zh="MCMC + 鹼基模型 + 先驗" data-en="MCMC + model + prior">MCMC + 模型 + 先驗</td><td data-zh="支援整合不確定性、分歧時間 (BEAST)" data-en="Integrates uncertainty, divergence times (BEAST)">含不確定性、分歧時間</td><td data-zh="最慢；先驗敏感" data-en="Slowest; prior-sensitive">最慢；先驗敏感</td></tr>
+</tbody></table>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>古 DNA 革命：</strong> Pääbo 團隊 (2010 Science) 完成尼安德塔人基因組草圖，發現非洲外人類約 ~2% 基因組來自尼安德塔人 (admixture)。後續 Denisovan (Reich 2010 Nature) 在亞洲人 (尤其大洋洲) 中佔 3–5%。古 DNA 已改寫人類遷徙史，2022 Nobel Prize 頒給 Svante Pääbo。</span>
+<span data-lang="en"><strong>Ancient-DNA revolution:</strong> Pääbo's team (2010 Science) sequenced the Neanderthal genome — non-African humans carry ~2% Neanderthal ancestry (admixture). The later Denisovan paper (Reich 2010 Nature) found 3–5% Denisovan in Asians, especially Oceanians. Ancient DNA has rewritten human migration history — Svante Pääbo won the 2022 Nobel Prize for it.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="五、用 R 與 Python 做演化分析" data-en="V. Evolutionary analysis in R &amp; Python">五、用 R 與 Python 做演化分析</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># R: ape (系統發生) + pegas (Tajima's D, SFS)</span>
+<span class="kw">library</span>(ape); <span class="kw">library</span>(pegas); <span class="kw">library</span>(phangorn)
+
+<span class="comment"># 1. 讀 FASTA 比對 → 距離 → NJ 樹</span>
+seqs &lt;- <span class="kw">read.dna</span>(<span class="str">"orthologs.fasta"</span>, format=<span class="str">"fasta"</span>)
+dist  &lt;- <span class="kw">dist.dna</span>(seqs, model=<span class="str">"K80"</span>)
+tree  &lt;- <span class="kw">nj</span>(dist)
+<span class="kw">plot</span>(tree, cex=<span class="num">0.7</span>); <span class="kw">add.scale.bar</span>()
+
+<span class="comment"># 2. ML 樹 (phangorn)</span>
+dat &lt;- <span class="kw">phyDat</span>(seqs, type=<span class="str">"DNA"</span>)
+ml  &lt;- <span class="kw">pml</span>(tree, dat) |&gt; <span class="kw">optim.pml</span>(model=<span class="str">"GTR"</span>, optGamma=<span class="kw">TRUE</span>)
+
+<span class="comment"># 3. Tajima's D — 中性檢定 (pegas)</span>
+<span class="kw">tajima.test</span>(seqs)
+<span class="comment"># D &lt; 0 → 近期 sweep 或族群擴張；D &gt; 0 → 平衡選擇或瓶頸</span>
+
+<span class="comment"># 4. dN/dS via codeml (PAML, 外部) 或 ape::dnds</span>
+<span class="kw">dnds</span>(seqs[<span class="num">1</span>,], seqs[<span class="num">2</span>,])
+
+<span class="comment"># 5. Site Frequency Spectrum</span>
+sfs &lt;- <span class="kw">site.spectrum</span>(seqs)
+<span class="kw">barplot</span>(sfs, xlab=<span class="str">"derived allele count"</span>, ylab=<span class="str">"# sites"</span>)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># Python: msprime + tskit + scikit-allel</span>
+<span class="kw">import</span> msprime, tskit, numpy <span class="kw">as</span> np
+<span class="kw">import</span> allel
+<span class="kw">from</span> Bio <span class="kw">import</span> AlignIO, Phylo
+
+<span class="comment"># 1. msprime 模擬：N_e=10000, μ=1e-8, 100 個樣本, 1 Mb</span>
+ts = msprime.sim_ancestry(
+        samples=<span class="num">100</span>, population_size=<span class="num">10000</span>,
+        sequence_length=<span class="num">1e6</span>, recombination_rate=<span class="num">1e-8</span>,
+        random_seed=<span class="num">42</span>)
+ts = msprime.sim_mutations(ts, rate=<span class="num">1e-8</span>, random_seed=<span class="num">42</span>)
+<span class="func">print</span>(<span class="str">f"S = {ts.num_sites}, T_MRCA ≈ {ts.first().tmrca(0,1):.0f} gens"</span>)
+
+<span class="comment"># 2. 抽出 SFS (folded vs unfolded)</span>
+afs = ts.allele_frequency_spectrum(polarised=<span class="kw">True</span>, span_normalise=<span class="kw">False</span>)
+<span class="func">print</span>(<span class="str">"Unfolded SFS:"</span>, afs[:<span class="num">11</span>])
+
+<span class="comment"># 3. Tajima's D 與 nucleotide diversity π</span>
+geno = allel.HaplotypeArray(ts.genotype_matrix())
+ac = geno.count_alleles()
+pi = allel.sequence_diversity(ts.tables.sites.position, ac)
+D  = allel.tajima_d(ac)
+<span class="func">print</span>(<span class="str">f"π = {pi:.5f}, Tajima D = {D:.3f}"</span>)
+
+<span class="comment"># 4. 用 Biopython 讀比對 + 建 NJ 樹</span>
+aln = AlignIO.read(<span class="str">"orthologs.fasta"</span>, <span class="str">"fasta"</span>)
+<span class="kw">from</span> Bio.Phylo.TreeConstruction <span class="kw">import</span> DistanceCalculator, DistanceTreeConstructor
+dm   = DistanceCalculator(<span class="str">"identity"</span>).get_distance(aln)
+tree = DistanceTreeConstructor().nj(dm)
+Phylo.draw_ascii(tree)
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="六、演化遺傳的常見誤解" data-en="VI. Common pitfalls">六、常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：演化 = 進步" data-en="Myth 1: evolution = progress">迷思 1：演化 = 進步</span></h4>
+<div data-lang="zh"><p>演化沒有「目標」或「方向」。寄生蟲常<strong>失去</strong>器官 (退化選擇)；冰河消退後北極熊毛色淺化也是「適應當下」而非「更高等」。Stephen Jay Gould 反覆強調「演化是<strong>多樣化</strong>而非進步」。</p></div>
+<div data-lang="en"><p>Evolution has no "goal" or "direction." Parasites often <strong>lose</strong> organs (regressive selection); polar-bear coat lightening after ice retreat is local adaptation, not "advancement." Gould repeatedly emphasized evolution as <strong>diversification</strong>, not progress.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：dN/dS &gt; 1 一定是正選擇" data-en="Myth 2: dN/dS > 1 always means positive selection">迷思 2：dN/dS &gt; 1 = 正選擇</span></h4>
+<div data-lang="zh"><p>ω &gt; 1 暗示<strong>平均</strong>正選擇，但小段序列或最近族群擴張也會推升 ω。需配合 site-model、branch-model、PAML/HyPhy 才能定位<strong>具體位點</strong>。</p></div>
+<div data-lang="en"><p>ω > 1 suggests <strong>average</strong> positive selection, but short alignments or recent population expansion can inflate ω. Use site- and branch-models (PAML/HyPhy) to pinpoint <strong>specific sites</strong>.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：coalescent 是 forward 的簡化" data-en="Myth 3: coalescent is just a simplified forward sim">迷思 3：coalescent = forward 簡化</span></h4>
+<div data-lang="zh"><p>coalescent 是<strong>數學等價</strong>於 Wright-Fisher 後向極限——不是粗略近似。它精確描述只有<strong>樣本祖先</strong>，不模擬整個族群——這正是它效率高的原因。</p></div>
+<div data-lang="en"><p>The coalescent is the <strong>exact mathematical limit</strong> of Wright-Fisher viewed backward — not a rough approximation. It tracks only the <strong>sampled lineages</strong>, not the entire population — which is why it's so efficient.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：molecular clock 永遠等速率" data-en="Myth 4: clocks always tick at the same rate">迷思 4：分子鐘等速率</span></h4>
+<div data-lang="zh"><p>分子鐘<strong>因 lineage 而異</strong> (rate heterogeneity)——體型大、代時間長的物種演化速率慢。現代 Bayesian phylogenetics (BEAST) 用 relaxed clock 來處理。</p></div>
+<div data-lang="en"><p>Molecular clocks <strong>vary across lineages</strong> (rate heterogeneity) — large-bodied, long-generation species evolve slower. Modern Bayesian phylogenetics (BEAST) uses relaxed clocks to handle this.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 觀察到某基因 dN/dS = 2.4，最直接的暗示為？" data-en="Q1. A gene shows dN/dS = 2.4. What does it most directly suggest?">Q1. 某基因 dN/dS = 2.4 最直接暗示？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="純化選擇" data-en="Purifying selection">純化選擇</span></div>
+<div class="quiz-opt"><span>B.</span><span data-zh="中性演化" data-en="Neutral evolution">中性演化</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="正向 (Darwinian) 選擇" data-en="Positive (Darwinian) selection">正向 (Darwinian) 選擇</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="平衡選擇" data-en="Balancing selection">平衡選擇</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">ω = dN/dS &gt; 1 → 非同義替換率高於同義 → 平均而言正向選擇推動氨基酸改變。經典例：MHC、HIV gp120、雌雄競爭基因。</span><span data-lang="en">ω > 1 → non-syn rate exceeds syn rate → positive selection driving amino-acid changes on average. Classic examples: MHC, HIV gp120, sexual-conflict genes.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. msprime / tskit 用什麼資料結構儲存基因組的祖譜樹？" data-en="Q2. What data structure does msprime/tskit use to store genealogical trees?">Q2. msprime / tskit 用什麼資料結構？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>VCF</span></div>
+<div class="quiz-opt"><span>B.</span><span>Newick string</span></div>
+<div class="quiz-opt" data-correct="1"><span>C.</span><span data-zh="tree sequence (succinct tree sequence)" data-en="tree sequence (succinct tree sequence)">tree sequence (succinct tree sequence)</span></div>
+<div class="quiz-opt"><span>D.</span><span>FASTA</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Tree sequence (Kelleher 2018, Ralph 2020) 把基因組各段的祖譜樹壓縮為連續資料結構，相比 VCF 小 100×–1000×，並保留完整 ARG (ancestral recombination graph)。</span><span data-lang="en">Tree sequence (Kelleher 2018, Ralph 2020) compresses per-segment genealogies into a succinct continuous structure — 100–1000× smaller than VCF and preserves the full ARG.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. Lewontin 1972 對人類遺傳變異的主要結論為？" data-en="Q3. Lewontin's 1972 main conclusion on human genetic variation?">Q3. Lewontin 1972 主要結論為？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="族群間差異佔大多數" data-en="Between-population variation dominates">族群間差異佔大多數</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="~85% 變異在族群內，~15% 在族群間" data-en="~85% within populations, ~15% between">~85% 在族群內，~15% 在族群間</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="人類遺傳完全均質" data-en="Humans are genetically uniform">人類遺傳完全均質</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="只有 Y 染色體有族群差異" data-en="Only Y chromosome differs across populations">只有 Y 染色體有差異</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Lewontin (1972) 用 17 個血型基因座計算，發現絕大部分遺傳變異在族群<strong>內</strong>。後續 1000G 資料以更高解析度多次驗證此結論——這是「種族不是好的遺傳分類」的科學基礎。</span><span data-lang="en">Lewontin (1972) used 17 blood-group loci and showed the bulk of human variation lies <strong>within</strong> populations. 1000G data have repeatedly confirmed this at higher resolution — the scientific basis for "race is a poor genetic category."</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="quantitative-genetics.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.10 數量遺傳學" data-en="Ch.10 Quantitative Genetics">Ch.10 數量遺傳學</span></a>
+<a href="human-genetics-pedigree.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.12 人類遺傳與家系" data-en="Ch.12 Human Genetics &amp; Pedigree">Ch.12 人類遺傳與家系 (BLOCK D)</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.11 Evolutionary Genetics</footer>
+<script src="i18n.js"></script>
+<script>
+// msprime mini-sim SFS interactive
+(function(){
+  const ne = document.getElementById('neSlider');
+  const mu = document.getElementById('muSlider');
+  const neTxt = document.getElementById('neVal');
+  const muTxt = document.getElementById('muVal');
+  const theta = document.getElementById('thetaVal');
+  const segS = document.getElementById('segVal');
+  const tmrca = document.getElementById('tmrcaVal');
+  const ctx = document.getElementById('sfsChart').getContext('2d');
+  const n_samples = 20;
+  const L = 1e5; // 100 kb region
+  const labels = Array.from({length: n_samples-1}, (_,i)=>String(i+1));
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: labels,
+      datasets: [{ label: 'Expected SFS (Watterson)', data: new Array(n_samples-1).fill(0),
+        backgroundColor: '#7c2d4a', borderRadius: 4 }]
+    },
+    options: {
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { display: false }, title: { display: true, text: 'Site Frequency Spectrum (derived allele count i)' } },
+      scales: { x: { title: { display: true, text: 'i (derived count)' } },
+                y: { title: { display: true, text: 'expected # sites' } } }
+    }
+  });
+  function update(){
+    const Ne = +ne.value;
+    const muRaw = +mu.value;
+    const mu_val = muRaw * 1e-9;       // slider 1..50 → 1e-9 .. 5e-8
+    const theta_val = 4 * Ne * mu_val * L;
+    // Watterson expected SFS: E[xi_i] = theta / i  for i = 1..n-1
+    const sfs = labels.map((_,i) => theta_val / (i+1));
+    const S = sfs.reduce((a,b)=>a+b, 0);
+    const tmrca_val = 4 * Ne * (1 - 1/n_samples);
+    neTxt.textContent = Ne.toLocaleString();
+    muTxt.textContent = mu_val.toExponential(1);
+    theta.textContent = `θ = 4Neμ·L = ${theta_val.toFixed(1)}`;
+    segS.textContent  = `E[S] ≈ ${S.toFixed(0)} seg sites`;
+    tmrca.textContent = `E[T_MRCA] ≈ ${tmrca_val.toLocaleString(undefined,{maximumFractionDigits:0})} gens`;
+    chart.data.datasets[0].data = sfs;
+    chart.update('none');
+  }
+  ne.addEventListener('input', update);
+  mu.addEventListener('input', update);
+  update();
+})();
+// Code tab switcher
+document.querySelectorAll('.code-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    const parent = btn.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    parent.querySelectorAll('.code-tab-content').forEach(c => c.classList.toggle('active', c.dataset.tab === tab));
+  });
+});
+// Quiz interactivity
+document.querySelectorAll('.quiz-q').forEach(q => {
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.dataset.correct === '1';
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      const fb = q.querySelector('.quiz-feedback');
+      fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    });
+  });
+});
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+</script>
+</body></html>

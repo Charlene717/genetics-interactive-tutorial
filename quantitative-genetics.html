@@ -1,0 +1,391 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch.10 Quantitative Genetics — Genetics Tutorial</title>
+<link rel="stylesheet" href="styles.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4"></script>
+</head><body>
+<nav class="top-nav"><div class="top-nav-inner">
+  <a href="index.html" class="top-nav-brand"><span>🧬</span> <span data-zh="遺傳學教學" data-en="Genetics Tutorial">遺傳學教學</span></a>
+  <ul class="top-nav-links">
+    <li><a href="mendelian-inheritance.html">Mendel</a></li>
+    <li><a href="extensions-mendelism.html">Extensions</a></li>
+    <li><a href="chromosomal-basis.html">Chromosome</a></li>
+    <li><a href="linkage-recombination.html">Linkage</a></li>
+    <li><a href="dna-structure-replication.html">DNA</a></li>
+    <li><a href="gene-expression.html">Expression</a></li>
+    <li><a href="mutation-dna-repair.html">Mutation</a></li>
+    <li><a href="gene-regulation.html">Regulation</a></li>
+    <li><a href="population-genetics.html">PopGen</a></li>
+    <li><a href="quantitative-genetics.html" class="active">Quant</a></li>
+    <li><a href="evolutionary-genetics.html">Evolution</a></li>
+    <li><a href="human-genetics-pedigree.html">Pedigree</a></li>
+    <li><a href="genetic-disorders.html">Disorders</a></li>
+    <li><a href="gwas-prs.html">GWAS/PRS</a></li>
+    <li><a href="cytogenetics-structural.html">Cytogen.</a></li>
+    <li><a href="epigenetics-inheritance.html">Epigen.</a></li>
+    <li><a href="gene-editing-therapy.html">Editing</a></li>
+    <li><a href="genetic-counseling-ethics.html">Ethics</a></li>
+    <li><a href="references/index.html" data-zh="📚 參考資料" data-en="📚 References">📚 參考資料</a></li>
+  </ul>
+</div></nav>
+<div class="progress-bar-container"><div class="progress-bar" id="progressBar"></div></div>
+<header class="page-hero"><div class="step-badge">CH.10 / 18 · BLOCK C</div>
+<h1 data-zh="數量遺傳學 (Quantitative Genetics)" data-en="Quantitative Genetics">數量遺傳學 (Quantitative Genetics)</h1>
+<p class="subtitle" data-lang="zh">連續性狀的遺傳——遺傳力、變方分解、GREML/GCTA、BLUP、失落遺傳力之謎。</p>
+<p class="subtitle" data-lang="en">Inheritance of continuous traits — heritability, variance decomposition, GREML/GCTA, BLUP, missing heritability mystery.</p>
+</header>
+<main class="content-wrap">
+
+<section class="section">
+<div class="section-label" data-zh="概覽" data-en="OVERVIEW">概覽</div>
+<h2 data-zh="連續性狀如何擺脫孟德爾框架？" data-en="Why continuous traits broke the Mendelian mold">連續性狀如何擺脫孟德爾框架？</h2>
+<div data-lang="zh">
+<p>身高、體重、智商、血壓、玉米穗長——這些性狀<strong>連續分布</strong>而非離散，子代不會分成 3:1 兩堆。19 世紀末，<strong>Francis Galton</strong> 主張這類遺傳是「融合的、連續的」，與孟德爾的離散因子模型水火不容——「<strong>生物統計學派 (Biometricians) vs 孟德爾學派</strong>」的爭論持續了 20 多年。</p>
+<p>1918 年 <strong>R. A. Fisher</strong> 的論文 <em>The Correlation between Relatives on the Supposition of Mendelian Inheritance</em> 終結了這場爭論：若連續性狀由<strong>多個孟德爾基因座</strong>共同決定 (multifactorial)，每個位點貢獻小量、再加上環境變異，結果在中央極限定理下會收斂成<strong>常態分布</strong>。這就是<strong>多基因模型 (polygenic model)</strong>，是今日 GWAS、PRS、GREML 的數學基礎。</p>
+</div>
+<div data-lang="en">
+<p>Height, weight, IQ, blood pressure, corn ear length — these traits are <strong>continuously distributed</strong>, not discrete, and offspring don't sort into 3:1 piles. In the late 1800s, <strong>Francis Galton</strong> argued such inheritance was blending and continuous — directly opposing Mendel's discrete factors. The "<strong>Biometricians vs. Mendelians</strong>" feud raged for 20 years.</p>
+<p>In 1918 <strong>R. A. Fisher</strong> ended it with <em>The Correlation between Relatives on the Supposition of Mendelian Inheritance</em>: if a continuous trait is governed by <strong>many Mendelian loci</strong> each of small effect, plus environment, the central limit theorem produces a <strong>Gaussian distribution</strong>. This <strong>polygenic model</strong> underlies today's GWAS, PRS, and GREML.</p>
+</div>
+<div class="callout tip"><span class="callout-icon">💡</span><div>
+<span data-lang="zh"><strong>關鍵洞見：</strong>數量遺傳學不需要知道「哪一個基因」造成性狀——它從<strong>親屬間相關</strong> (parent-offspring, MZ-DZ twins, full-half sibs) 反推遺傳力 h²。即使在分子生物學還不存在的 1920–60 年代，育種家已能準確預測選種反應。</span>
+<span data-lang="en"><strong>Key insight:</strong> Quantitative genetics doesn't need to identify <strong>which gene</strong> — it infers heritability h² from <strong>relatedness correlations</strong> (parent-offspring, MZ vs DZ twins, full vs half sibs). Long before molecular biology, breeders predicted selection responses accurately.</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="核心公式" data-en="CORE FORMULA">核心公式</div>
+<h2 data-zh="一、表現型方差分解" data-en="I. Phenotype variance decomposition">一、表現型方差分解</h2>
+<div data-lang="zh">
+<p>數量遺傳學的基本公式：</p>
+<p style="text-align:center;font-family:var(--font-mono);font-size:1.05rem"><strong>V_P = V_G + V_E + V_GxE</strong></p>
+<p>其中 V_P 表現型方差、V_G 遺傳方差、V_E 環境方差、V_GxE 基因-環境交互作用。遺傳方差再分解：</p>
+<p style="text-align:center;font-family:var(--font-mono);font-size:1.05rem"><strong>V_G = V_A + V_D + V_I</strong></p>
+<ul>
+<li><strong>V_A (additive)：</strong>加性效應方差——等位基因效應可加總，是<strong>唯一能傳給下一代</strong>的部分。</li>
+<li><strong>V_D (dominance)：</strong>顯性偏差方差——同一座位等位基因互動 (Aa vs AA, aa)。</li>
+<li><strong>V_I (interaction / epistasis)：</strong>不同位點間互動方差。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p>The cornerstone formula:</p>
+<p style="text-align:center;font-family:var(--font-mono);font-size:1.05rem"><strong>V_P = V_G + V_E + V_GxE</strong></p>
+<p>where V_P = phenotypic, V_G = genetic, V_E = environmental, V_GxE = gene-environment interaction variance. Genetic variance further decomposes:</p>
+<p style="text-align:center;font-family:var(--font-mono);font-size:1.05rem"><strong>V_G = V_A + V_D + V_I</strong></p>
+<ul>
+<li><strong>V_A (additive):</strong> allele effects sum; the <strong>only component transmitted faithfully</strong> to offspring.</li>
+<li><strong>V_D (dominance):</strong> within-locus allele interactions (Aa vs AA, aa).</li>
+<li><strong>V_I (interaction / epistasis):</strong> between-locus interactions.</li>
+</ul>
+</div>
+<table class="comp-table">
+<thead><tr><th data-zh="量" data-en="Quantity">量</th><th data-zh="定義" data-en="Definition">定義</th><th data-zh="意義 / 用途" data-en="Use">意義 / 用途</th></tr></thead>
+<tbody>
+<tr><td><strong>H²</strong> <span data-zh="(廣義)" data-en="(broad-sense)">(廣義)</span></td><td>V_G / V_P</td><td data-zh="性狀差異中由全部遺傳變異解釋的比例；難以分量估計" data-en="Fraction of trait variance explained by all genetic variance">由全部遺傳變異解釋之比例</td></tr>
+<tr><td><strong>h²</strong> <span data-zh="(狹義)" data-en="(narrow-sense)">(狹義)</span></td><td>V_A / V_P</td><td data-zh="只算加性方差；預測選種反應 R = h² × S" data-en="Additive only; predicts selection response R = h² × S">預測選種反應；GWAS / PRS 假設</td></tr>
+<tr><td><strong>h²_SNP</strong></td><td data-zh="所有 SNP 解釋的 V_A 部分" data-en="V_A explained by all SNPs">所有 SNP 解釋的 V_A</td><td data-zh="GCTA / GREML 估計，常 &lt; h²" data-en="GCTA/GREML estimate, usually < h²">GCTA / GREML 估計</td></tr>
+<tr><td><strong>h²_GWAS</strong></td><td data-zh="GWAS 顯著位點解釋的 V_A" data-en="V_A from genome-wide significant SNPs">GWAS 顯著位點解釋的 V_A</td><td data-zh="通常 &lt; h²_SNP &lt; h²，差距即「失落遺傳力」" data-en="Usually < h²_SNP < h² — gap = missing heritability">差距即「失落遺傳力」</td></tr>
+</tbody></table>
+<div class="callout warn"><span class="callout-icon">⚠️</span><div>
+<span data-lang="zh"><strong>常見混淆：</strong>h² 是<strong>族群參數</strong>，不是個人屬性。「身高 h² = 0.8」<strong>不</strong>表示某個人身高的 80% 來自基因——它表示「在這個族群、這個環境中，人與人之間身高差異有 80% 可由加性遺傳方差解釋」。</span>
+<span data-lang="en"><strong>Frequent confusion:</strong> h² is a <strong>population parameter</strong>, not a personal attribute. "Height h² = 0.8" does <strong>not</strong> mean 80% of one person's height comes from genes — it means "in this population and environment, 80% of between-individual variation is explained by additive genetic variance."</span>
+</div></div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="互動工具" data-en="INTERACTIVE">互動工具</div>
+<h2 data-zh="變方分解 stacked bar" data-en="Variance decomposition stacked bar">變方分解 stacked bar</h2>
+<div data-lang="zh"><p>拖動三個滑桿改變 V_A、V_D、V_E 的相對量，觀察 h² 與 H² 如何隨之變化。注意 h² 始終 ≤ H²。</p></div>
+<div data-lang="en"><p>Drag V_A, V_D, V_E sliders to change variance components; watch h² and H² update. Note h² ≤ H² always.</p></div>
+<div class="interactive-panel">
+<div class="slider-group">
+  <label><span>V_A <span data-zh="(加性)" data-en="(additive)">(加性)</span></span><span id="vaVal">40</span></label>
+  <input type="range" id="vaSlider" min="0" max="100" value="40">
+</div>
+<div class="slider-group">
+  <label><span>V_D <span data-zh="(顯性)" data-en="(dominance)">(顯性)</span></span><span id="vdVal">10</span></label>
+  <input type="range" id="vdSlider" min="0" max="100" value="10">
+</div>
+<div class="slider-group">
+  <label><span>V_E <span data-zh="(環境)" data-en="(environment)">(環境)</span></span><span id="veVal">50</span></label>
+  <input type="range" id="veSlider" min="0" max="100" value="50">
+</div>
+<div class="sim-stats">
+  <span class="sim-stat pass" id="h2Val">h² = —</span>
+  <span class="sim-stat info" id="H2Val">H² = —</span>
+  <span class="sim-stat fail" id="envVal">e² = —</span>
+</div>
+<div class="chart-container"><canvas id="varChart"></canvas></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="估計方法" data-en="ESTIMATION">估計方法</div>
+<h2 data-zh="二、如何估計 h²？三種主流方法" data-en="II. Three ways to estimate h²">二、如何估計 h²？三種主流方法</h2>
+<div class="card-grid cols-3">
+<div class="card"><div class="card-icon">👯</div><h4 data-zh="雙生子研究" data-en="Twin study">雙生子研究</h4>
+<div data-lang="zh"><p><strong>同卵 (MZ) 共享 100% 基因、異卵 (DZ) 共享 50%</strong>，環境若假設相同 (equal environments assumption, EEA)，則 Falconer 公式：<br><code>h² ≈ 2 × (r_MZ − r_DZ)</code><br>身高經典估計 h² ≈ 0.8 (MZ r=0.93, DZ r=0.50)。</p></div>
+<div data-lang="en"><p>MZ twins share 100% of genes, DZ ~50%. Assuming equal environments (EEA), Falconer's formula:<br><code>h² ≈ 2 × (r_MZ − r_DZ)</code><br>Classic height estimate h² ≈ 0.8 (MZ r=0.93, DZ r=0.50).</p></div>
+</div>
+<div class="card"><div class="card-icon">🐄</div><h4 data-zh="親代-子代回歸" data-en="Parent-offspring regression">親代-子代回歸</h4>
+<div data-lang="zh"><p>把<strong>中親值 (midparent)</strong>對<strong>子代值</strong>做線性回歸，斜率 = h²。育種學經典工具——Galton 的「<strong>regression toward mediocrity</strong>」其實就是 h² &lt; 1 的展現。</p></div>
+<div data-lang="en"><p>Regress offspring on the <strong>midparent</strong> value; slope = h². The classic breeder's tool — Galton's "<strong>regression toward mediocrity</strong>" is simply h² < 1 in action.</p></div>
+</div>
+<div class="card"><div class="card-icon">🧬</div><h4 data-zh="GREML / GCTA" data-en="GREML / GCTA">GREML / GCTA</h4>
+<div data-lang="zh"><p><strong>Yang 等人 (2010 Nat Genet)</strong> 用 SNP 構建遺傳關聯矩陣 (GRM)，以 REML 估計 h²_SNP。身高 GCTA h²_SNP ≈ 0.5——直接證明連續性狀有大量小效應位點。GCTA 軟體 (Yang 2011) 為今日標準。</p></div>
+<div data-lang="en"><p><strong>Yang et al. (2010 Nat Genet)</strong> built a Genetic Relationship Matrix (GRM) from SNPs and used REML to estimate h²_SNP. Height GCTA h²_SNP ≈ 0.5 — direct proof that continuous traits are highly polygenic. GCTA (Yang 2011) is today's standard.</p></div>
+</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="工作流程" data-en="WORKFLOW">工作流程</div>
+<h2 data-zh="三、BLUP 與線性混合模型 (LMM)" data-en="III. BLUP and Linear Mixed Models">三、BLUP 與線性混合模型</h2>
+<div data-lang="zh">
+<p><strong>Henderson (1949, 1975)</strong> 為動物育種發展的 <strong>BLUP (Best Linear Unbiased Prediction)</strong> 解決了「給定家系與性狀資料，如何最佳估計每頭牛的育種價 (breeding value, BV)？」這個問題。BLUP 與其後代 GBLUP (genomic BLUP) 至今仍是現代乳牛、肉牛、家禽育種的核心演算法。</p>
+<p>BLUP 的數學形式即<strong>線性混合模型 (LMM)</strong>：<code>y = Xβ + Zu + e</code>，其中 β 是固定效應、u 是隨機效應 (育種價)、Z 是設計矩陣、Var(u) = Aσ²_A (A 為親緣矩陣)。GWAS 中用 LMM 控制族群結構 (EMMAX, FaST-LMM, BOLT-LMM)，本質就是 BLUP 的延伸。</p>
+</div>
+<div data-lang="en">
+<p><strong>Henderson (1949, 1975)</strong>'s <strong>BLUP (Best Linear Unbiased Prediction)</strong> solved: "Given pedigree and trait data, what is the best estimate of each animal's breeding value (BV)?" BLUP and its descendant GBLUP (genomic BLUP) remain core algorithms in modern dairy, beef, and poultry breeding.</p>
+<p>BLUP is mathematically a <strong>Linear Mixed Model (LMM)</strong>: <code>y = Xβ + Zu + e</code>, with fixed effects β, random effects u (breeding values), design matrix Z, and Var(u) = Aσ²_A (A is the pedigree relatedness matrix). LMMs control population structure in GWAS (EMMAX, FaST-LMM, BOLT-LMM) — direct extensions of BLUP.</p>
+</div>
+<div class="decision-tree">
+<h4>🌳 <span data-zh="估 h² 方法選擇流程" data-en="Choosing an h² estimator">估 h² 方法選擇流程</span></h4>
+<div class="dt-node"><span class="dt-q">Q1</span><span class="dt-arrow">▸</span><span data-zh="有家系資料 (pedigree)？ → ANIMAL model / pedigree-BLUP (例如 ASReml, rrBLUP)。" data-en="Have a pedigree? → ANIMAL model / pedigree-BLUP (ASReml, rrBLUP).">有家系資料？ → ANIMAL model / pedigree-BLUP。</span></div>
+<div class="dt-node"><span class="dt-q">Q2</span><span class="dt-arrow">▸</span><span data-zh="有 SNP genotype 但無家系？ → GREML / GCTA → h²_SNP。" data-en="Have SNP genotypes but no pedigree? → GREML / GCTA → h²_SNP.">有 SNP 但無家系？ → GREML / GCTA。</span></div>
+<div class="dt-node"><span class="dt-q">Q3</span><span class="dt-arrow">▸</span><span data-zh="樣本量超大 (N &gt; 100k)？ → BOLT-REML / LDSC (LD score regression, Bulik-Sullivan 2015)。" data-en="Very large sample (N > 100k)? → BOLT-REML / LDSC (Bulik-Sullivan 2015).">超大樣本？ → BOLT-REML / LDSC。</span></div>
+<div class="dt-node"><span class="dt-q">Q4</span><span class="dt-arrow">▸</span><span data-zh="二元性狀 (case-control)？ → 用 liability-scale h² (Lee 2011)。" data-en="Binary trait (case-control)? → use liability-scale h² (Lee 2011).">二元性狀？ → liability-scale h²。</span></div>
+<div class="dt-node"><span class="dt-q">Q5</span><span class="dt-arrow">▸</span><span data-zh="只有雙胞胎資料？ → Falconer twin formula；注意 EEA 假設。" data-en="Twins only? → Falconer; mind the EEA assumption.">只有雙胞胎？ → Falconer formula；注意 EEA。</span></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="失落之謎" data-en="MISSING HERITABILITY">失落之謎</div>
+<h2 data-zh="四、Missing Heritability：謎與解答" data-en="IV. Missing Heritability: the puzzle and answers">四、失落遺傳力之謎</h2>
+<div data-lang="zh">
+<p><strong>Manolio 等人 (2009 Nature)</strong> 提出此謎：身高雙生子 h² ≈ 0.8，但 2008 年首次 GWAS 僅找出 40 個位點、解釋 ~5%。為何剩下的 ~75% 「失落」了？</p>
+<p>後續研究逐步補上：</p>
+<ul>
+<li><strong>更大樣本量：</strong>GIANT 身高 GWAS 2014 (N≈250k) 找到 ~700 SNP，解釋 ~20%；2022 (N≈5M, Yengo) 找到 12,111 SNP，解釋 ~40%。</li>
+<li><strong>稀有變異 (rare variants)：</strong>WGS/WES 找到 MAF &lt; 1% 的位點，部分解釋差距。</li>
+<li><strong>非加性效應：</strong>V_D + V_I 不在 h²_SNP 內。</li>
+<li><strong>結構變異：</strong>CNV、SV 在 SNP-array 上未被捕捉。</li>
+<li><strong>Omnigenic Model (Boyle, Pritchard 2017 Cell)：</strong>主張<strong>大多數基因都和大多數複雜性狀有微小關聯</strong>——核心基因 (core) + 周邊基因 (peripheral) 全基因組網絡。</li>
+</ul>
+</div>
+<div data-lang="en">
+<p><strong>Manolio et al. (2009 Nature)</strong> framed the puzzle: height twin h² ≈ 0.8 but the 2008 first GWAS found 40 loci explaining only ~5%. Where is the missing ~75%?</p>
+<p>Subsequent work filled the gap:</p>
+<ul>
+<li><strong>Larger samples:</strong> GIANT 2014 (N≈250k) found ~700 SNPs, ~20%; 2022 (N≈5M, Yengo) found 12,111 SNPs explaining ~40%.</li>
+<li><strong>Rare variants:</strong> WGS/WES uncovers MAF < 1% loci, partly closing the gap.</li>
+<li><strong>Non-additive effects:</strong> V_D + V_I are excluded from h²_SNP.</li>
+<li><strong>Structural variants:</strong> CNVs, SVs missed by SNP arrays.</li>
+<li><strong>Omnigenic model (Boyle, Pritchard 2017 Cell):</strong> <strong>most genes affect most complex traits</strong> through core + peripheral networks.</li>
+</ul>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="程式碼" data-en="CODE">程式碼</div>
+<h2 data-zh="五、用 R 與 Python 估計 h² 與 BLUP" data-en="V. Estimate h² and BLUP in R &amp; Python">五、用 R 與 Python 估計 h² 與 BLUP</h2>
+<div class="code-tabs">
+<div class="code-tab-btns">
+  <button class="code-tab-btn active" data-tab="r">R</button>
+  <button class="code-tab-btn" data-tab="py">Python</button>
+</div>
+<div class="code-tab-content active" data-tab="r"><pre><span class="comment"># rrBLUP — GBLUP/Ridge BLUP 估計育種價</span>
+<span class="kw">library</span>(rrBLUP); <span class="kw">library</span>(lme4qtl)
+
+<span class="comment"># 1. GRM = M M' / (2 Σ p_i q_i)；M 為中心化 genotype 矩陣</span>
+M &lt;- <span class="kw">scale</span>(geno, center=<span class="kw">TRUE</span>, scale=<span class="kw">FALSE</span>)
+G &lt;- <span class="kw">tcrossprod</span>(M) / <span class="kw">ncol</span>(M)
+
+<span class="comment"># 2. GBLUP — y = mu + g + e, g ~ N(0, G σ²_A)</span>
+fit &lt;- <span class="kw">mixed.solve</span>(y, K=G)
+<span class="kw">print</span>(fit$Vu / (fit$Vu + fit$Ve))    <span class="comment"># h²_SNP</span>
+<span class="kw">head</span>(fit$u)                          <span class="comment"># 每個體 BLUP 育種價</span>
+
+<span class="comment"># 3. Falconer h² from twin correlations</span>
+r_MZ &lt;- <span class="num">0.93</span>; r_DZ &lt;- <span class="num">0.50</span>
+h2 &lt;- <span class="num">2</span> * (r_MZ - r_DZ); H2 &lt;- r_MZ
+<span class="kw">cat</span>(<span class="str">"h² ="</span>, h2, <span class="str">"H² ="</span>, H2, <span class="str">"\n"</span>)   <span class="comment"># 0.86, 0.93</span>
+
+<span class="comment"># 4. 選種反應預測 R = h² × S</span>
+S &lt;- <span class="num">5</span>                  <span class="comment"># 親代選種差 (公分)</span>
+R &lt;- h2 * S                <span class="comment"># 子代預期改進</span>
+<span class="kw">cat</span>(<span class="str">"Selection response ="</span>, R, <span class="str">"cm/gen\n"</span>)
+</pre></div>
+<div class="code-tab-content" data-tab="py"><pre><span class="comment"># Python: statsmodels MixedLM + limix for GREML-style estimation</span>
+<span class="kw">import</span> numpy <span class="kw">as</span> np, pandas <span class="kw">as</span> pd
+<span class="kw">import</span> statsmodels.formula.api <span class="kw">as</span> smf
+<span class="kw">from</span> scipy.linalg <span class="kw">import</span> eigh
+
+<span class="comment"># 1. Build GRM from centered genotype matrix M (n×p)</span>
+M = (geno - geno.mean(axis=<span class="num">0</span>))
+G = M @ M.T / M.shape[<span class="num">1</span>]
+
+<span class="comment"># 2. Eigen-decompose for fast LMM</span>
+evals, evecs = eigh(G)
+
+<span class="comment"># 3. REML-style h²_SNP via grid search (toy version)</span>
+<span class="kw">def</span> <span class="func">reml_loglik</span>(h2, y, evals):
+    V = h2 * evals + (<span class="num">1</span> - h2)
+    <span class="kw">return</span> -<span class="num">0.5</span> * (np.log(V).sum() + (y**<span class="num">2</span> / V).sum())
+y_rot = evecs.T @ (y - y.mean())
+h2_grid = np.linspace(<span class="num">0.01</span>, <span class="num">0.99</span>, <span class="num">99</span>)
+ll = [reml_loglik(h, y_rot, evals) <span class="kw">for</span> h <span class="kw">in</span> h2_grid]
+h2_hat = h2_grid[np.argmax(ll)]
+<span class="func">print</span>(<span class="str">f"h²_SNP ≈ {h2_hat:.3f}"</span>)
+
+<span class="comment"># 4. Linear mixed model with statsmodels</span>
+md = smf.mixedlm(<span class="str">"height ~ age + sex"</span>, data=df, groups=df[<span class="str">"family_id"</span>])
+mdf = md.fit()
+<span class="func">print</span>(mdf.summary())
+</pre></div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-label" data-zh="陷阱" data-en="PITFALLS">常見陷阱</div>
+<h2 data-zh="六、數量遺傳的常見誤解" data-en="VI. Common pitfalls">六、常見誤解</h2>
+<div class="card-grid cols-2">
+<div class="card"><h4>🚫 <span data-zh="迷思 1：h² 高 = 環境無關" data-en="Myth 1: high h² means environment is irrelevant">迷思 1：h² 高 = 環境無關</span></h4>
+<div data-lang="zh"><p>身高 h² ≈ 0.8 但 20 世紀身高長期增加 (改善營養) ——這完全相容。h² 在<strong>當下環境</strong>是定值；改變環境本身仍可大幅改變平均值。</p></div>
+<div data-lang="en"><p>Height h² ≈ 0.8 yet 20th-century average height kept rising (better nutrition) — fully compatible. h² is fixed <strong>under current environment</strong>; changing environment still shifts the mean.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 2：h² 跨族群通用" data-en="Myth 2: h² is universal">迷思 2：h² 跨族群通用</span></h4>
+<div data-lang="zh"><p>h² 是<strong>族群-環境特有</strong>。歐裔身高 h² 在歐裔族群估出，<strong>不能</strong>直接套到非洲裔族群——這是 PRS 跨族群轉移失效的核心原因 (Martin 2019, Nat Genet)。</p></div>
+<div data-lang="en"><p>h² is <strong>population- and environment-specific</strong>. European height h², estimated in Europeans, does <strong>not</strong> transfer to Africans — the core reason PRS portability fails across ancestries (Martin 2019, Nat Genet).</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 3：h² = 「天生」程度" data-en="Myth 3: h² measures innateness">迷思 3：h² = 「天生」程度</span></h4>
+<div data-lang="zh"><p>h² <strong>不</strong>量化「天生程度」。它只說：在這個族群、這個環境下，個體間差異有多少對應於加性遺傳變異。它<strong>不</strong>告訴你某個性狀是否「可改變」。</p></div>
+<div data-lang="en"><p>h² does <strong>not</strong> measure innateness — only the fraction of between-individual variance attributable to additive genetics in <em>this</em> population/environment. It does <strong>not</strong> say whether a trait is malleable.</p></div>
+</div>
+<div class="card"><h4>🚫 <span data-zh="迷思 4：Galton 的回歸即「平庸化」" data-en="Myth 4: Galton's regression = mediocrity">迷思 4：回歸 = 平庸化</span></h4>
+<div data-lang="zh"><p>子代回歸至中親值是<strong>統計現象 (h² &lt; 1)</strong>，不是物種「自我規範」。每代都會回歸，但每代分布的方差仍維持——族群並未真的「平庸化」。</p></div>
+<div data-lang="en"><p>Offspring regress toward the midparent because <strong>h² < 1</strong> — a statistical fact, not species "self-regulation." Each generation regresses, yet variance stays constant — the population never actually becomes mediocre.</p></div>
+</div>
+</div>
+</section>
+
+<section class="quiz-section">
+<h3 data-zh="📝 自我檢測 (3 題)" data-en="📝 Self-Check (3 Questions)">📝 自我檢測 (3 題)</h3>
+<div class="quiz-q">
+<p data-zh="Q1. 廣義遺傳力 H² 與狹義遺傳力 h² 的主要差別是？" data-en="Q1. Main difference between H² (broad) and h² (narrow)?">Q1. H² 與 h² 的主要差別？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="H² 包含環境，h² 不含" data-en="H² includes environment, h² doesn't">H² 包含環境，h² 不含</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="H² = V_G/V_P 含所有遺傳方差；h² = V_A/V_P 只含加性" data-en="H² = V_G/V_P (all genetic); h² = V_A/V_P (additive only)">H² 含全部 V_G；h² 只含 V_A</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="h² 用雙生子估，H² 用家系" data-en="h² is from twins, H² from pedigree">h² 來自雙生子，H² 來自家系</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="兩者完全相同" data-en="Identical">完全相同</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">H² = V_G/V_P 包含加性 + 顯性 + 上位；h² = V_A/V_P 只含加性。育種預測 R = h² × S 用狹義 h²，因為只有加性效應可穩定傳給下一代。</span><span data-lang="en">H² = V_G/V_P (additive + dominance + epistasis); h² = V_A/V_P (additive only). Breeding response R = h² × S uses narrow-sense h² because only additive effects transmit reliably.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q2. 身高的 SNP-heritability ~50% 但 GWAS 顯著位點僅解釋 ~25%，這個差距稱為？" data-en="Q2. Height SNP-h² ~50% but GW-significant SNPs explain only ~25%. What's the gap called?">Q2. 身高 h²_SNP ~50% 但顯著位點僅解釋 25%，差距稱？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span data-zh="估計誤差" data-en="Estimation error">估計誤差</span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span data-zh="失落遺傳力 (missing heritability)" data-en="Missing heritability">失落遺傳力</span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="多基因評分" data-en="Polygenic score">多基因評分</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="GxE 交互作用" data-en="GxE interaction">GxE 交互</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">Manolio 2009 命名為 missing heritability。後續工作 (更大 N、稀有變異、結構變異、omnigenic model) 已逐步補上大部分差距。</span><span data-lang="en">Coined by Manolio 2009. Later work (larger N, rare variants, SVs, omnigenic model) has largely closed the gap.</span></div>
+</div>
+<div class="quiz-q">
+<p data-zh="Q3. 預測選種反應 R = ? × S 最適合用哪個遺傳力？" data-en="Q3. Selection response R = ? × S — which heritability?">Q3. 預測選種反應 R = ? × S 最適合用？</p>
+<div class="quiz-options">
+<div class="quiz-opt"><span>A.</span><span>H² <span data-zh="(廣義)" data-en="(broad)">(廣義)</span></span></div>
+<div class="quiz-opt" data-correct="1"><span>B.</span><span>h² <span data-zh="(狹義)" data-en="(narrow)">(狹義)</span></span></div>
+<div class="quiz-opt"><span>C.</span><span data-zh="V_E 比例" data-en="V_E fraction">V_E 比例</span></div>
+<div class="quiz-opt"><span>D.</span><span data-zh="h²_GWAS" data-en="h²_GWAS">h²_GWAS</span></div>
+</div>
+<div class="quiz-feedback"><span data-lang="zh">育種者方程 R = h² × S 用狹義 h²，因為顯性與上位互動在減數分裂時會被打散，無法穩定傳給下一代。只有加性 (V_A) 可預測。</span><span data-lang="en">The breeder's equation R = h² × S uses narrow-sense h² because dominance and epistasis are scrambled at meiosis and don't transmit faithfully. Only additive V_A predicts.</span></div>
+</div>
+</section>
+
+<nav class="page-nav">
+<a href="population-genetics.html"><span class="nav-dir" data-zh="← 上一章" data-en="← Previous">← 上一章</span><span class="nav-title" data-zh="Ch.9 族群遺傳學" data-en="Ch.9 Population Genetics">Ch.9 族群遺傳學</span></a>
+<a href="evolutionary-genetics.html"><span class="nav-dir" data-zh="下一章 →" data-en="Next →">下一章 →</span><span class="nav-title" data-zh="Ch.11 演化遺傳學" data-en="Ch.11 Evolutionary Genetics">Ch.11 演化遺傳學</span></a>
+</nav>
+</main>
+<footer class="site-footer">© Charlene — Genetics Interactive Tutorial · Ch.10 Quantitative Genetics</footer>
+<script src="i18n.js"></script>
+<script>
+// Variance decomposition interactive
+(function(){
+  const va = document.getElementById('vaSlider');
+  const vd = document.getElementById('vdSlider');
+  const ve = document.getElementById('veSlider');
+  const vaTxt = document.getElementById('vaVal');
+  const vdTxt = document.getElementById('vdVal');
+  const veTxt = document.getElementById('veVal');
+  const h2Txt = document.getElementById('h2Val');
+  const H2Txt = document.getElementById('H2Val');
+  const eTxt = document.getElementById('envVal');
+  const ctx = document.getElementById('varChart').getContext('2d');
+  const chart = new Chart(ctx, {
+    type: 'bar',
+    data: {
+      labels: ['V_P'],
+      datasets: [
+        { label: 'V_A', data: [40], backgroundColor: '#7c2d4a' },
+        { label: 'V_D', data: [10], backgroundColor: '#a04060' },
+        { label: 'V_E', data: [50], backgroundColor: '#d97706' }
+      ]
+    },
+    options: {
+      indexAxis: 'y',
+      responsive: true, maintainAspectRatio: false,
+      plugins: { legend: { position: 'bottom' } },
+      scales: { x: { stacked: true, max: 100 }, y: { stacked: true } }
+    }
+  });
+  function update(){
+    let A = +va.value, D = +vd.value, E = +ve.value;
+    const total = A + D + E;
+    if(total === 0){ A = 1; }
+    const sum = A + D + E;
+    const Ap = A/sum*100, Dp = D/sum*100, Ep = E/sum*100;
+    vaTxt.textContent = Ap.toFixed(0);
+    vdTxt.textContent = Dp.toFixed(0);
+    veTxt.textContent = Ep.toFixed(0);
+    const h2 = Ap/100, H2 = (Ap+Dp)/100, e2 = Ep/100;
+    h2Txt.textContent = `h² = V_A/V_P = ${h2.toFixed(2)}`;
+    H2Txt.textContent = `H² = V_G/V_P = ${H2.toFixed(2)}`;
+    eTxt.textContent  = `e² = V_E/V_P = ${e2.toFixed(2)}`;
+    chart.data.datasets[0].data = [Ap];
+    chart.data.datasets[1].data = [Dp];
+    chart.data.datasets[2].data = [Ep];
+    chart.update('none');
+  }
+  [va, vd, ve].forEach(s => s.addEventListener('input', update));
+  update();
+})();
+// Code tab switcher
+document.querySelectorAll('.code-tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const tab = btn.dataset.tab;
+    const parent = btn.closest('.code-tabs');
+    parent.querySelectorAll('.code-tab-btn').forEach(b => b.classList.toggle('active', b === btn));
+    parent.querySelectorAll('.code-tab-content').forEach(c => c.classList.toggle('active', c.dataset.tab === tab));
+  });
+});
+// Quiz interactivity
+document.querySelectorAll('.quiz-q').forEach(q => {
+  q.querySelectorAll('.quiz-opt').forEach(opt => {
+    opt.addEventListener('click', () => {
+      const correct = opt.dataset.correct === '1';
+      q.querySelectorAll('.quiz-opt').forEach(o => o.classList.remove('correct', 'wrong'));
+      opt.classList.add(correct ? 'correct' : 'wrong');
+      const fb = q.querySelector('.quiz-feedback');
+      fb.classList.add('show', correct ? 'correct-fb' : 'wrong-fb');
+    });
+  });
+});
+// Progress bar
+window.addEventListener('scroll', () => {
+  const h = document.documentElement;
+  const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight)) * 100;
+  document.getElementById('progressBar').style.width = pct + '%';
+});
+</script>
+</body></html>
